@@ -891,8 +891,10 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
     private void btnUpdateRatingsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateRatingsActionPerformed
         try {
             JFrame jfr = new JFrUpdateRatings(tournament);
-            jfr.setVisible(true);
+        displayFrame(jfr, JFrGotha.MEDIUM_FRAME_WIDTH, JFrGotha.MEDIUM_FRAME_HEIGHT);            
+            //jfr.setVisible(true);
         } catch (RemoteException ex) {
+            
             Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
         }    
     }//GEN-LAST:event_btnUpdateRatingsActionPerformed
@@ -920,6 +922,14 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
         this.demandedDisplayedRoundNumberHasChanged(demandedRN);        // TODO add your handling code here:
     }//GEN-LAST:event_spnDisplayedStartingRoundNumberStateChanged
 
+        private void displayFrame(Window win, int w, int h){
+        Rectangle newRect = this.getBounds();
+        win.setLocation(newRect.x + 10, newRect.y + 60);
+        win.setSize(w, h);
+        win.setVisible(true);
+        win.setIconImage(Gotha.getIconImage());
+    }
+    
     private void demandedDisplayedRoundNumberHasChanged(int demandedRN) {
         int numberOfRounds = 0;
         try {

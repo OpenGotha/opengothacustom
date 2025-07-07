@@ -14,11 +14,11 @@ import java.util.Date;
 public class GeneralParameterSet implements java.io.Serializable{
   
     final static int GEN_MM_FLOOR_MIN   = -30;  // 30K
-    final static int GEN_MM_FLOOR_MAX   =  0;   // 1D
-    final static int GEN_MM_BAR_MIN     = -10;  // 10K
+    final static int GEN_MM_FLOOR_MAX   =  8;   // 1D -> 9D
+    final static int GEN_MM_BAR_MIN     = -30;  // 10K ->30K
     final static int GEN_MM_BAR_MAX     =  8;   // 9D
     final static int GEN_MM_ZERO_MIN     = -30;  // 30K
-    final static int GEN_MM_ZERO_MAX     =  0;   // 1D
+    final static int GEN_MM_ZERO_MAX     =  8;   // 1D
   
     /**  For instance : paris2021 */
     private String shortName = "Undefined";
@@ -32,7 +32,7 @@ public class GeneralParameterSet implements java.io.Serializable{
     // Games parameters
    
     private String strSize = "19";
-    private String strKomi = "7.5";
+    private String strKomi = "6.5";
 
     // Basic time
     static final int GEN_GP_BASICTIME_MIN = 5;
@@ -132,8 +132,9 @@ public class GeneralParameterSet implements java.io.Serializable{
         }
         this.genMMFloor = gps.getGenMMFloor();
         this.genMMBar = gps.getGenMMBar();
-//        this.genMMZero = gps.getGenMMZero();
-        this.genMMZero = -30;
+//        this.genMMZero = gps.getGenMMFloor();
+        this.genMMZero = gps.getGenMMZero();
+//        this.genMMZero = -30;
         this.genNBW2ValueAbsent = gps.getGenNBW2ValueAbsent();
         this.genNBW2ValueBye = gps.getGenNBW2ValueBye();
         this.genMMSBZS2ValueAbsent = gps.getGenMMSBZ2ValueAbsent();
@@ -457,8 +458,8 @@ public class GeneralParameterSet implements java.io.Serializable{
     }
 
     public void setGenMMZero(int genMMZero) {
-//        this.genMMZero = genMMZero;
-        this.genMMZero = -30;
+        this.genMMZero = genMMZero;
+//        this.genMMZero = -30;
     }
 
     public int getGenNBW2ValueAbsent() {

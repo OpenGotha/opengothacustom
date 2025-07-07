@@ -459,6 +459,14 @@ public class Player implements java.io.Serializable{
         return (rank + 30) * 100 - 900;     
     }
 
+    public static int rankFromGradeRating(String strGrade, int rating){
+        int grade = Player.convertKDPToInt(strGrade);
+        if(grade>5)return grade;
+        int modelRating = Player.ratingFromRank(grade);
+        if(rating>=modelRating) return Player.rankFromRating(rating);        
+        return Player.rankFromRating(rating+50);
+    }
+    
     /**
      * Generates a numberOfRounds characters String with '+' for participating 
      * and '-' for not participating

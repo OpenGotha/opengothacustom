@@ -46,6 +46,7 @@ public class JFrGotha extends javax.swing.JFrame {
     private long lastComponentsUpdateTime = 0;
     public static final int BIG_FRAME_WIDTH = 1000;
     public static final int BIG_FRAME_HEIGHT = 600;
+    public static final int BIGGER_FRAME_HEIGHT = 650;
     public static final int MEDIUM_FRAME_WIDTH = 796;
     public static final int MEDIUM_FRAME_HEIGHT = 553;
     public static final int SMALL_FRAME_WIDTH = 540;
@@ -1461,7 +1462,7 @@ public class JFrGotha extends javax.swing.JFrame {
 
         try {
             JFrame jfr = new JFrPlayersMMG(getTournament());
-            this.displayFrame(jfr, BIG_FRAME_WIDTH, BIG_FRAME_HEIGHT);
+            this.displayFrame(jfr, BIG_FRAME_WIDTH, BIGGER_FRAME_HEIGHT);
         } catch (RemoteException ex) {
             Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
         }

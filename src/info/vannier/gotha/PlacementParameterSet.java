@@ -89,7 +89,7 @@ public class PlacementParameterSet implements java.io.Serializable{
     
     private int[] plaCriteria;
     
-    final static int PLA_SMMS_CORR_MAX    =  2;
+    final static int PLA_SMMS_CORR_MAX    =  4;
     final static int PLA_SMMS_CORR_MIN    = -1;
     
     public PlacementParameterSet() {             

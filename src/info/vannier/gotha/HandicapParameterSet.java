@@ -55,9 +55,9 @@ public class HandicapParameterSet implements java.io.Serializable{
     public void initForMM(){
 //        hdBasedOnMMS = true;        // Obsolete from 3.52.04
         hdBase = HD_BASED_ON_MMS;
-        hdNoHdRankThreshold = 0;
+        hdNoHdRankThreshold = -30;
         hdCorrection = 1;       
-        hdCeiling = 9;
+        hdCeiling = 0;
     }
     
     public void initForSwiss(){

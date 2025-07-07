@@ -594,9 +594,12 @@ public class ExternalDocument {
             String agaId = extractNodeValue(nnm, "agaId", "");
             String agaExpirationDate = extractNodeValue(nnm, "agaExpirationDate", "");
             String strRank = extractNodeValue(nnm, "rank", "30K");
-            int rank = Player.convertKDPToInt(strRank);
-            String strRating = extractNodeValue(nnm, "rating", "-900");
+            int rank = Player.convertKDPToInt(strRank);      
+            String strRating = extractNodeValue(nnm, "rating", "-900");           
             int rating = Integer.parseInt(strRating);
+            if(extractNodeValue(nnm, "rating", "-901").equals("-901") && !strRank.toLowerCase().endsWith("p")){
+                rating = Player.ratingFromRank(rank);
+            }            
             if (rating > Player.MAX_RATING) {
                 rating = Player.MAX_RATING;
             }
@@ -1639,7 +1642,12 @@ public class ExternalDocument {
         try {
             output.write("; CL[" + tournament.egfClass() + "]");
             output.write("\n; EV[" + gps.getName() + "]");
-            output.write("\n; PC[," + gps.getLocation() + "]");
+            if(gps.getLocation().contains(",")){
+                output.write("\n; PC[" + gps.getLocation() + "]");
+            } else {
+                output.write("\n; PC[PL," + gps.getLocation() + "]");
+            }
+            //output.write("\n; PC[," + gps.getLocation() + "]");
             output.write("\n; DT[" + new SimpleDateFormat("yyyy-MM-dd").format(gps.getBeginDate())
                     + "," + new SimpleDateFormat("yyyy-MM-dd").format(gps.getEndDate()) + "]");
             // HA

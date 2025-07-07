@@ -570,7 +570,7 @@ public class JFrPublish extends javax.swing.JFrame {
         getContentPane().add(tpnPublish);
         tpnPublish.setBounds(0, 0, 790, 490);
 
-        btnHelp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/info/vannier/gotha/gothalogo16.jpg"))); // NOI18N
+        btnHelp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/info/vannier/gotha/gothalogo16.png"))); // NOI18N
         btnHelp.setText("help");
         btnHelp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

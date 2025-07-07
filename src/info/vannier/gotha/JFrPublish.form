@@ -835,7 +835,7 @@
     <Component class="javax.swing.JButton" name="btnHelp">
       <Properties>
         <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-          <Image iconType="3" name="/info/vannier/gotha/gothalogo16.jpg"/>
+          <Image iconType="3" name="/info/vannier/gotha/gothalogo16.png"/>
         </Property>
         <Property name="text" type="java.lang.String" value="help"/>
       </Properties>

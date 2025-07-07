@@ -713,7 +713,6 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         pnlMcMahon.add(lblMMZero);
         lblMMZero.setBounds(10, 110, 140, 13);
 
-        txfMMZero.setEnabled(false);
         txfMMZero.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
                 txfMMZeroFocusLost(evt);
@@ -3381,7 +3380,12 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         // And for SwissCat Tournaments, crit 2 should not be modified
         if (tournament.tournamentType() == TournamentParameterSet.TYPE_SWISSCAT)         
             cbxCrit2.setEnabled(false);
-
+        //CAT marnuje slota na breakera w turniejach handicapowych! - załatwię to gdzie indziej
+        //if (tournament.tournamentType() == TournamentParameterSet.TYPE_SWISSCAT){
+        //cbxCrit1.setEnabled(true);    
+        //cbxCrit2.setEnabled(true);
+        //}        
+        
         // Fill Criterion Glossary JTable
         
         JFrGotha.formatColumn(tblGlossary, CRITERION_NAME, "Name", 60, SwingConstants.LEFT, SwingConstants.LEFT);

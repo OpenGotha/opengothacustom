@@ -290,11 +290,13 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         
         this.rdbRankFromGoR.setVisible(false);
         this.rdbRankFromGrade.setVisible(false);
+        this.rdbRankFromGradeGoR.setVisible(false);
         
         if (ratingList.getRatingListType() == RatingList.TYPE_EGF) {
             this.rdbRankFromGoR.setVisible(true);
             this.rdbRankFromGrade.setVisible(true);
-        }
+            this.rdbRankFromGradeGoR.setVisible(true);
+        } 
         if (ratingList.getRatingListType() == RatingList.TYPE_FFG) {
             this.rdbRankFromGoR.setSelected(true);
         }
@@ -446,6 +448,8 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         btnChangeRating = new javax.swing.JButton();
         rdbRankFromGoR = new javax.swing.JRadioButton();
         rdbRankFromGrade = new javax.swing.JRadioButton();
+        rdbRankFromGradeGoR = new javax.swing.JRadioButton();
+        btRankFromGradeGoRInfo = new javax.swing.JButton();
         ckbRatingList = new javax.swing.JCheckBox();
         rdbFFG = new javax.swing.JRadioButton();
         rdbAGA = new javax.swing.JRadioButton();
@@ -561,7 +565,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         jLabel2.setText("First name");
         pnlPlayer.add(jLabel2);
-        jLabel2.setBounds(10, 260, 60, 14);
+        jLabel2.setBounds(10, 280, 60, 14);
 
         jLabel3.setText("Origin");
         jLabel3.setToolTipText("from 30K to 9D");
@@ -592,7 +596,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(txfName);
-        txfName.setBounds(70, 240, 100, 20);
+        txfName.setBounds(70, 260, 100, 20);
 
         txfFirstName.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
@@ -600,7 +604,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(txfFirstName);
-        txfFirstName.setBounds(70, 260, 100, 20);
+        txfFirstName.setBounds(70, 280, 100, 20);
 
         txfRank.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         txfRank.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -686,7 +690,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         jLabel1.setText("Last name");
         pnlPlayer.add(jLabel1);
-        jLabel1.setBounds(10, 240, 60, 14);
+        jLabel1.setBounds(10, 260, 60, 14);
 
         lblFfgLicenceStatus.setFont(new java.awt.Font("Tahoma", 2, 11)); // NOI18N
         lblFfgLicenceStatus.setForeground(new java.awt.Color(255, 0, 102));
@@ -801,7 +805,6 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         btnChangeRating.setBounds(260, 370, 170, 23);
 
         grpSetRank.add(rdbRankFromGoR);
-        rdbRankFromGoR.setSelected(true);
         rdbRankFromGoR.setText("set Rank from rating (GoR)");
         rdbRankFromGoR.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -809,7 +812,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbRankFromGoR);
-        rdbRankFromGoR.setBounds(20, 185, 220, 20);
+        rdbRankFromGoR.setBounds(20, 185, 180, 20);
 
         grpSetRank.add(rdbRankFromGrade);
         rdbRankFromGrade.setText("set Rank from Grade");
@@ -819,7 +822,27 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbRankFromGrade);
-        rdbRankFromGrade.setBounds(20, 205, 220, 20);
+        rdbRankFromGrade.setBounds(20, 225, 220, 20);
+
+        grpSetRank.add(rdbRankFromGradeGoR);
+        rdbRankFromGradeGoR.setSelected(true);
+        rdbRankFromGradeGoR.setText("set Rank from Grade + GoR");
+        rdbRankFromGradeGoR.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                rdbRankFromGradeGoRActionPerformed(evt);
+            }
+        });
+        pnlPlayer.add(rdbRankFromGradeGoR);
+        rdbRankFromGradeGoR.setBounds(20, 205, 180, 23);
+
+        btRankFromGradeGoRInfo.setText("Info");
+        btRankFromGradeGoRInfo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btRankFromGradeGoRInfoActionPerformed(evt);
+            }
+        });
+        pnlPlayer.add(btRankFromGradeGoRInfo);
+        btRankFromGradeGoRInfo.setBounds(200, 200, 60, 23);
 
         ckbRatingList.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
         ckbRatingList.setText("Use a rating list");
@@ -912,11 +935,11 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         jLabel14.setText("user name");
         jLabel14.setToolTipText("For online tournaments");
         pnlPlayer.add(jLabel14);
-        jLabel14.setBounds(10, 290, 60, 14);
+        jLabel14.setBounds(260, 405, 60, 14);
 
         txfUserName.setToolTipText("For online tournaments");
         pnlPlayer.add(txfUserName);
-        txfUserName.setBounds(70, 290, 100, 20);
+        txfUserName.setBounds(320, 405, 100, 20);
 
         getContentPane().add(pnlPlayer);
         pnlPlayer.setBounds(10, 0, 494, 560);
@@ -1651,6 +1674,14 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             Logger.getLogger(JFrPlayersManager.class.getName()).log(Level.SEVERE, null, ex);
         }
     }//GEN-LAST:event_processDisplayNameChangeEvent
+
+    private void rdbRankFromGradeGoRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdbRankFromGradeGoRActionPerformed
+        resetRatingListControls();
+    }//GEN-LAST:event_rdbRankFromGradeGoRActionPerformed
+
+    private void btRankFromGradeGoRInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btRankFromGradeGoRInfoActionPerformed
+       JOptionPane.showMessageDialog(this, "Rank ustawiany jest wstępnie według ostatniego stopnia: jego podwyższenie następuje dla GoR modelowy +50, a obniżenie GoR modelowy -101", "set Rank from Grade + GoR", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btRankFromGradeGoRInfoActionPerformed
     
     private void manageRankGradeAndRatingValues(){
         if (txfRank.getText().equals("") && !txfGrade.getText().equals("")){
@@ -1674,6 +1705,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
     
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btRankFromGradeGoRInfo;
     private javax.swing.JButton btnChangeRating;
     private javax.swing.JButton btnClose;
     private javax.swing.JButton btnHelp;
@@ -1736,6 +1768,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
     private javax.swing.JRadioButton rdbPreliminary;
     private javax.swing.JRadioButton rdbRankFromGoR;
     private javax.swing.JRadioButton rdbRankFromGrade;
+    private javax.swing.JRadioButton rdbRankFromGradeGoR;
     private javax.swing.JRadioButton rdbUserName;
     private javax.swing.JScrollPane scpPlayerNameChoice;
     private javax.swing.JScrollPane scpRegisteredPlayers;
@@ -1806,6 +1839,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         this.txfSMMSCorrection.setText("" + 0);
         int rank = Player.rankFromRating(stdRating);
         if (this.rdbRankFromGrade.isSelected()) rank = Player.convertKDPToInt(rP.getStrGrade());
+        if (this.rdbRankFromGradeGoR.isSelected()) rank = Player.rankFromGradeRating(rP.getStrGrade(),stdRating);
         txfRank.setText(Player.convertIntToKD(rank));
         txfGrade.setText(rP.getStrGrade());
         

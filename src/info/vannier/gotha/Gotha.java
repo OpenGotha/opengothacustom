@@ -109,7 +109,7 @@ public class Gotha {
     }
 
     private static String getGothaName() {
-        return "OpenGotha";
+        return "OpenGotha Custom";
     }
 
     public static String getGothaVersionnedName() {

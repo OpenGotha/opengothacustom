@@ -114,6 +114,23 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
         btnResetOnRk = new javax.swing.JButton();
         txfMMBar = new javax.swing.JTextField();
         btnHelp = new javax.swing.JButton();
+        pnlMMG3 = new javax.swing.JPanel();
+        scpMMG3 = new javax.swing.JScrollPane();
+        tblMMG3 = new javax.swing.JTable();
+        txfNbPlayersMMG3 = new javax.swing.JTextField();
+        jLabel7 = new javax.swing.JLabel();
+        pnlMMG4 = new javax.swing.JPanel();
+        scpMMG4 = new javax.swing.JScrollPane();
+        tblMMG4 = new javax.swing.JTable();
+        txfNbPlayersMMG4 = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        btn4_3 = new javax.swing.JButton();
+        btn3_4 = new javax.swing.JButton();
+        btn2_3 = new javax.swing.JButton();
+        btn3_2 = new javax.swing.JButton();
+        btn0_2 = new javax.swing.JButton();
+        btn0_3 = new javax.swing.JButton();
+        btn0_4 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("McMahon Groups");
@@ -156,7 +173,7 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
         pnlMMG0.add(jLabel2);
         jLabel2.setBounds(60, 20, 70, 14);
         pnlMMG0.add(jPanel2);
-        jPanel2.setBounds(70, 160, 100, 100);
+        jPanel2.setBounds(70, 160, 10, 10);
 
         pnlInternal.add(pnlMMG0);
         pnlMMG0.setBounds(10, 10, 290, 300);
@@ -168,7 +185,7 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
             }
         });
         pnlInternal.add(btnClose);
-        btnClose.setBounds(480, 530, 500, 30);
+        btnClose.setBounds(140, 560, 410, 50);
 
         pnlMMG1.setBorder(javax.swing.BorderFactory.createTitledBorder("Bar + 1 (Super Group)"));
         pnlMMG1.setLayout(null);
@@ -304,7 +321,7 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
             }
         });
         pnlInternal.add(btn1_0);
-        btn1_0.setBounds(300, 150, 50, 30);
+        btn1_0.setBounds(300, 250, 50, 30);
 
         btn1_2.setText(">>>");
         btn1_2.setMargin(new java.awt.Insets(2, 5, 2, 5));
@@ -331,7 +348,7 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
 
         jLabel1.setText("McMahon bar");
         jPanel1.add(jLabel1);
-        jLabel1.setBounds(230, 20, 110, 14);
+        jLabel1.setBounds(10, 20, 80, 20);
 
         btnResetOnRk.setText("Reset All SMMS according to rank");
         btnResetOnRk.setToolTipText("SMMS will be reset on a \"1D = 1D => SMMS = 30 \" basis");
@@ -341,7 +358,7 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
             }
         });
         jPanel1.add(btnResetOnRk);
-        btnResetOnRk.setBounds(190, 60, 280, 30);
+        btnResetOnRk.setBounds(130, 10, 280, 30);
 
         txfMMBar.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
@@ -349,10 +366,10 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
             }
         });
         jPanel1.add(txfMMBar);
-        txfMMBar.setBounds(390, 20, 30, 20);
+        txfMMBar.setBounds(90, 20, 30, 20);
 
         pnlInternal.add(jPanel1);
-        jPanel1.setBounds(350, 360, 630, 140);
+        jPanel1.setBounds(560, 560, 420, 50);
 
         btnHelp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/info/vannier/gotha/gothalogo16.png"))); // NOI18N
         btnHelp.setText("help");
@@ -362,10 +379,144 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
             }
         });
         pnlInternal.add(btnHelp);
-        btnHelp.setBounds(350, 530, 110, 30);
+        btnHelp.setBounds(20, 560, 110, 50);
+
+        pnlMMG3.setBorder(javax.swing.BorderFactory.createTitledBorder("Bar + 3 (Super-super-super Group)"));
+        pnlMMG3.setLayout(null);
+
+        tblMMG3.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Last name", "First name", "Rank", "Corr", "Rating"
+            }
+        ));
+        scpMMG3.setViewportView(tblMMG3);
+
+        pnlMMG3.add(scpMMG3);
+        scpMMG3.setBounds(5, 40, 280, 160);
+
+        txfNbPlayersMMG3.setEditable(false);
+        txfNbPlayersMMG3.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        txfNbPlayersMMG3.setText("1234");
+        pnlMMG3.add(txfNbPlayersMMG3);
+        txfNbPlayersMMG3.setBounds(10, 20, 40, 20);
+
+        jLabel7.setText("players");
+        pnlMMG3.add(jLabel7);
+        jLabel7.setBounds(60, 20, 70, 14);
+
+        pnlInternal.add(pnlMMG3);
+        pnlMMG3.setBounds(690, 350, 290, 210);
+
+        pnlMMG4.setBorder(javax.swing.BorderFactory.createTitledBorder("Bar + 4 (Super-super-super-super Group)"));
+        pnlMMG4.setLayout(null);
+
+        tblMMG4.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Last name", "First name", "Rank", "Corr", "Rating"
+            }
+        ));
+        scpMMG4.setViewportView(tblMMG4);
+
+        pnlMMG4.add(scpMMG4);
+        scpMMG4.setBounds(5, 40, 280, 160);
+
+        txfNbPlayersMMG4.setEditable(false);
+        txfNbPlayersMMG4.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        txfNbPlayersMMG4.setText("1234");
+        pnlMMG4.add(txfNbPlayersMMG4);
+        txfNbPlayersMMG4.setBounds(10, 20, 40, 20);
+
+        jLabel6.setText("players");
+        pnlMMG4.add(jLabel6);
+        jLabel6.setBounds(60, 20, 70, 14);
+
+        pnlInternal.add(pnlMMG4);
+        pnlMMG4.setBounds(350, 350, 290, 210);
+
+        btn4_3.setText(">>>");
+        btn4_3.setMargin(new java.awt.Insets(2, 5, 2, 5));
+        btn4_3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn4_3ActionPerformed(evt);
+            }
+        });
+        pnlInternal.add(btn4_3);
+        btn4_3.setBounds(640, 480, 50, 30);
+
+        btn3_4.setText("<<<");
+        btn3_4.setMargin(new java.awt.Insets(2, 5, 2, 5));
+        btn3_4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn3_4ActionPerformed(evt);
+            }
+        });
+        pnlInternal.add(btn3_4);
+        btn3_4.setBounds(640, 420, 50, 30);
+
+        btn2_3.setText("V");
+        btn2_3.setMargin(new java.awt.Insets(2, 0, 2, 0));
+        btn2_3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn2_3ActionPerformed(evt);
+            }
+        });
+        pnlInternal.add(btn2_3);
+        btn2_3.setBounds(730, 310, 30, 40);
+
+        btn3_2.setText("^");
+        btn3_2.setMargin(new java.awt.Insets(2, 0, 2, 0));
+        btn3_2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn3_2ActionPerformed(evt);
+            }
+        });
+        pnlInternal.add(btn3_2);
+        btn3_2.setBounds(830, 310, 30, 40);
+
+        btn0_2.setText(">+2");
+        btn0_2.setMargin(new java.awt.Insets(2, 5, 2, 5));
+        btn0_2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn0_2ActionPerformed(evt);
+            }
+        });
+        pnlInternal.add(btn0_2);
+        btn0_2.setBounds(300, 110, 50, 30);
+
+        btn0_3.setText(">+3");
+        btn0_3.setMargin(new java.awt.Insets(2, 5, 2, 5));
+        btn0_3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn0_3ActionPerformed(evt);
+            }
+        });
+        pnlInternal.add(btn0_3);
+        btn0_3.setBounds(300, 150, 50, 30);
+
+        btn0_4.setText(">+4");
+        btn0_4.setMargin(new java.awt.Insets(2, 5, 2, 5));
+        btn0_4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn0_4ActionPerformed(evt);
+            }
+        });
+        pnlInternal.add(btn0_4);
+        btn0_4.setBounds(300, 190, 50, 30);
 
         getContentPane().add(pnlInternal);
-        pnlInternal.setBounds(0, 0, 990, 660);
+        pnlInternal.setBounds(0, 0, 990, 620);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -560,6 +711,8 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
         initColumnHeaders(this.tblMMG0);
         initColumnHeaders(this.tblMMG1);
         initColumnHeaders(this.tblMMG2);
+        initColumnHeaders(this.tblMMG3);
+        initColumnHeaders(this.tblMMG4);
         initColumnHeaders(this.tblBarM1);
         updateAllViews();
         // updateComponents();
@@ -594,6 +747,8 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
         ArrayList<Player> alMMG0Players = new ArrayList<Player>();
         ArrayList<Player> alMMG1Players = new ArrayList<Player>();
         ArrayList<Player> alMMG2Players = new ArrayList<Player>();
+        ArrayList<Player> alMMG3Players = new ArrayList<Player>();
+        ArrayList<Player> alMMG4Players = new ArrayList<Player>();
         ArrayList<Player> alOtherPlayers = new ArrayList<Player>();
         
         for (Player p : alPlayers){
@@ -606,6 +761,13 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
             else if (p.smms(gps) == gps.getGenMMBar() - Gotha.MIN_RANK  + 2){
                 alMMG2Players.add(p);   
             }
+            else if (p.smms(gps) == gps.getGenMMBar() - Gotha.MIN_RANK  + 3){
+                alMMG3Players.add(p);   
+            }
+            else if (p.smms(gps) == gps.getGenMMBar() - Gotha.MIN_RANK  + 4){
+                alMMG4Players.add(p);   
+            }
+            
             else if (p.smms(gps) == gps.getGenMMBar() - Gotha.MIN_RANK  - 1){
                 alOtherPlayers.add(p);
             }           
@@ -614,10 +776,14 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
         fillPlayersTable(alMMG0Players, this.tblMMG0);
         fillPlayersTable(alMMG1Players, this.tblMMG1);
         fillPlayersTable(alMMG2Players, this.tblMMG2);
+        fillPlayersTable(alMMG3Players, this.tblMMG3);
+        fillPlayersTable(alMMG4Players, this.tblMMG4);
         fillPlayersTable(alOtherPlayers, this.tblBarM1);
         this.txfNbPlayersMMG0.setText("" + alMMG0Players.size());
         this.txfNbPlayersMMG1.setText("" + alMMG1Players.size());
         this.txfNbPlayersMMG2.setText("" + alMMG2Players.size());
+        this.txfNbPlayersMMG3.setText("" + alMMG3Players.size());
+        this.txfNbPlayersMMG4.setText("" + alMMG4Players.size());
         this.txfNbPlayersBarM1.setText("" + alOtherPlayers.size());
     }
 
@@ -660,7 +826,7 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
     
     private void incrementSMMS(Player p){
         int smmsCorr = p.getSmmbzsCorrection();
-        if (smmsCorr < 2) p.setSmmbzsCorrection(smmsCorr + 1);
+        if (smmsCorr < 4) p.setSmmbzsCorrection(smmsCorr + 1);
         else{
             int answer = JOptionPane.showConfirmDialog(this, 
                     p.fullName() + "'s rank is actually" + Player.convertIntToKD(p.getRank())
@@ -703,15 +869,179 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
         cleanClose();
     }//GEN-LAST:event_formWindowClosing
+
+    private void btn4_3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn4_3ActionPerformed
+        // get SelectedPlayers
+        ArrayList<Player> alSelectedPlayers = selectedPlayersList(this.tblMMG4);
+        if (alSelectedPlayers.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please, select at least one player in Bar + 4 table", "Message",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        for (Player p : alSelectedPlayers){
+            decrementSMMS(p);
+            try {
+                tournament.modifyPlayer(p, p);
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (TournamentException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        
+        this.tournamentChanged();
+        
+    }//GEN-LAST:event_btn4_3ActionPerformed
+
+    private void btn3_4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn3_4ActionPerformed
+        // get SelectedPlayers
+        ArrayList<Player> alSelectedPlayers = selectedPlayersList(this.tblMMG3);
+        if (alSelectedPlayers.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please, select at least one player in Bar + 3 table", "Message",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        for (Player p : alSelectedPlayers){
+            incrementSMMS(p);
+            try {
+                tournament.modifyPlayer(p, p);
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (TournamentException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+            this.tournamentChanged();
+    }//GEN-LAST:event_btn3_4ActionPerformed
+
+    private void btn2_3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn2_3ActionPerformed
+        // get SelectedPlayers
+        ArrayList<Player> alSelectedPlayers = selectedPlayersList(this.tblMMG2);
+        if (alSelectedPlayers.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please, select at least one player in Bar + 2 table", "Message",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        for (Player p : alSelectedPlayers){
+            incrementSMMS(p);
+            try {
+                tournament.modifyPlayer(p, p);
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (TournamentException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+            this.tournamentChanged();
+    }//GEN-LAST:event_btn2_3ActionPerformed
+
+    private void btn3_2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn3_2ActionPerformed
+        // get SelectedPlayers
+        ArrayList<Player> alSelectedPlayers = selectedPlayersList(this.tblMMG3);
+        if (alSelectedPlayers.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please, select at least one player in Bar + 3 table", "Message",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        for (Player p : alSelectedPlayers){
+            decrementSMMS(p);
+            try {
+                tournament.modifyPlayer(p, p);
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (TournamentException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        
+        this.tournamentChanged();
+        
+    }//GEN-LAST:event_btn3_2ActionPerformed
+
+    private void btn0_2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn0_2ActionPerformed
+        // get SelectedPlayers
+        ArrayList<Player> alSelectedPlayers = selectedPlayersList(this.tblMMG0);
+        if (alSelectedPlayers.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please, select at least one player in Bar table", "Message",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        for (Player p : alSelectedPlayers){
+            incrementSMMS(p);
+            incrementSMMS(p);
+            try {
+                tournament.modifyPlayer(p, p);
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (TournamentException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+            this.tournamentChanged();
+    }//GEN-LAST:event_btn0_2ActionPerformed
+
+    private void btn0_3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn0_3ActionPerformed
+        // get SelectedPlayers
+        ArrayList<Player> alSelectedPlayers = selectedPlayersList(this.tblMMG0);
+        if (alSelectedPlayers.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please, select at least one player in Bar table", "Message",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        for (Player p : alSelectedPlayers){
+            incrementSMMS(p);
+            incrementSMMS(p);
+            incrementSMMS(p);
+            try {
+                tournament.modifyPlayer(p, p);
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (TournamentException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+            this.tournamentChanged();
+    }//GEN-LAST:event_btn0_3ActionPerformed
+
+    private void btn0_4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn0_4ActionPerformed
+        // get SelectedPlayers
+        ArrayList<Player> alSelectedPlayers = selectedPlayersList(this.tblMMG0);
+        if (alSelectedPlayers.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please, select at least one player in Bar table", "Message",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        for (Player p : alSelectedPlayers){
+            incrementSMMS(p);
+            incrementSMMS(p);
+            incrementSMMS(p);
+            incrementSMMS(p);
+            try {
+                tournament.modifyPlayer(p, p);
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            } catch (TournamentException ex) {
+                Logger.getLogger(JFrPlayersMMG.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+            this.tournamentChanged();
+    }//GEN-LAST:event_btn0_4ActionPerformed
     
  
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn0_1;
+    private javax.swing.JButton btn0_2;
+    private javax.swing.JButton btn0_3;
+    private javax.swing.JButton btn0_4;
     private javax.swing.JButton btn0_M1;
     private javax.swing.JButton btn1_0;
     private javax.swing.JButton btn1_2;
     private javax.swing.JButton btn2_1;
+    private javax.swing.JButton btn2_3;
+    private javax.swing.JButton btn3_2;
+    private javax.swing.JButton btn3_4;
+    private javax.swing.JButton btn4_3;
     private javax.swing.JButton btnClose;
     private javax.swing.JButton btnHelp;
     private javax.swing.JButton btnM1_0;
@@ -721,26 +1051,36 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel pnlInternal;
     private javax.swing.JPanel pnlMMG0;
     private javax.swing.JPanel pnlMMG1;
     private javax.swing.JPanel pnlMMG2;
+    private javax.swing.JPanel pnlMMG3;
+    private javax.swing.JPanel pnlMMG4;
     private javax.swing.JPanel pnlbarM1;
     private javax.swing.JScrollPane scpBarM1;
     private javax.swing.JScrollPane scpMMG0;
     private javax.swing.JScrollPane scpMMG1;
     private javax.swing.JScrollPane scpMMG2;
+    private javax.swing.JScrollPane scpMMG3;
+    private javax.swing.JScrollPane scpMMG4;
     private javax.swing.JTable tblBarM1;
     private javax.swing.JTable tblMMG0;
     private javax.swing.JTable tblMMG1;
     private javax.swing.JTable tblMMG2;
+    private javax.swing.JTable tblMMG3;
+    private javax.swing.JTable tblMMG4;
     private javax.swing.JTextField txfMMBar;
     private javax.swing.JTextField txfNbPlayersBarM1;
     private javax.swing.JTextField txfNbPlayersMMG0;
     private javax.swing.JTextField txfNbPlayersMMG1;
     private javax.swing.JTextField txfNbPlayersMMG2;
+    private javax.swing.JTextField txfNbPlayersMMG3;
+    private javax.swing.JTextField txfNbPlayersMMG4;
     // End of variables declaration//GEN-END:variables
 
     private void tournamentChanged(){
