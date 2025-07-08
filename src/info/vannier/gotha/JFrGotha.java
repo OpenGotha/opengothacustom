@@ -278,6 +278,18 @@ public class JFrGotha extends javax.swing.JFrame {
         lblTeamUpdateTime = new javax.swing.JLabel();
         spnTeamRoundNumber = new javax.swing.JSpinner();
         btnPrintTeamsStandings = new javax.swing.JButton();
+        pnlCustomAboutPL = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txaCustomPL1 = new javax.swing.JTextArea();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txaCustomPL2 = new javax.swing.JTextArea();
+        jLabel21 = new javax.swing.JLabel();
+        jLabel22 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txaCustomPL3 = new javax.swing.JTextArea();
+        jLabel23 = new javax.swing.JLabel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        txaCustomPL4 = new javax.swing.JTextArea();
         mnuMain = new javax.swing.JMenuBar();
         mnuTournament = new javax.swing.JMenu();
         mniNew = new javax.swing.JMenuItem();
@@ -583,7 +595,7 @@ public class JFrGotha extends javax.swing.JFrame {
 
         lblTournamentPicture.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTournamentPicture.setIcon(new javax.swing.ImageIcon(getClass().getResource("/info/vannier/gotha/BronzeGoPlayers450X300.jpg"))); // NOI18N
-        lblTournamentPicture.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblTournamentPicture.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         lblTournamentPicture.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblTournamentPictureMouseClicked(evt);
@@ -1039,6 +1051,61 @@ public class JFrGotha extends javax.swing.JFrame {
         pnlIntTeamsStandings.setBounds(0, 0, 790, 570);
 
         tpnGotha.addTab("Teams Standings", pnlTeamsStandings);
+
+        pnlCustomAboutPL.setLayout(null);
+
+        jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+        txaCustomPL1.setColumns(20);
+        txaCustomPL1.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        txaCustomPL1.setRows(5);
+        txaCustomPL1.setText("Wersja ta służy do implementowania drobnych poprawek,usprawnień i parametrów do programu. (który już przestał być rozwijany)\nPropozycje zmian można przesyłać na kamyszyn@gmail.com (ostatnia aktualizacja 2025.07.08)");
+        jScrollPane1.setViewportView(txaCustomPL1);
+
+        pnlCustomAboutPL.add(jScrollPane1);
+        jScrollPane1.setBounds(10, 10, 950, 50);
+
+        txaCustomPL2.setColumns(20);
+        txaCustomPL2.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        txaCustomPL2.setRows(5);
+        txaCustomPL2.setText("- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar/zero\n- opcja ustawiania rank wg Grade+GoR na zasadzie awans przy modelowy +50 i spadek dla -101 (takie nieco bliższe systemowi PSG)\n- domyślne usunięcie handicapów dla turniejów McMahon (czyli przesunięcie granicy handi z 1d na 30k) niech handi będą świadome\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.");
+        jScrollPane2.setViewportView(txaCustomPL2);
+
+        pnlCustomAboutPL.add(jScrollPane2);
+        jScrollPane2.setBounds(10, 90, 950, 100);
+
+        jLabel21.setText("Rzeczy nieco większe:");
+        pnlCustomAboutPL.add(jLabel21);
+        jLabel21.setBounds(10, 70, 180, 14);
+
+        jLabel22.setText("Parametryzacja (Options->Preferences) - żeby zadziałała trzeba dodać parametr samemu");
+        pnlCustomAboutPL.add(jLabel22);
+        jLabel22.setBounds(10, 200, 440, 14);
+
+        txaCustomPL3.setColumns(20);
+        txaCustomPL3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        txaCustomPL3.setRows(5);
+        txaCustomPL3.setText("- \"PageFormat\" - ustawienie wartości \"Default\" powoduje, że używane będą domyślne ustawienia drukarki (czyli najczęściej A4)");
+        jScrollPane3.setViewportView(txaCustomPL3);
+
+        pnlCustomAboutPL.add(jScrollPane3);
+        jScrollPane3.setBounds(10, 220, 950, 60);
+
+        jLabel23.setText("Rzeczy drobne:");
+        pnlCustomAboutPL.add(jLabel23);
+        jLabel23.setBounds(10, 290, 150, 14);
+
+        txaCustomPL4.setColumns(20);
+        txaCustomPL4.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        txaCustomPL4.setRows(5);
+        txaCustomPL4.setText("- domyślne komi 7.5 -> 6.5\n- obsługa przecinka przy eksporcie Location do pliku h9 (przydatne przy wysyłaniu do EGD)");
+        jScrollPane4.setViewportView(txaCustomPL4);
+
+        pnlCustomAboutPL.add(jScrollPane4);
+        jScrollPane4.setBounds(10, 310, 950, 108);
+
+        tpnGotha.addTab("Wersja Custom PL", pnlCustomAboutPL);
 
         getContentPane().add(tpnGotha);
         tpnGotha.setBounds(10, 10, 970, 550);
@@ -3625,6 +3692,9 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -3633,6 +3703,10 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JMenuItem jMenuItem1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JPopupMenu.Separator jSeparator3;
@@ -3697,6 +3771,7 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private javax.swing.JMenu mnuTools;
     private javax.swing.JMenu mnuTournament;
     private javax.swing.JPanel pnlControlPanel;
+    private javax.swing.JPanel pnlCustomAboutPL;
     private javax.swing.JPanel pnlIntControlPanel;
     private javax.swing.JPanel pnlIntStandings;
     private javax.swing.JPanel pnlIntTeamsPanel;
@@ -3731,6 +3806,10 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private javax.swing.JTable tblTeamsPanel;
     private javax.swing.JTable tblTeamsStandings;
     private javax.swing.JTabbedPane tpnGotha;
+    private javax.swing.JTextArea txaCustomPL1;
+    private javax.swing.JTextArea txaCustomPL2;
+    private javax.swing.JTextArea txaCustomPL3;
+    private javax.swing.JTextArea txaCustomPL4;
     private javax.swing.JTextField txfBeginDate;
     private javax.swing.JTextField txfDirector;
     private javax.swing.JTextField txfEndDate;
