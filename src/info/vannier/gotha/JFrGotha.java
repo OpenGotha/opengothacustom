@@ -1069,7 +1069,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL2.setColumns(20);
         txaCustomPL2.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL2.setRows(5);
-        txaCustomPL2.setText("- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar/zero\n- opcja ustawiania rank wg Grade+GoR na zasadzie awans przy modelowy +50 i spadek dla -101 (takie nieco bliższe systemowi PSG)\n- domyślne usunięcie handicapów dla turniejów McMahon (czyli przesunięcie granicy handi z 1d na 30k) niech handi będą świadome\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.");
+        txaCustomPL2.setText("- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar/zero\n- opcja ustawiania rank wg Grade+GoR na zasadzie awans przy modelowy +50 i spadek dla -101 (takie nieco bliższe systemowi PSG)\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.\n- gracze pro we wszystkich eksportach i wydrukach mają w końcu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d\n");
         jScrollPane2.setViewportView(txaCustomPL2);
 
         pnlCustomAboutPL.add(jScrollPane2);
@@ -1081,7 +1081,7 @@ public class JFrGotha extends javax.swing.JFrame {
 
         jLabel22.setText("Parametryzacja (Options->Preferences) - żeby zadziałała trzeba dodać parametr samemu");
         pnlCustomAboutPL.add(jLabel22);
-        jLabel22.setBounds(10, 200, 440, 14);
+        jLabel22.setBounds(10, 200, 900, 14);
 
         txaCustomPL3.setColumns(20);
         txaCustomPL3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
@@ -1092,14 +1092,14 @@ public class JFrGotha extends javax.swing.JFrame {
         pnlCustomAboutPL.add(jScrollPane3);
         jScrollPane3.setBounds(10, 220, 950, 60);
 
-        jLabel23.setText("Rzeczy drobne:");
+        jLabel23.setText("Rzeczy mniejsze:");
         pnlCustomAboutPL.add(jLabel23);
         jLabel23.setBounds(10, 290, 150, 14);
 
         txaCustomPL4.setColumns(20);
         txaCustomPL4.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL4.setRows(5);
-        txaCustomPL4.setText("- domyślne komi 7.5 -> 6.5\n- obsługa przecinka przy eksporcie Location do pliku h9 (przydatne przy wysyłaniu do EGD)");
+        txaCustomPL4.setText("- domyślne komi 7.5 -> 6.5\n- obsługa przecinka przy eksporcie Location do pliku h9 (przydatne przy wysyłaniu do EGD)\n- domyślne usunięcie handicapów dla turniejów McMahon (czyli przesunięcie granicy handi z 1d na 30k) niech handi będą świadome");
         jScrollPane4.setViewportView(txaCustomPL4);
 
         pnlCustomAboutPL.add(jScrollPane4);

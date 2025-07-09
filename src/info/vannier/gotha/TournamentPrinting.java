@@ -803,6 +803,9 @@ public class TournamentPrinting implements Printable {
 //            drawRightAlignedString(g, strGr, x, y);
             
             String strRk = Player.convertIntToKD(player.getRank());
+            if(player.getRank()>=6){
+                strRk = player.getStrGrade();
+            }
             x = usableX + usableWidth * (PL_RANK_BEG + PL_RANK_LEN) / PL_NBCAR;
             drawRightAlignedString(g, strRk, x, y);
             
@@ -1372,6 +1375,9 @@ public class TournamentPrinting implements Printable {
 //            drawRightAlignedString(g, strGr, x, y);
 
             String strRk = Player.convertIntToKD(sp.getRank());
+            if(sp.getRank()>=6){
+                strRk = sp.getStrGrade();
+            }
             x = usableX + usableWidth * (this.stRkBeg + ST_RK_LEN) / numberOfCharactersInALine;
             drawRightAlignedString(g, strRk, x, y);
 

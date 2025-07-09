@@ -2638,9 +2638,12 @@ public class ExternalDocument {
                 String strNF = sP.fullName();
                 output.write("<td class=" + strPar + ">" + strNF + "</td>");
                 String strRank = Player.convertIntToKD(sP.getRank());
-//                String strGrade = sP.getStrGrade();
+                String strGrade = sP.getStrGrade();
+                if(sP.getRank()<6){
                 output.write("<td class=" + strPar + strAlCenter + ">" + strRank + "</td>");
-//                output.write("<td class=" + strPar + strAlCenter + ">" + strGrade + "</td>");
+                } else {
+                output.write("<td class=" + strPar + strAlCenter + ">" + strGrade + "</td>");
+                }
                 
                 if (tps.getDPParameterSet().isDisplayCoCol()){
                     String strCountry = sP.getCountry();

@@ -187,6 +187,9 @@ public class Player implements java.io.Serializable{
         String strNF = shortenedFullName();
             
         String strRk = Player.convertIntToKD(this.getRank());
+        if(this.getRank()>=6){
+            strRk = this.getStrGrade();
+        }
         String strCo = Gotha.leftString(this.getCountry(), 2);
         String strCl = Gotha.leftString(this.getClub(), 4);
 

@@ -589,7 +589,7 @@ public static String[][] halfGamesStrings(ArrayList<ScoredPlayer> alOrderedScore
                 hG[r][i] = strOpp + strRes + strTyp + strCol + strHd;
 
             }
-        }
+        } 
         return hG;
     }
 

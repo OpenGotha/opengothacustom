@@ -2229,7 +2229,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usuni&#x119;ciem ogranicze&#x144; co do mcmahon floor/bar/zero&#xa;- opcja ustawiania rank wg Grade+GoR na zasadzie awans przy modelowy +50 i spadek dla -101 (takie nieco bli&#x17c;sze systemowi PSG)&#xa;- domy&#x15b;lne usuni&#x119;cie handicap&#xf3;w dla turniej&#xf3;w McMahon (czyli przesuni&#x119;cie granicy handi z 1d na 30k) niech handi b&#x119;d&#x105; &#x15b;wiadome&#xa;- przy imporcie graczy z xml, GoR ustawiany dla amator&#xf3;w na modelowy, gdy brak jest warto&#x15b;ci w pliku."/>
+                    <Property name="text" type="java.lang.String" value="- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usuni&#x119;ciem ogranicze&#x144; co do mcmahon floor/bar/zero&#xa;- opcja ustawiania rank wg Grade+GoR na zasadzie awans przy modelowy +50 i spadek dla -101 (takie nieco bli&#x17c;sze systemowi PSG)&#xa;- przy imporcie graczy z xml, GoR ustawiany dla amator&#xf3;w na modelowy, gdy brak jest warto&#x15b;ci w pliku.&#xa;- gracze pro we wszystkich eksportach i wydrukach maj&#x105; w ko&#x144;cu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d&#xa;"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2250,7 +2250,7 @@
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                  <AbsoluteConstraints x="10" y="200" width="440" height="-1"/>
+                  <AbsoluteConstraints x="10" y="200" width="900" height="-1"/>
                 </Constraint>
               </Constraints>
             </Component>
@@ -2280,7 +2280,7 @@
             </Container>
             <Component class="javax.swing.JLabel" name="jLabel23">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Rzeczy drobne:"/>
+                <Property name="text" type="java.lang.String" value="Rzeczy mniejsze:"/>
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -2307,7 +2307,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- domy&#x15b;lne komi 7.5 -&gt; 6.5&#xa;- obs&#x142;uga przecinka przy eksporcie Location do pliku h9 (przydatne przy wysy&#x142;aniu do EGD)"/>
+                    <Property name="text" type="java.lang.String" value="- domy&#x15b;lne komi 7.5 -&gt; 6.5&#xa;- obs&#x142;uga przecinka przy eksporcie Location do pliku h9 (przydatne przy wysy&#x142;aniu do EGD)&#xa;- domy&#x15b;lne usuni&#x119;cie handicap&#xf3;w dla turniej&#xf3;w McMahon (czyli przesuni&#x119;cie granicy handi z 1d na 30k) niech handi b&#x119;d&#x105; &#x15b;wiadome"/>
                   </Properties>
                 </Component>
               </SubComponents>
