@@ -1086,7 +1086,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL3.setColumns(20);
         txaCustomPL3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL3.setRows(5);
-        txaCustomPL3.setText("- \"PageFormat\" - ustawienie wartości \"Default\" powoduje, że używane będą domyślne ustawienia drukarki (czyli najczęściej A4)");
+        txaCustomPL3.setText("- \"PageFormat\" - ustawienie wartości \"Default\" powoduje, że używane będą domyślne ustawienia drukarki (czyli najczęściej A4)\n- \"h9pin\" - ustawienie na \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)");
         jScrollPane3.setViewportView(txaCustomPL3);
 
         pnlCustomAboutPL.add(jScrollPane3);

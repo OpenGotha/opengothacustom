@@ -1730,6 +1730,7 @@ public class ExternalDocument {
             strLine += " " + strNF;
 
             String strRank = "   " + Player.convertIntToKD(sP.getRank());
+            if(sP.getRank()>=6){strRank = "   "+sP.getStrGrade();}
             strRank = strRank.substring(strRank.length() - 3);
             strLine += strRank;
 
@@ -1779,7 +1780,9 @@ public class ExternalDocument {
                 strLine += " " + strHG;
 
             }
-
+            if(Gotha.getPreference("h9pin").equalsIgnoreCase("true") && sP.getEgfPin().length()==8){
+                strLine += " |"+sP.getEgfPin();
+            }
             try {
                 output.write("\n" + strLine);
             } catch (IOException ex) {
