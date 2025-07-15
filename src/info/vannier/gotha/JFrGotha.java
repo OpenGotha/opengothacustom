@@ -1069,7 +1069,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL2.setColumns(20);
         txaCustomPL2.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL2.setRows(5);
-        txaCustomPL2.setText("- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar/zero\n- opcja ustawiania rank wg Grade+GoR na zasadzie awans przy modelowy +50 i spadek dla -101 (takie nieco bliższe systemowi PSG)\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.\n- gracze pro we wszystkich eksportach i wydrukach mają w końcu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d\n");
+        txaCustomPL2.setText("- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar\n- opcja ustawiania rank wg Grade+GoR na zasadzie awans przy modelowy +50 i spadek dla -101 (takie nieco bliższe systemowi PSG)\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.\n- gracze pro we wszystkich eksportach i wydrukach mają w końcu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d\n");
         jScrollPane2.setViewportView(txaCustomPL2);
 
         pnlCustomAboutPL.add(jScrollPane2);
@@ -1086,15 +1086,15 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL3.setColumns(20);
         txaCustomPL3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL3.setRows(5);
-        txaCustomPL3.setText("- \"PageFormat\" - ustawienie wartości \"Default\" powoduje, że używane będą domyślne ustawienia drukarki (czyli najczęściej A4)\n- \"h9pin\" - ustawienie na \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)");
+        txaCustomPL3.setText("- \"PageFormat\" - wartość \"Default\" powoduje, że używane będą domyślne ustawienia drukarki (czyli najczęściej A4)\n- \"h9pin\" - wartość \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)\n- \"playersManagerSearch\" - wartość \"True\" pozwala na wyszukiwanie zarejestrowanych graczy w oknie \"Players Manager\"\n- \"zeroFloor\" - wartość \"True\" pozwala ustawić poziom McMahon 0 na wartości McMahon Floor (tylko tryb Stand-Alone)\n- \"tourName\",\"tourShortName\",\"tourLocation\",\"tourDirector\" - utworzenie ich ustawia domyślne wartości przy tworzeniu turnieju");
         jScrollPane3.setViewportView(txaCustomPL3);
 
         pnlCustomAboutPL.add(jScrollPane3);
-        jScrollPane3.setBounds(10, 220, 950, 60);
+        jScrollPane3.setBounds(10, 220, 950, 120);
 
         jLabel23.setText("Rzeczy mniejsze:");
         pnlCustomAboutPL.add(jLabel23);
-        jLabel23.setBounds(10, 290, 150, 14);
+        jLabel23.setBounds(10, 360, 150, 14);
 
         txaCustomPL4.setColumns(20);
         txaCustomPL4.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
@@ -1103,7 +1103,7 @@ public class JFrGotha extends javax.swing.JFrame {
         jScrollPane4.setViewportView(txaCustomPL4);
 
         pnlCustomAboutPL.add(jScrollPane4);
-        jScrollPane4.setBounds(10, 310, 950, 108);
+        jScrollPane4.setBounds(10, 380, 950, 108);
 
         tpnGotha.addTab("Wersja Custom PL", pnlCustomAboutPL);
 
@@ -1695,13 +1695,18 @@ public class JFrGotha extends javax.swing.JFrame {
         this.txfLocation.selectAll();
         this.txfBeginDate.selectAll();
         this.txfNumberOfRounds.selectAll();
+        
+        if(Gotha.getPreference("tourName").length()>0)this.txfName.setText(Gotha.getPreference("tourName"));
+        if(Gotha.getPreference("tourShortName").length()>0)this.txfShortName.setText(Gotha.getPreference("tourShortName"));
+        if(Gotha.getPreference("tourLocation").length()>0)this.txfLocation.setText(Gotha.getPreference("tourLocation"));
+        if(Gotha.getPreference("tourDirector").length()>0)this.txfDirector.setText(Gotha.getPreference("tourDirector"));                
 
         dlgNew.setVisible(true);
 
     }//GEN-LAST:event_mniNewActionPerformed
 
     private void tpnGothaStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_tpnGothaStateChanged
-        updateAllViews();
+             updateAllViews();
     }//GEN-LAST:event_tpnGothaStateChanged
 
     private void cbxCritActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxCritActionPerformed
@@ -1947,6 +1952,12 @@ public class JFrGotha extends javax.swing.JFrame {
     }
 
     private void initCriteriaAndStandingsComponents() throws RemoteException {
+            if (Gotha.runningMode == Gotha.RUNNING_MODE_SAL && Gotha.getPreference("zeroFloor").equalsIgnoreCase("true")) {
+                tournament.getTournamentParameterSet().getGeneralParameterSet().setGenMMZero(tournament.getTournamentParameterSet().getGeneralParameterSet().getGenMMFloor());
+            }  else {
+                tournament.getTournamentParameterSet().getGeneralParameterSet().setGenMMZero(-30);
+            } 
+                
         cbxCrit1.setModel(new DefaultComboBoxModel<String>(PlacementParameterSet.criteriaLongNames()));
         cbxCrit2.setModel(new DefaultComboBoxModel<String>(PlacementParameterSet.criteriaLongNames()));
         cbxCrit3.setModel(new DefaultComboBoxModel<String>(PlacementParameterSet.criteriaLongNames()));
@@ -2300,7 +2311,7 @@ public class JFrGotha extends javax.swing.JFrame {
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm:ss");
 
         String strTime = sdf.format(dh);
-        lblUpdateTime.setText("updated at : " + strTime);
+        lblUpdateTime.setText("updated at : " + strTime);        
     }
 
     private void updateTeamsStandingsComponents() throws RemoteException {
@@ -2740,11 +2751,21 @@ public class JFrGotha extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "No currently open tournament", "Message", JOptionPane.ERROR_MESSAGE);
             return;
         }
+        
+        if(Gotha.getPreference("playersManagerSearch").equalsIgnoreCase("true")){
+        try {
+            JFrame jfr = new JFrPlayersManagerSearch(getTournament());
+            this.displayFrame(jfr, BIG_FRAME_WIDTH, BIG_FRAME_HEIGHT);
+        } catch (RemoteException ex) {
+            Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+        }            
+        } else {
         try {
             JFrame jfr = new JFrPlayersManager(getTournament());
             this.displayFrame(jfr, BIG_FRAME_WIDTH, BIG_FRAME_HEIGHT);
         } catch (RemoteException ex) {
             Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+        }
         }
     }//GEN-LAST:event_mniPlayersManagerActionPerformed
 
@@ -3510,7 +3531,7 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         }
 
         if (this.tpnGotha.getSelectedComponent() == pnlStandings) {
-            try {
+            try {                
                 this.updateDisplayCriteria();
                 this.updateStandingsComponents();
 

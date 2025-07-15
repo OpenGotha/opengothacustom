@@ -713,6 +713,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         pnlMcMahon.add(lblMMZero);
         lblMMZero.setBounds(10, 110, 140, 13);
 
+        txfMMZero.setEnabled(false);
         txfMMZero.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
                 txfMMZeroFocusLost(evt);

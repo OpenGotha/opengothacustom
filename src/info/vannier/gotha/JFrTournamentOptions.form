@@ -944,6 +944,9 @@
                   </Constraints>
                 </Component>
                 <Component class="javax.swing.JTextField" name="txfMMZero">
+                  <Properties>
+                    <Property name="enabled" type="boolean" value="false"/>
+                  </Properties>
                   <Events>
                     <EventHandler event="focusLost" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="txfMMZeroFocusLost"/>
                   </Events>

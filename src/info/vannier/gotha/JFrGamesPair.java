@@ -26,7 +26,7 @@ import javax.swing.table.TableModel;
 
 /**
  *
- * @author  Luc Vannier
+ * @author Luc Vannier
  */
 public class JFrGamesPair extends javax.swing.JFrame {
 
@@ -41,12 +41,16 @@ public class JFrGamesPair extends javax.swing.JFrame {
     private static final int WHITE_PLAYER_COL = 1;
     private static final int BLACK_PLAYER_COL = 2;
     private static final int HANDICAP_COL = 3;
-    
+
     private int playersSortType = PlayerComparator.SCORE_ORDER;
     private int gamesSortType = GameComparator.TABLE_NUMBER_ORDER;
-    /**  current Tournament */
+    /**
+     * current Tournament
+     */
     private TournamentInterface tournament = null;
-    /** current Round */
+    /**
+     * current Round
+     */
     private int processedRoundNumber = 0;
 
     /**
@@ -62,16 +66,19 @@ public class JFrGamesPair extends javax.swing.JFrame {
 
     private volatile boolean running = true;
     javax.swing.Timer timer = null;
+
     private void setupRefreshTimer() {
         ActionListener taskPerformer;
         taskPerformer = new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent evt) {
-                if (!running){
+                if (!running) {
                     timer.stop();
                 }
                 try {
-                    if (!tournament.isOpen()) cleanClose();
+                    if (!tournament.isOpen()) {
+                        cleanClose();
+                    }
                     if (tournament.getLastTournamentModificationTime() > lastComponentsUpdateTime) {
                         updateAllViews();
                     }
@@ -84,11 +91,11 @@ public class JFrGamesPair extends javax.swing.JFrame {
         timer.start();
     }
 
-    /** This method is called from within the constructor to
-     * initialize the form.
+    /**
+     * This method is called from within the constructor to initialize the form.
      * Unlike initComponents, customInitComponents is editable
      */
-    private void customInitComponents() throws RemoteException {    
+    private void customInitComponents() throws RemoteException {
         getRootPane().setDefaultButton(btnSearch);
         initPlayersComponents();
         initPreviousGamesComponents();
@@ -118,7 +125,7 @@ public class JFrGamesPair extends javax.swing.JFrame {
         final int SCORE_WIDTH = 40;
         final int COUNTRY_WIDTH = 25;
         final int CLUB_WIDTH = 40;
-        
+
         JFrGotha.formatColumn(tbl, NAME_COL, "Name", NAME_WIDTH, JLabel.LEFT, JLabel.LEFT);
         JFrGotha.formatColumn(tbl, RANK_COL, "Rk", RANK_WIDTH, JLabel.RIGHT, JLabel.RIGHT);
         JFrGotha.formatColumn(tbl, SCORE_COL, "Sco", SCORE_WIDTH, JLabel.RIGHT, JLabel.RIGHT);
@@ -132,7 +139,7 @@ public class JFrGamesPair extends javax.swing.JFrame {
         final int COLOR_WIDTH = 25;
         final int HANDICAP_WIDTH = 25;
         final int RESULT_WIDTH = 25;
-        
+
         JFrGotha.formatColumn(tblPreviousGames, 0, "R", ROUND_NUMBER_WIDTH, JLabel.RIGHT, JLabel.RIGHT);
         JFrGotha.formatColumn(tblPreviousGames, 1, "Opponent", OPPONENT_WIDTH, JLabel.LEFT, JLabel.CENTER);
         JFrGotha.formatColumn(tblPreviousGames, 2, "C", COLOR_WIDTH, JLabel.CENTER, JLabel.CENTER);
@@ -145,7 +152,7 @@ public class JFrGamesPair extends javax.swing.JFrame {
         final int TABLE_NUMBER_WIDTH = 40;
         final int PLAYER_WIDTH = 150;
         final int HANDICAP_WIDTH = 20;
-        
+
         JFrGotha.formatColumn(tbl, TABLE_NUMBER_COL, "Table", TABLE_NUMBER_WIDTH, JLabel.RIGHT, JLabel.RIGHT);
         JFrGotha.formatColumn(tbl, WHITE_PLAYER_COL, "White", PLAYER_WIDTH, JLabel.LEFT, JLabel.CENTER);
         JFrGotha.formatColumn(tbl, BLACK_PLAYER_COL, "Black", PLAYER_WIDTH, JLabel.LEFT, JLabel.CENTER);
@@ -198,8 +205,12 @@ public class JFrGamesPair extends javax.swing.JFrame {
         for (Game g : alActualGames) {
             Player wP = g.getWhitePlayer();
             Player bP = g.getBlackPlayer();
-            if (wP != null) hmPairablePlayers.remove(wP.getKeyString());
-            if (bP != null) hmPairablePlayers.remove(bP.getKeyString());
+            if (wP != null) {
+                hmPairablePlayers.remove(wP.getKeyString());
+            }
+            if (bP != null) {
+                hmPairablePlayers.remove(bP.getKeyString());
+            }
         }
 
         Player byeP = null;
@@ -213,20 +224,25 @@ public class JFrGamesPair extends javax.swing.JFrame {
         }
         ArrayList<Player> alPairablePlayers = new ArrayList<Player>(hmPairablePlayers.values());
 
-        if (playersSortType == PlayerComparator.SCORE_ORDER){
+        if (playersSortType == PlayerComparator.SCORE_ORDER) {
             alPairablePlayers = this.scoreSortedPlayers(alPairablePlayers);
-        }
-        else{
+        } else {
             PlayerComparator playerComparator = new PlayerComparator(playersSortType);
             Collections.sort(alPairablePlayers, playerComparator);
         }
         this.txfNbPairablePlayers.setText("" + alPairablePlayers.size());
-            String sortType = "name";
-            switch(playersSortType){
-                case PlayerComparator.NAME_ORDER : sortType = "name"; break;
-                case PlayerComparator.RANK_ORDER : sortType = "rank"; break;
-                case PlayerComparator.SCORE_ORDER : sortType = "score"; break;           
-            }
+        String sortType = "name";
+        switch (playersSortType) {
+            case PlayerComparator.NAME_ORDER:
+                sortType = "name";
+                break;
+            case PlayerComparator.RANK_ORDER:
+                sortType = "rank";
+                break;
+            case PlayerComparator.SCORE_ORDER:
+                sortType = "score";
+                break;
+        }
         this.lblPP.setText("pairable players sorted by " + sortType);
 
         this.txfNbUnPairablePlayers.setText("" + alNotPairablePlayers.size());
@@ -245,7 +261,9 @@ public class JFrGamesPair extends javax.swing.JFrame {
         } else {
             String strRk = Player.convertIntToKD(byePlayer.getRank());
             String byeName = byePlayer.fullName();
-            if (this.rdbUserName.isSelected()) byeName = byePlayer.getUserName();
+            if (this.rdbUserName.isSelected()) {
+                byeName = byePlayer.getUserName();
+            }
             txfByePlayer.setText(byeName
                     + " " + strRk + " " + byePlayer.getCountry() + " " + byePlayer.getClub());
 
@@ -263,13 +281,15 @@ public class JFrGamesPair extends javax.swing.JFrame {
         // update previous games and visibility issues
         setVisibilityOfPairablePlayersAndPreviousGamesPanels();
     }
+
     /**
-     * From a non sorted alP array, returns a score sorted array
-     * Sorting is made according to tournament ppas and processedRoundNumber
+     * From a non sorted alP array, returns a score sorted array Sorting is made
+     * according to tournament ppas and processedRoundNumber
+     *
      * @param alP
-     * @return 
+     * @return
      */
-    private ArrayList<Player> scoreSortedPlayers(ArrayList<Player> alP){
+    private ArrayList<Player> scoreSortedPlayers(ArrayList<Player> alP) {
         ArrayList<Player> alSSP = new ArrayList<Player>();
         PlacementParameterSet pps;
         ArrayList<ScoredPlayer> alSP = null;
@@ -279,14 +299,14 @@ public class JFrGamesPair extends javax.swing.JFrame {
         } catch (RemoteException ex) {
             Logger.getLogger(JFrGamesPair.class.getName()).log(Level.SEVERE, null, ex);
         }
-        for(ScoredPlayer sp : alSP){
-            for(Player p : alP){
-                if (p.hasSameKeyString(sp)){
+        for (ScoredPlayer sp : alSP) {
+            for (Player p : alP) {
+                if (p.hasSameKeyString(sp)) {
                     alSSP.add(p);
                 }
             }
         }
-        
+
         return alSSP;
     }
 
@@ -303,7 +323,6 @@ public class JFrGamesPair extends javax.swing.JFrame {
 
         Player p = alPlayers.get(0);
         this.lblPreviousGames.setText("Previous games of " + p.getName() + "" + p.getFirstName());
-
 
         ArrayList<Game> alG = null;
         try {
@@ -416,21 +435,23 @@ public class JFrGamesPair extends javax.swing.JFrame {
             row.add("" + (g.getTableNumber() + 1));
 
             Player wP = g.getWhitePlayer();
-            if(wP == null) continue;
+            if (wP == null) {
+                continue;
+            }
 
             Player bP = g.getBlackPlayer();
-            if(bP == null) continue;
-             
+            if (bP == null) {
+                continue;
+            }
+
             String wName = wP.fullName();
             String bName = bP.fullName();
-            if (this.rdbUserName.isSelected()){
+            if (this.rdbUserName.isSelected()) {
                 wName = wP.getUserName();
                 bName = bP.getUserName();
             }
             row.add(wName);
             row.add(bName);
-
-            
 
             row.add("" + g.getHandicap());
 
@@ -467,8 +488,8 @@ public class JFrGamesPair extends javax.swing.JFrame {
             ScoredPlayer sp = hmScoredPlayers.get(p.getKeyString());
             Vector<String> row = new Vector<String>();
             String name = p.fullName();
-            if (this.rdbUserName.isSelected()){
-                name = p.getUserName(); 
+            if (this.rdbUserName.isSelected()) {
+                name = p.getUserName();
             }
             row.add(name);
 
@@ -485,8 +506,8 @@ public class JFrGamesPair extends javax.swing.JFrame {
     }
 
     /**
-     * Produces a list of selected players in tblPairablePlayers
-     * If no player is selected, returns the full list  
+     * Produces a list of selected players in tblPairablePlayers If no player is
+     * selected, returns the full list
      */
     private ArrayList<Player> selectedPlayersList() {
         ArrayList<Player> alSelectedPlayers = new ArrayList<Player>();
@@ -512,19 +533,19 @@ public class JFrGamesPair extends javax.swing.JFrame {
     }
 
     /**
-     * Produces a list of selected games in tblGames
-     * If no game is selected, returns all the games  
+     * Produces a list of selected games in tblGames If no game is selected,
+     * returns all the games
      */
     private ArrayList<Game> selectedGamesList() {
         ArrayList<Game> alSelectedGames = new ArrayList<Game>();
-        
+
         boolean bNoGameSelected = false;
         if (this.tblGames.getSelectedRowCount() == 0) {
             bNoGameSelected = true;
             // gather selected players into alPlayersToPair
         }
         for (int iRow = 0; iRow < tblGames.getModel().getRowCount(); iRow++) {
-            if (tblGames.isRowSelected(iRow)|| bNoGameSelected ) {
+            if (tblGames.isRowSelected(iRow) || bNoGameSelected) {
                 String s = (String) tblGames.getModel().getValueAt(iRow, TABLE_NUMBER_COL);
                 int tableNumber = Integer.parseInt(s) - 1;
                 Game g = null;
@@ -539,10 +560,10 @@ public class JFrGamesPair extends javax.swing.JFrame {
         return alSelectedGames;
     }
 
-    /** This method is called from within the constructor to
-     * initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is
-     * always regenerated by the Form Editor.
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
      */
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -800,6 +821,9 @@ public class JFrGamesPair extends javax.swing.JFrame {
             }
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
+            }
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
             }
         });
         getContentPane().setLayout(null);
@@ -1132,10 +1156,12 @@ public class JFrGamesPair extends javax.swing.JFrame {
     private void tblPairablePlayersMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblPairablePlayersMouseClicked
         setVisibilityOfPairablePlayersAndPreviousGamesPanels();
         // Right click
-        if (evt.getModifiers() != InputEvent.BUTTON3_MASK) return;
+        if (evt.getModifiers() != InputEvent.BUTTON3_MASK) {
+            return;
+        }
         Point p = evt.getLocationOnScreen();
         this.pupPairablePlayers.setLocation(p);
-        pupPairablePlayers.setVisible(true); 
+        pupPairablePlayers.setVisible(true);
     }//GEN-LAST:event_tblPairablePlayersMouseClicked
 
     private void setVisibilityOfPairablePlayersAndPreviousGamesPanels() {
@@ -1148,7 +1174,7 @@ public class JFrGamesPair extends javax.swing.JFrame {
             this.pnlUnPairablePlayers.setVisible(true);
         }
     }
-    
+
     private void btnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintActionPerformed
         TournamentPrinting.printGamesList(tournament, processedRoundNumber);
     }//GEN-LAST:event_btnPrintActionPerformed
@@ -1213,8 +1239,10 @@ public class JFrGamesPair extends javax.swing.JFrame {
     private void tblGamesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblGamesMouseClicked
         this.pupGames.setVisible(false);
         // Right click
-        if (evt.getModifiers() != InputEvent.BUTTON3_MASK) return;
-        
+        if (evt.getModifiers() != InputEvent.BUTTON3_MASK) {
+            return;
+        }
+
         ArrayList<Game> alGames = this.selectedGamesList();
         Point pInScreen = evt.getLocationOnScreen();
         Point pInSourceComponent = evt.getPoint();
@@ -1228,8 +1256,8 @@ public class JFrGamesPair extends javax.swing.JFrame {
             // This should not happen
             System.out.println("tblGamesMouseClicked" + " alGames empty!!!");
             return;
-        } 
-        
+        }
+
         Game game = alGames.get(0);
         String strW = game.getWhitePlayer().fullName();
         if (strW.length() > 20) {
@@ -1248,7 +1276,7 @@ public class JFrGamesPair extends javax.swing.JFrame {
 
         pupGames.setLocation(pInScreen);
         pupGames.setVisible(true);
-        
+
     }//GEN-LAST:event_tblGamesMouseClicked
 
     private void btnUnpairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUnpairActionPerformed
@@ -1303,7 +1331,7 @@ public class JFrGamesPair extends javax.swing.JFrame {
                 return;
             }
         }
-        
+
         if (alPlayersToPair.size() % 2 != 0) {
             // if no possibility to choose a bye player, Error message
             Player bP = null;
@@ -1348,7 +1376,6 @@ public class JFrGamesPair extends javax.swing.JFrame {
         } catch (RemoteException ex) {
             Logger.getLogger(JFrGamesPair.class.getName()).log(Level.SEVERE, null, ex);
         }
-
 
         // Check if there is a previously paired couple of players
         ArrayList<Game> alOldGames = null;
@@ -1420,7 +1447,6 @@ public class JFrGamesPair extends javax.swing.JFrame {
             Logger.getLogger(JFrGamesPair.class.getName()).log(Level.SEVERE, null, ex);
         }
 
-
         for (Game g : alNewGames) {
             try {
                 tournament.addGame(g);
@@ -1438,8 +1464,18 @@ public class JFrGamesPair extends javax.swing.JFrame {
         cleanClose();
     }//GEN-LAST:event_btnCloseActionPerformed
 
-    private void cleanClose(){
+    private void cleanClose() {
         running = false;
+        try {
+
+            if (Gotha.runningMode == Gotha.RUNNING_MODE_SAL && Gotha.getPreference("zeroFloor").equalsIgnoreCase("true")) {
+                tournament.getTournamentParameterSet().getGeneralParameterSet().setGenMMZero(tournament.getTournamentParameterSet().getGeneralParameterSet().getGenMMFloor());
+                this.tournamentChanged();
+            }
+
+        } catch (Exception ex) {
+
+        }
         dispose();
     }
 
@@ -1465,18 +1501,18 @@ public class JFrGamesPair extends javax.swing.JFrame {
         generateReport();
     }//GEN-LAST:event_btnReportActionPerformed
 
-    private void displayFrame(Window win, int w, int h){
+    private void displayFrame(Window win, int w, int h) {
         Rectangle newRect = this.getBounds();
         win.setLocation(newRect.x + 10, newRect.y + 60);
         win.setSize(w, h);
         win.setVisible(true);
         win.setIconImage(Gotha.getIconImage());
     }
-    
+
     private void btnGenerateReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateReportActionPerformed
         generateReport();
     }//GEN-LAST:event_btnGenerateReportActionPerformed
-    private void generateReport(){
+    private void generateReport() {
         String strReport = "";
         strReport += "Round " + (processedRoundNumber + 1) + "\n\n";
 
@@ -1509,7 +1545,7 @@ public class JFrGamesPair extends javax.swing.JFrame {
         }
 
         txaReport.setText(strReport);
-    
+
     }
     private void btnDlgPairingReportCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDlgPairingReportCloseActionPerformed
         this.dlgPairingReport.dispose();
@@ -1518,7 +1554,9 @@ public class JFrGamesPair extends javax.swing.JFrame {
     private void mniCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCancelActionPerformed
         this.pupGames.setVisible(false);
         int index2 = tblGames.getRowCount() - 1;
-        if (index2 >= 0) this.tblGames.removeRowSelectionInterval(0, tblGames.getRowCount() - 1);
+        if (index2 >= 0) {
+            this.tblGames.removeRowSelectionInterval(0, tblGames.getRowCount() - 1);
+        }
 }//GEN-LAST:event_mniCancelActionPerformed
 
     private void mniShiftTablesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniShiftTablesActionPerformed
@@ -1535,10 +1573,9 @@ public class JFrGamesPair extends javax.swing.JFrame {
         String strOldBegTN = "" + (g1.getTableNumber() + 1);
         String strResponse = JOptionPane.showInputDialog("Shift tables starting from " + strOldBegTN + " to tables starting from : ", strOldBegTN);
         int newBegTN = - 1;
-        try{
+        try {
             newBegTN = Integer.parseInt(strResponse) - 1;
-        }
-        catch (NumberFormatException exc) {
+        } catch (NumberFormatException exc) {
             JOptionPane.showMessageDialog(this, " Table number should be a number",
                     "Message", JOptionPane.ERROR_MESSAGE);
             return;
@@ -1616,10 +1653,9 @@ public class JFrGamesPair extends javax.swing.JFrame {
         String strOldTN = "" + (oldTN + 1);
         String strResponse = JOptionPane.showInputDialog("Enter a new table number", strOldTN);
         int newTN = -1;
-        try{
+        try {
             newTN = Integer.parseInt(strResponse) - 1;
-        }
-        catch(NumberFormatException exc){
+        } catch (NumberFormatException exc) {
         }
         if (newTN < 0 || newTN >= Gotha.MAX_NUMBER_OF_TABLES) {
             JOptionPane.showMessageDialog(this, " Table number should be a number between 1 and " + Gotha.MAX_NUMBER_OF_TABLES,
@@ -1670,7 +1706,7 @@ public class JFrGamesPair extends javax.swing.JFrame {
 
     private void mniSortByRankActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSortByRankActionPerformed
         playersSortType = PlayerComparator.RANK_ORDER;
-        pupPairablePlayers.setVisible(false);   
+        pupPairablePlayers.setVisible(false);
         this.updateComponents();
 
     }//GEN-LAST:event_mniSortByRankActionPerformed
@@ -1721,8 +1757,8 @@ public class JFrGamesPair extends javax.swing.JFrame {
         tblGames.clearSelection();
         if (rowNumber == -1) {
             JOptionPane.showMessageDialog(this,
-                "No player with the specified name is paired in round " + (this.processedRoundNumber + 1),
-                "Message", JOptionPane.ERROR_MESSAGE);
+                    "No player with the specified name is paired in round " + (this.processedRoundNumber + 1),
+                    "Message", JOptionPane.ERROR_MESSAGE);
         } else {
             tblGames.setRowSelectionAllowed(true);
             tblGames.clearSelection();
@@ -1754,10 +1790,19 @@ public class JFrGamesPair extends javax.swing.JFrame {
     }//GEN-LAST:event_mniRenumberTablesByBestScoreThenRatingActionPerformed
 
     private void processDisplayNameChangeEvent(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_processDisplayNameChangeEvent
-              this.updateComponents();
+        this.updateComponents();
     }//GEN-LAST:event_processDisplayNameChangeEvent
 
-    
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        try {
+            tournament.getTournamentParameterSet().getGeneralParameterSet().setGenMMZero(-30);
+            this.tournamentChanged();
+        } catch (Exception ex) {
+            System.out.println("exception JFrGamesPair.formWindowOpened");
+        }
+    }//GEN-LAST:event_formWindowOpened
+
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnByePlayer;
     private javax.swing.JButton btnClose;
@@ -1847,7 +1892,9 @@ public class JFrGamesPair extends javax.swing.JFrame {
 
     private void updateAllViews() {
         try {
-            if (!tournament.isOpen()) cleanClose();
+            if (!tournament.isOpen()) {
+                cleanClose();
+            }
             this.lastComponentsUpdateTime = tournament.getCurrentTournamentTime();
             setTitle("Games .. Pair. " + tournament.getFullName());
         } catch (RemoteException ex) {

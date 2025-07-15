@@ -2229,7 +2229,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usuni&#x119;ciem ogranicze&#x144; co do mcmahon floor/bar/zero&#xa;- opcja ustawiania rank wg Grade+GoR na zasadzie awans przy modelowy +50 i spadek dla -101 (takie nieco bli&#x17c;sze systemowi PSG)&#xa;- przy imporcie graczy z xml, GoR ustawiany dla amator&#xf3;w na modelowy, gdy brak jest warto&#x15b;ci w pliku.&#xa;- gracze pro we wszystkich eksportach i wydrukach maj&#x105; w ko&#x144;cu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d&#xa;"/>
+                    <Property name="text" type="java.lang.String" value="- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usuni&#x119;ciem ogranicze&#x144; co do mcmahon floor/bar&#xa;- opcja ustawiania rank wg Grade+GoR na zasadzie awans przy modelowy +50 i spadek dla -101 (takie nieco bli&#x17c;sze systemowi PSG)&#xa;- przy imporcie graczy z xml, GoR ustawiany dla amator&#xf3;w na modelowy, gdy brak jest warto&#x15b;ci w pliku.&#xa;- gracze pro we wszystkich eksportach i wydrukach maj&#x105; w ko&#x144;cu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d&#xa;"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2260,7 +2260,7 @@
               </AuxValues>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                  <AbsoluteConstraints x="10" y="220" width="950" height="60"/>
+                  <AbsoluteConstraints x="10" y="220" width="950" height="120"/>
                 </Constraint>
               </Constraints>
 
@@ -2273,7 +2273,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- &quot;PageFormat&quot; - ustawienie warto&#x15b;ci &quot;Default&quot; powoduje, &#x17c;e u&#x17c;ywane b&#x119;d&#x105; domy&#x15b;lne ustawienia drukarki (czyli najcz&#x119;&#x15b;ciej A4)&#xa;- &quot;h9pin&quot; - ustawienie na &quot;True&quot; pozwala dodanie pinu egd na ko&#x144;cu ka&#x17c;dego wiersza w pliku h9 (przydatne przy eksporcie do EGD)"/>
+                    <Property name="text" type="java.lang.String" value="- &quot;PageFormat&quot; - warto&#x15b;&#x107; &quot;Default&quot; powoduje, &#x17c;e u&#x17c;ywane b&#x119;d&#x105; domy&#x15b;lne ustawienia drukarki (czyli najcz&#x119;&#x15b;ciej A4)&#xa;- &quot;h9pin&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala dodanie pinu egd na ko&#x144;cu ka&#x17c;dego wiersza w pliku h9 (przydatne przy eksporcie do EGD)&#xa;- &quot;playersManagerSearch&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na wyszukiwanie zarejestrowanych graczy w oknie &quot;Players Manager&quot;&#xa;- &quot;zeroFloor&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala ustawi&#x107; poziom McMahon 0 na warto&#x15b;ci McMahon Floor (tylko tryb Stand-Alone)&#xa;- &quot;tourName&quot;,&quot;tourShortName&quot;,&quot;tourLocation&quot;,&quot;tourDirector&quot; - utworzenie ich ustawia domy&#x15b;lne warto&#x15b;ci przy tworzeniu turnieju"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2284,7 +2284,7 @@
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                  <AbsoluteConstraints x="10" y="290" width="150" height="-1"/>
+                  <AbsoluteConstraints x="10" y="360" width="150" height="-1"/>
                 </Constraint>
               </Constraints>
             </Component>
@@ -2294,7 +2294,7 @@
               </AuxValues>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                  <AbsoluteConstraints x="10" y="310" width="950" height="-1"/>
+                  <AbsoluteConstraints x="10" y="380" width="950" height="108"/>
                 </Constraint>
               </Constraints>
 
