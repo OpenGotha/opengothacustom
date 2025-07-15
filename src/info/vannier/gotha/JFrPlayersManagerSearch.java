@@ -1727,6 +1727,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         String strSearchPlayer = this.txfSearchPlayer.getText().toLowerCase();
         int LASTNAME_COL = 1;
+        int FIRSTNAME_COL = 3;
         if (strSearchPlayer.length() == 0) {
             tblRegisteredPlayers.clearSelection();
             return;
@@ -1737,7 +1738,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
         int nbRows = model.getRowCount();
         for (int iR = 0; iR < nbRows; iR++) {
             int row = (startRow + iR) % nbRows;
-            String str = (String) model.getValueAt(row, LASTNAME_COL);
+            String str = (String) model.getValueAt(row, LASTNAME_COL)+ " " + (String) model.getValueAt(row, FIRSTNAME_COL);
             str = str.toLowerCase();
             if (str.indexOf(strSearchPlayer) >= 0) {
                 rowNumber = row;
