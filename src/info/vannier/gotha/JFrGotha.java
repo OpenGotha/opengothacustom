@@ -391,7 +391,7 @@ public class JFrGotha extends javax.swing.JFrame {
 
         txfNumberOfRounds.setText("0");
         pnlSystem.add(txfNumberOfRounds);
-        txfNumberOfRounds.setBounds(190, 190, 30, 20);
+        txfNumberOfRounds.setBounds(190, 190, 30, 22);
 
         lblRecommended.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         lblRecommended.setText("(recommended for ancilliary standings only)");
@@ -405,7 +405,7 @@ public class JFrGotha extends javax.swing.JFrame {
         rdbSwiss.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
         rdbSwiss.setMargin(new java.awt.Insets(0, 0, 0, 0));
         pnlSystem.add(rdbSwiss);
-        rdbSwiss.setBounds(50, 60, 170, 13);
+        rdbSwiss.setBounds(50, 60, 170, 17);
 
         grpPS.add(rdbBreizh);
         rdbBreizh.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -427,53 +427,53 @@ public class JFrGotha extends javax.swing.JFrame {
 
         jLabel8.setText("Short name");
         pnlTournamentDetails.add(jLabel8);
-        jLabel8.setBounds(10, 60, 80, 14);
+        jLabel8.setBounds(10, 60, 80, 16);
 
         txfShortName.setText("tournamentshortname");
         txfShortName.setToolTipText("default file mame and RMI name.");
         pnlTournamentDetails.add(txfShortName);
-        txfShortName.setBounds(100, 60, 180, 20);
+        txfShortName.setBounds(100, 60, 180, 22);
 
         jLabel10.setText("Name");
         pnlTournamentDetails.add(jLabel10);
-        jLabel10.setBounds(10, 30, 80, 14);
+        jLabel10.setBounds(10, 30, 80, 16);
 
         txfName.setText("Tournament name");
         txfName.setToolTipText("tournament name as shown in headers and titles");
         pnlTournamentDetails.add(txfName);
-        txfName.setBounds(100, 30, 180, 20);
+        txfName.setBounds(100, 30, 180, 22);
 
         jLabel11.setText("Location");
         pnlTournamentDetails.add(jLabel11);
-        jLabel11.setBounds(10, 90, 80, 14);
+        jLabel11.setBounds(10, 90, 80, 16);
 
         txfLocation.setText("Location name");
         pnlTournamentDetails.add(txfLocation);
-        txfLocation.setBounds(100, 90, 180, 20);
+        txfLocation.setBounds(100, 90, 180, 22);
 
         jLabel12.setText("Begin date");
         pnlTournamentDetails.add(jLabel12);
-        jLabel12.setBounds(10, 160, 80, 14);
+        jLabel12.setBounds(10, 160, 80, 16);
 
         txfBeginDate.setText("yyyy-mm-dd");
         pnlTournamentDetails.add(txfBeginDate);
-        txfBeginDate.setBounds(100, 160, 110, 20);
+        txfBeginDate.setBounds(100, 160, 110, 22);
 
         jLabel19.setText("End date");
         pnlTournamentDetails.add(jLabel19);
-        jLabel19.setBounds(10, 180, 80, 14);
+        jLabel19.setBounds(10, 180, 80, 16);
 
         txfEndDate.setText("yyyy-mm-dd");
         pnlTournamentDetails.add(txfEndDate);
-        txfEndDate.setBounds(100, 180, 110, 20);
+        txfEndDate.setBounds(100, 180, 110, 22);
 
         jLabel20.setText("Director");
         pnlTournamentDetails.add(jLabel20);
-        jLabel20.setBounds(10, 120, 80, 14);
+        jLabel20.setBounds(10, 120, 80, 16);
 
         txfDirector.setText("Director name");
         pnlTournamentDetails.add(txfDirector);
-        txfDirector.setBounds(100, 120, 180, 20);
+        txfDirector.setBounds(100, 120, 180, 22);
 
         dlgNew.getContentPane().add(pnlTournamentDetails);
         pnlTournamentDetails.setBounds(100, 10, 300, 220);
@@ -515,7 +515,7 @@ public class JFrGotha extends javax.swing.JFrame {
             }
         });
         dlgImportXML.getContentPane().add(btnDlgImportXMLOK);
-        btnDlgImportXMLOK.setBounds(130, 280, 120, 23);
+        btnDlgImportXMLOK.setBounds(130, 280, 120, 25);
 
         btnDlgImportXMLCancel.setText("Cancel");
         btnDlgImportXMLCancel.addActionListener(new java.awt.event.ActionListener() {
@@ -524,7 +524,7 @@ public class JFrGotha extends javax.swing.JFrame {
             }
         });
         dlgImportXML.getContentPane().add(btnDlgImportXMLCancel);
-        btnDlgImportXMLCancel.setBounds(290, 280, 120, 23);
+        btnDlgImportXMLCancel.setBounds(290, 280, 120, 25);
 
         pnlObjectsToImport.setBorder(javax.swing.BorderFactory.createTitledBorder("Objects to Import"));
         pnlObjectsToImport.setLayout(null);
@@ -533,29 +533,29 @@ public class JFrGotha extends javax.swing.JFrame {
         chkPlayers.setSelected(true);
         chkPlayers.setText("Players");
         pnlObjectsToImport.add(chkPlayers);
-        chkPlayers.setBounds(20, 20, 190, 21);
+        chkPlayers.setBounds(20, 20, 190, 25);
 
         chkGames.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         chkGames.setSelected(true);
         chkGames.setText("Games");
         pnlObjectsToImport.add(chkGames);
-        chkGames.setBounds(20, 50, 190, 21);
+        chkGames.setBounds(20, 50, 190, 25);
 
         chkTournamentParameters.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         chkTournamentParameters.setText("Tournament Parameters");
         pnlObjectsToImport.add(chkTournamentParameters);
-        chkTournamentParameters.setBounds(20, 80, 190, 21);
+        chkTournamentParameters.setBounds(20, 80, 190, 25);
 
         chkTeams.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         chkTeams.setText("Teams and team parameters");
         pnlObjectsToImport.add(chkTeams);
-        chkTeams.setBounds(20, 110, 190, 23);
+        chkTeams.setBounds(20, 110, 190, 25);
 
         chkClubsGroups.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         chkClubsGroups.setSelected(true);
         chkClubsGroups.setText("Clubs Groups");
         pnlObjectsToImport.add(chkClubsGroups);
-        chkClubsGroups.setBounds(20, 140, 190, 23);
+        chkClubsGroups.setBounds(20, 140, 190, 25);
 
         dlgImportXML.getContentPane().add(pnlObjectsToImport);
         pnlObjectsToImport.setBounds(140, 40, 260, 180);
@@ -564,13 +564,13 @@ public class JFrGotha extends javax.swing.JFrame {
         jLabel1.setText("Importation will merge information from xml file with information in current tournament.");
         jLabel1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         dlgImportXML.getContentPane().add(jLabel1);
-        jLabel1.setBounds(10, 230, 520, 14);
+        jLabel1.setBounds(10, 230, 520, 16);
 
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("Before proceeding, make sure to have a good backup of your current tournament.");
         jLabel2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         dlgImportXML.getContentPane().add(jLabel2);
-        jLabel2.setBounds(10, 250, 520, 14);
+        jLabel2.setBounds(10, 250, 520, 16);
 
         jMenuItem1.setText("jMenuItem1");
 
@@ -685,7 +685,7 @@ public class JFrGotha extends javax.swing.JFrame {
 
         lblStandingsAfter.setText("Standings after round");
         pnlIntStandings.add(lblStandingsAfter);
-        lblStandingsAfter.setBounds(10, 40, 140, 14);
+        lblStandingsAfter.setBounds(10, 40, 140, 16);
 
         pnlPS.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "Placement parameter set"));
         pnlPS.setLayout(null);
@@ -701,7 +701,7 @@ public class JFrGotha extends javax.swing.JFrame {
             }
         });
         pnlPS.add(rdbCurrentPS);
-        rdbCurrentPS.setBounds(10, 20, 170, 13);
+        rdbCurrentPS.setBounds(10, 20, 170, 17);
 
         grpPS.add(rdbTemporaryPS);
         rdbTemporaryPS.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -714,7 +714,7 @@ public class JFrGotha extends javax.swing.JFrame {
             }
         });
         pnlPS.add(rdbTemporaryPS);
-        rdbTemporaryPS.setBounds(10, 40, 170, 13);
+        rdbTemporaryPS.setBounds(10, 40, 170, 17);
 
         cbxCrit1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         cbxCrit1.setEnabled(false);
@@ -808,7 +808,7 @@ public class JFrGotha extends javax.swing.JFrame {
 
         lblUpdateTime.setText("updated at : ");
         pnlIntStandings.add(lblUpdateTime);
-        lblUpdateTime.setBounds(10, 300, 170, 14);
+        lblUpdateTime.setBounds(10, 300, 170, 16);
 
         spnRoundNumber.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -820,9 +820,9 @@ public class JFrGotha extends javax.swing.JFrame {
 
         jLabel7.setText("Search for a player");
         pnlIntStandings.add(jLabel7);
-        jLabel7.setBounds(10, 360, 150, 14);
+        jLabel7.setBounds(10, 360, 150, 16);
         pnlIntStandings.add(txfSearchPlayer);
-        txfSearchPlayer.setBounds(10, 380, 150, 20);
+        txfSearchPlayer.setBounds(10, 380, 150, 22);
 
         btnSearch.setText("Search/Next");
         btnSearch.addActionListener(new java.awt.event.ActionListener() {
@@ -831,7 +831,7 @@ public class JFrGotha extends javax.swing.JFrame {
             }
         });
         pnlIntStandings.add(btnSearch);
-        btnSearch.setBounds(10, 410, 150, 23);
+        btnSearch.setBounds(10, 410, 150, 25);
 
         pnlStandings.add(pnlIntStandings);
         pnlIntStandings.setBounds(0, 0, 790, 520);
@@ -883,7 +883,7 @@ public class JFrGotha extends javax.swing.JFrame {
 
         lblTeamsStandingsAfter.setText("Standings after round");
         pnlIntTeamsStandings.add(lblTeamsStandingsAfter);
-        lblTeamsStandingsAfter.setBounds(10, 40, 140, 14);
+        lblTeamsStandingsAfter.setBounds(10, 40, 140, 16);
 
         pnlTeamPS.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "Team placement parameter set"));
         pnlTeamPS.setLayout(null);
@@ -899,7 +899,7 @@ public class JFrGotha extends javax.swing.JFrame {
             }
         });
         pnlTeamPS.add(rdbCurrentTeamPS);
-        rdbCurrentTeamPS.setBounds(10, 20, 170, 13);
+        rdbCurrentTeamPS.setBounds(10, 20, 170, 17);
 
         grpTeamPS.add(rdbTemporaryTeamPS);
         rdbTemporaryTeamPS.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -912,7 +912,7 @@ public class JFrGotha extends javax.swing.JFrame {
             }
         });
         pnlTeamPS.add(rdbTemporaryTeamPS);
-        rdbTemporaryTeamPS.setBounds(10, 40, 170, 13);
+        rdbTemporaryTeamPS.setBounds(10, 40, 170, 17);
 
         jLabel9.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel9.setText("Crit 1");
@@ -1028,7 +1028,7 @@ public class JFrGotha extends javax.swing.JFrame {
 
         lblTeamUpdateTime.setText("updated at : ");
         pnlIntTeamsStandings.add(lblTeamUpdateTime);
-        lblTeamUpdateTime.setBounds(10, 360, 170, 14);
+        lblTeamUpdateTime.setBounds(10, 360, 170, 16);
 
         spnTeamRoundNumber.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -1077,16 +1077,16 @@ public class JFrGotha extends javax.swing.JFrame {
 
         jLabel21.setText("Rzeczy nieco większe:");
         pnlCustomAboutPL.add(jLabel21);
-        jLabel21.setBounds(10, 70, 180, 14);
+        jLabel21.setBounds(10, 70, 180, 16);
 
         jLabel22.setText("Parametryzacja (Options->Preferences) - żeby zadziałała trzeba dodać parametr samemu");
         pnlCustomAboutPL.add(jLabel22);
-        jLabel22.setBounds(10, 200, 900, 14);
+        jLabel22.setBounds(10, 200, 900, 16);
 
         txaCustomPL3.setColumns(20);
         txaCustomPL3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL3.setRows(5);
-        txaCustomPL3.setText("- \"PageFormat\" - wartość \"Default\" powoduje, że używane będą domyślne ustawienia drukarki (czyli najczęściej A4)\n- \"h9pin\" - wartość \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)\n- \"playersManagerSearch\" - wartość \"True\" pozwala na wyszukiwanie zarejestrowanych graczy w oknie \"Players Manager\"\n- \"zeroFloor\" - wartość \"True\" pozwala ustawić poziom McMahon 0 na wartości McMahon Floor (tylko tryb Stand-Alone)\n- \"tourName\",\"tourShortName\",\"tourLocation\",\"tourDirector\" - utworzenie ich ustawia domyślne wartości przy tworzeniu turnieju");
+        txaCustomPL3.setText("- \"h9pin\" - wartość \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)\n- \"playersManagerSearch\" - wartość \"True\" pozwala na wyszukiwanie zarejestrowanych graczy w oknie \"Players Manager\"\n- \"zeroFloor\" - wartość \"True\" pozwala ustawić poziom McMahon 0 na wartości McMahon Floor (tylko tryb Stand-Alone)\n- \"tourName\",\"tourShortName\",\"tourLocation\",\"tourDirector\" - utworzenie ich ustawia domyślne wartości przy tworzeniu turnieju");
         jScrollPane3.setViewportView(txaCustomPL3);
 
         pnlCustomAboutPL.add(jScrollPane3);
@@ -1094,7 +1094,7 @@ public class JFrGotha extends javax.swing.JFrame {
 
         jLabel23.setText("Rzeczy mniejsze:");
         pnlCustomAboutPL.add(jLabel23);
-        jLabel23.setBounds(10, 360, 150, 14);
+        jLabel23.setBounds(10, 360, 150, 16);
 
         txaCustomPL4.setColumns(20);
         txaCustomPL4.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
