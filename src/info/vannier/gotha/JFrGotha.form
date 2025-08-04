@@ -2205,7 +2205,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="Wersja ta s&#x142;u&#x17c;y do implementowania drobnych poprawek,usprawnie&#x144; i parametr&#xf3;w do programu. (kt&#xf3;ry ju&#x17c; przesta&#x142; by&#x107; rozwijany)&#xa;Propozycje zmian mo&#x17c;na przesy&#x142;a&#x107; na kamyszyn@gmail.com (ostatnia aktualizacja 2025.07.08)"/>
+                    <Property name="text" type="java.lang.String" value="Wersja ta s&#x142;u&#x17c;y do implementowania drobnych poprawek,usprawnie&#x144; i parametr&#xf3;w do programu. (kt&#xf3;ry ju&#x17c; przesta&#x142; by&#x107; rozwijany)&#xa;Propozycje zmian mo&#x17c;na przesy&#x142;a&#x107; na kamyszyn@gmail.com (ostatnia aktualizacja 2025.08.02)"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2229,7 +2229,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usuni&#x119;ciem ogranicze&#x144; co do mcmahon floor/bar&#xa;- opcja ustawiania rank wg Grade+GoR na zasadzie awans przy modelowy +50 i spadek dla -101 (takie nieco bli&#x17c;sze systemowi PSG)&#xa;- przy imporcie graczy z xml, GoR ustawiany dla amator&#xf3;w na modelowy, gdy brak jest warto&#x15b;ci w pliku.&#xa;- gracze pro we wszystkich eksportach i wydrukach maj&#x105; w ko&#x144;cu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d&#xa;"/>
+                    <Property name="text" type="java.lang.String" value="- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usuni&#x119;ciem ogranicze&#x144; co do mcmahon floor/bar&#xa;- przy imporcie graczy z xml, GoR ustawiany dla amator&#xf3;w na modelowy, gdy brak jest warto&#x15b;ci w pliku.&#xa;- gracze pro we wszystkich eksportach i wydrukach maj&#x105; w ko&#x144;cu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d&#xa;"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2260,7 +2260,7 @@
               </AuxValues>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                  <AbsoluteConstraints x="10" y="220" width="950" height="120"/>
+                  <AbsoluteConstraints x="10" y="220" width="950" height="150"/>
                 </Constraint>
               </Constraints>
 
@@ -2273,7 +2273,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- &quot;h9pin&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala dodanie pinu egd na ko&#x144;cu ka&#x17c;dego wiersza w pliku h9 (przydatne przy eksporcie do EGD)&#xa;- &quot;playersManagerSearch&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na wyszukiwanie zarejestrowanych graczy w oknie &quot;Players Manager&quot;&#xa;- &quot;zeroFloor&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala ustawi&#x107; poziom McMahon 0 na warto&#x15b;ci McMahon Floor (tylko tryb Stand-Alone)&#xa;- &quot;tourName&quot;,&quot;tourShortName&quot;,&quot;tourLocation&quot;,&quot;tourDirector&quot; - utworzenie ich ustawia domy&#x15b;lne warto&#x15b;ci przy tworzeniu turnieju"/>
+                    <Property name="text" type="java.lang.String" value="- &quot;h9pin&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala dodanie pinu egd na ko&#x144;cu ka&#x17c;dego wiersza w pliku h9 (przydatne przy eksporcie do EGD)&#xa;- &quot;playersManagerSearch&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na wyszukiwanie zarejestrowanych graczy w oknie &quot;Players Manager&quot;&#xa;- &quot;zeroFloor&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala ustawi&#x107; poziom McMahon 0 na warto&#x15b;ci McMahon Floor (eksperymentalne - tylko Stand-Alone)&#xa;- &quot;tourName&quot;,&quot;tourShortName&quot;,&quot;tourLocation&quot;,&quot;tourDirector&quot; - utworzenie ich ustawia domy&#x15b;lne warto&#x15b;ci przy tworzeniu turnieju&#xa;- &quot;topFin&quot; - waro&#x15b;&#x107; &quot;True&quot; pozwala na wy&#x15b;wietlanie w oknie &quot;McMahon groups&quot; w tabeli TopBar jedynie graczy ze statusem FIN&#xa;- &quot;printGrade&quot; - warto&#x15b;&#x107; &quot;True pozwala na drukowanie/eksportowanie grade zamiast rank&#xa;- &quot;rankPL&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na opcj&#x119; przeliczania stopni awans modelowy +50 i spadek -101(bli&#x17c;sze systemowi PSG)&#xa;- &quot;resultSheetsAlternative&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na lepiej posortowane wydruki arkuszy wynik&#xf3;w gier (po ich poci&#x119;ciu)"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2284,7 +2284,7 @@
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                  <AbsoluteConstraints x="10" y="360" width="150" height="-1"/>
+                  <AbsoluteConstraints x="10" y="390" width="150" height="-1"/>
                 </Constraint>
               </Constraints>
             </Component>
@@ -2294,7 +2294,7 @@
               </AuxValues>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                  <AbsoluteConstraints x="10" y="380" width="950" height="108"/>
+                  <AbsoluteConstraints x="10" y="410" width="950" height="90"/>
                 </Constraint>
               </Constraints>
 
@@ -2308,6 +2308,153 @@
                     </Property>
                     <Property name="rows" type="int" value="5"/>
                     <Property name="text" type="java.lang.String" value="- domy&#x15b;lne komi 7.5 -&gt; 6.5&#xa;- obs&#x142;uga przecinka przy eksporcie Location do pliku h9 (przydatne przy wysy&#x142;aniu do EGD)&#xa;- domy&#x15b;lne usuni&#x119;cie handicap&#xf3;w dla turniej&#xf3;w McMahon (czyli przesuni&#x119;cie granicy handi z 1d na 30k) niech handi b&#x119;d&#x105; &#x15b;wiadome"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="pnlCustomAboutEn">
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
+              <JTabbedPaneConstraints tabName="Custom version EN">
+                <Property name="tabTitle" type="java.lang.String" value="Custom version EN"/>
+              </JTabbedPaneConstraints>
+            </Constraint>
+          </Constraints>
+
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout">
+            <Property name="useNullLayout" type="boolean" value="true"/>
+          </Layout>
+          <SubComponents>
+            <Container class="javax.swing.JScrollPane" name="jScrollPane5">
+              <Properties>
+                <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
+                <Property name="verticalScrollBarPolicy" type="int" value="21"/>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+              </AuxValues>
+              <Constraints>
+                <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
+                  <AbsoluteConstraints x="5" y="5" width="950" height="60"/>
+                </Constraint>
+              </Constraints>
+
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <SubComponents>
+                <Component class="javax.swing.JTextArea" name="txaCustomEN1">
+                  <Properties>
+                    <Property name="columns" type="int" value="20"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Monospaced" size="12" style="0"/>
+                    </Property>
+                    <Property name="lineWrap" type="boolean" value="true"/>
+                    <Property name="rows" type="int" value="5"/>
+                    <Property name="text" type="java.lang.String" value="Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)&#xa;Any suggestions please send to kamyszyn@gmail.com (last updated 2025.08.02)"/>
+                    <Property name="wrapStyleWord" type="boolean" value="true"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JLabel" name="jLabel24">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Bigger improvements:"/>
+              </Properties>
+              <Constraints>
+                <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
+                  <AbsoluteConstraints x="10" y="70" width="180" height="-1"/>
+                </Constraint>
+              </Constraints>
+            </Component>
+            <Container class="javax.swing.JScrollPane" name="jScrollPane6">
+              <AuxValues>
+                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+              </AuxValues>
+              <Constraints>
+                <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
+                  <AbsoluteConstraints x="10" y="90" width="950" height="90"/>
+                </Constraint>
+              </Constraints>
+
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <SubComponents>
+                <Component class="javax.swing.JTextArea" name="txaCustomPL5">
+                  <Properties>
+                    <Property name="columns" type="int" value="20"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Monospaced" size="12" style="0"/>
+                    </Property>
+                    <Property name="rows" type="int" value="5"/>
+                    <Property name="text" type="java.lang.String" value="- adding 2 McMahon groups (top bar +3 i +4) and removal of mcmahon floor/bar limitations.&#xa;- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.&#xa;- pro players in all exports and prints have their real ranks instead of 7d-8d-9d.&#xa;"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JLabel" name="jLabel25">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Parameters (Options-&gt;Preferences) - to make it work you need to add a parameter yourself."/>
+              </Properties>
+              <Constraints>
+                <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
+                  <AbsoluteConstraints x="10" y="200" width="900" height="-1"/>
+                </Constraint>
+              </Constraints>
+            </Component>
+            <Container class="javax.swing.JScrollPane" name="jScrollPane7">
+              <AuxValues>
+                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+              </AuxValues>
+              <Constraints>
+                <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
+                  <AbsoluteConstraints x="10" y="220" width="950" height="140"/>
+                </Constraint>
+              </Constraints>
+
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <SubComponents>
+                <Component class="javax.swing.JTextArea" name="txaCustomPL6">
+                  <Properties>
+                    <Property name="columns" type="int" value="20"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Monospaced" size="12" style="0"/>
+                    </Property>
+                    <Property name="rows" type="int" value="5"/>
+                    <Property name="text" type="java.lang.String" value="- &quot;h9pin&quot; - with &quot;True&quot; EGD pin is added at the end of all rows in h9 file (EGD export)&#xa;- &quot;playersManagerSearch&quot; - with &quot;True&quot; you can search players in &quot;Players Manager&quot; window.&#xa;- &quot;tourName&quot;,&quot;tourShortName&quot;,&quot;tourLocation&quot;,&quot;tourDirector&quot; - you can set with them default values for new tournaments.&#xa;- &quot;topFin&quot; - with &quot;True&quot; in &quot;McMahon groups&quot; window you see in TopBar and TopBar-1 tables only players with FIN status.&#xa;- &quot;printGrade&quot; - with &quot;True&quot; you print/export grade instead of rank&#xa;- &quot;defaultCountry&quot; - set default country abbreviation for h9 export location if you want it different than PL&#xa;- &quot;resultSheetsAlternative&quot; - with &quot;True&quot; sheets are printed in sorted order (after mass cut, except last page)"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JLabel" name="jLabel26">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Smaller things:"/>
+              </Properties>
+              <Constraints>
+                <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
+                  <AbsoluteConstraints x="10" y="370" width="150" height="-1"/>
+                </Constraint>
+              </Constraints>
+            </Component>
+            <Container class="javax.swing.JScrollPane" name="jScrollPane8">
+              <AuxValues>
+                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+              </AuxValues>
+              <Constraints>
+                <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
+                  <AbsoluteConstraints x="10" y="398" width="950" height="90"/>
+                </Constraint>
+              </Constraints>
+
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <SubComponents>
+                <Component class="javax.swing.JTextArea" name="txaCustomPL7">
+                  <Properties>
+                    <Property name="columns" type="int" value="20"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Monospaced" size="12" style="0"/>
+                    </Property>
+                    <Property name="rows" type="int" value="5"/>
+                    <Property name="text" type="java.lang.String" value="- default komi 7.5 -&gt; 6.5&#xa;- handling a coma with export of Location to h9 file (submitting to EGD, for example &quot;CZ,Praha&quot;)&#xa;- handicaps switched off by default in McMahon system"/>
                   </Properties>
                 </Component>
               </SubComponents>

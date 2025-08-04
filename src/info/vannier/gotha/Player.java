@@ -190,6 +190,9 @@ public class Player implements java.io.Serializable{
         if(this.getRank()>=6){
             strRk = this.getStrGrade();
         }
+        if(Gotha.getPreference("printGrade").equals("true")){
+            strRk = this.getStrGrade();
+        }
         String strCo = Gotha.leftString(this.getCountry(), 2);
         String strCl = Gotha.leftString(this.getClub(), 4);
 

@@ -315,7 +315,9 @@ public class JFrTeamsManager extends javax.swing.JFrame {
             row[PL_CLUB_COL] = p.getClub();
 
             DefaultTableModel model = (DefaultTableModel) tblP.getModel();
+            if (p.getRegisteringStatus().equals("FIN")|| !Gotha.getPreference("topFin").equalsIgnoreCase("true")){
             model.addRow(row);
+        }
         }
     }
 

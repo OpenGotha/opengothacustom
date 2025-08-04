@@ -293,12 +293,29 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
         this.rdbRankFromGoR.setVisible(false);
         this.rdbRankFromGrade.setVisible(false);
         this.rdbRankFromGradeGoR.setVisible(false);
-        
+        /*
         if (ratingList.getRatingListType() == RatingList.TYPE_EGF) {
             this.rdbRankFromGoR.setVisible(true);
             this.rdbRankFromGrade.setVisible(true);
             this.rdbRankFromGradeGoR.setVisible(true);
-        } 
+        }
+        */
+        if (ratingList.getRatingListType() == RatingList.TYPE_EGF) {
+            this.rdbRankFromGoR.setVisible(true);
+            this.rdbRankFromGrade.setVisible(true);
+            if (Gotha.getPreference("rankPL").equals("true")) {
+                this.rdbRankFromGradeGoR.setVisible(true);
+                this.btRankFromGradeGoRInfo.setVisible(true);
+            } else {
+                this.rdbRankFromGradeGoR.setVisible(false);
+                this.btRankFromGradeGoRInfo.setVisible(false);
+                if (this.rdbRankFromGradeGoR.isSelected()) {
+                    this.rdbRankFromGoR.setSelected(true);
+                }
+            }
+
+        }        
+        
         if (ratingList.getRatingListType() == RatingList.TYPE_FFG) {
             this.rdbRankFromGoR.setSelected(true);
         }
@@ -563,6 +580,9 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
             }
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
         });
         getContentPane().setLayout(null);
 
@@ -571,22 +591,22 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
 
         jLabel2.setText("First name");
         pnlPlayer.add(jLabel2);
-        jLabel2.setBounds(10, 280, 60, 14);
+        jLabel2.setBounds(10, 280, 60, 16);
 
         jLabel3.setText("Origin");
         jLabel3.setToolTipText("from 30K to 9D");
         pnlPlayer.add(jLabel3);
-        jLabel3.setBounds(120, 370, 55, 14);
+        jLabel3.setBounds(120, 370, 55, 16);
 
         jLabel4.setText("Country");
         jLabel4.setToolTipText("Country where the player lives (2 letters)");
         pnlPlayer.add(jLabel4);
-        jLabel4.setBounds(10, 320, 60, 14);
+        jLabel4.setBounds(10, 320, 60, 16);
 
         jLabel5.setText("Club");
         jLabel5.setToolTipText("");
         pnlPlayer.add(jLabel5);
-        jLabel5.setBounds(10, 340, 60, 14);
+        jLabel5.setBounds(10, 340, 60, 16);
 
         jLabel6.setText("FFG Lic");
         pnlPlayer.add(jLabel6);
@@ -594,7 +614,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
 
         jLabel7.setText("EGF PIN");
         pnlPlayer.add(jLabel7);
-        jLabel7.setBounds(10, 435, 60, 14);
+        jLabel7.setBounds(10, 435, 60, 16);
 
         txfName.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
@@ -602,7 +622,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(txfName);
-        txfName.setBounds(70, 260, 100, 20);
+        txfName.setBounds(70, 260, 100, 22);
 
         txfFirstName.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
@@ -610,7 +630,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(txfFirstName);
-        txfFirstName.setBounds(70, 280, 100, 20);
+        txfFirstName.setBounds(70, 280, 100, 22);
 
         txfRank.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         txfRank.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -621,27 +641,27 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
         pnlPlayer.add(txfRank);
         txfRank.setBounds(180, 405, 40, 20);
         pnlPlayer.add(txfClub);
-        txfClub.setBounds(70, 340, 50, 20);
+        txfClub.setBounds(70, 340, 50, 22);
         pnlPlayer.add(txfFfgLicence);
-        txfFfgLicence.setBounds(230, 435, 55, 20);
+        txfFfgLicence.setBounds(230, 435, 55, 22);
         pnlPlayer.add(txfEgfPin);
-        txfEgfPin.setBounds(70, 435, 90, 20);
+        txfEgfPin.setBounds(70, 435, 90, 22);
 
         txfRatingOrigin.setEditable(false);
         txfRatingOrigin.setFocusable(false);
         pnlPlayer.add(txfRatingOrigin);
-        txfRatingOrigin.setBounds(180, 370, 70, 20);
+        txfRatingOrigin.setBounds(180, 370, 70, 22);
 
         txfRating.setEditable(false);
         txfRating.setFocusable(false);
         pnlPlayer.add(txfRating);
-        txfRating.setBounds(70, 370, 40, 20);
+        txfRating.setBounds(70, 370, 40, 22);
 
         txfFfgLicenceStatus.setEditable(false);
         txfFfgLicenceStatus.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txfFfgLicenceStatus.setFocusable(false);
         pnlPlayer.add(txfFfgLicenceStatus);
-        txfFfgLicenceStatus.setBounds(290, 435, 15, 20);
+        txfFfgLicenceStatus.setBounds(290, 435, 15, 22);
 
         pnlParticipation.setBorder(javax.swing.BorderFactory.createTitledBorder("Participation"));
         pnlParticipation.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
@@ -676,14 +696,14 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
         rdbPreliminary.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         rdbPreliminary.setText("Preliminary");
         pnlRegistration.add(rdbPreliminary);
-        rdbPreliminary.setBounds(10, 14, 90, 21);
+        rdbPreliminary.setBounds(10, 14, 90, 25);
 
         grpRegistration.add(rdbFinal);
         rdbFinal.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         rdbFinal.setSelected(true);
         rdbFinal.setText("Final");
         pnlRegistration.add(rdbFinal);
-        rdbFinal.setBounds(110, 14, 90, 21);
+        rdbFinal.setBounds(110, 14, 90, 25);
 
         pnlPlayer.add(pnlRegistration);
         pnlRegistration.setBounds(10, 465, 240, 40);
@@ -696,7 +716,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
 
         jLabel1.setText("Last name");
         pnlPlayer.add(jLabel1);
-        jLabel1.setBounds(10, 260, 60, 14);
+        jLabel1.setBounds(10, 260, 60, 16);
 
         lblFfgLicenceStatus.setFont(new java.awt.Font("Tahoma", 2, 11)); // NOI18N
         lblFfgLicenceStatus.setForeground(new java.awt.Color(255, 0, 102));
@@ -737,7 +757,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(cbxRatingList);
-        cbxRatingList.setBounds(260, 30, 220, 20);
+        cbxRatingList.setBounds(260, 30, 220, 22);
 
         txfPlayerNameChoice.setText("Enter approximate name and firstname");
         txfPlayerNameChoice.addTextListener(new java.awt.event.TextListener() {
@@ -773,7 +793,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
         ckbWelcomeSheet.setText("Print Welcome sheet");
         ckbWelcomeSheet.setToolTipText("Welcome sheet can be edited in welcomesheet/welcomesheet.html");
         pnlPlayer.add(ckbWelcomeSheet);
-        ckbWelcomeSheet.setBounds(10, 540, 220, 23);
+        ckbWelcomeSheet.setBounds(10, 540, 220, 25);
 
         scpWelcomeSheet.setViewportView(txpWelcomeSheet);
 
@@ -788,17 +808,17 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
 
         pgbRatingList.setStringPainted(true);
         pnlPlayer.add(pgbRatingList);
-        pgbRatingList.setBounds(260, 30, 220, 17);
+        pgbRatingList.setBounds(260, 30, 220, 19);
 
         jLabel10.setText("Rank");
         jLabel10.setToolTipText("from 30K to 9D");
         pnlPlayer.add(jLabel10);
-        jLabel10.setBounds(120, 410, 55, 14);
+        jLabel10.setBounds(120, 410, 55, 16);
 
         jLabel11.setText("Rating");
         jLabel11.setToolTipText("from 30K to 9D");
         pnlPlayer.add(jLabel11);
-        jLabel11.setBounds(10, 370, 60, 14);
+        jLabel11.setBounds(10, 370, 60, 16);
 
         btnChangeRating.setText("Change rating");
         btnChangeRating.setFocusable(false);
@@ -808,7 +828,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(btnChangeRating);
-        btnChangeRating.setBounds(260, 370, 170, 23);
+        btnChangeRating.setBounds(260, 370, 170, 25);
 
         grpSetRank.add(rdbRankFromGoR);
         rdbRankFromGoR.setText("set Rank from rating (GoR)");
@@ -818,7 +838,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbRankFromGoR);
-        rdbRankFromGoR.setBounds(20, 185, 180, 20);
+        rdbRankFromGoR.setBounds(20, 200, 180, 20);
 
         grpSetRank.add(rdbRankFromGrade);
         rdbRankFromGrade.setText("set Rank from Grade");
@@ -839,8 +859,9 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbRankFromGradeGoR);
-        rdbRankFromGradeGoR.setBounds(20, 205, 180, 23);
+        rdbRankFromGradeGoR.setBounds(20, 180, 180, 25);
 
+        btRankFromGradeGoRInfo.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         btRankFromGradeGoRInfo.setText("Info");
         btRankFromGradeGoRInfo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -848,7 +869,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(btRankFromGradeGoRInfo);
-        btRankFromGradeGoRInfo.setBounds(200, 200, 60, 23);
+        btRankFromGradeGoRInfo.setBounds(200, 180, 60, 21);
 
         ckbRatingList.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
         ckbRatingList.setText("Use a rating list");
@@ -868,7 +889,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbFFG);
-        rdbFFG.setBounds(70, 60, 130, 23);
+        rdbFFG.setBounds(70, 60, 130, 25);
 
         grpRatingList.add(rdbAGA);
         rdbAGA.setText("AGA");
@@ -878,7 +899,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbAGA);
-        rdbAGA.setBounds(70, 80, 130, 23);
+        rdbAGA.setBounds(70, 80, 130, 25);
 
         grpRatingList.add(rdbEGF);
         rdbEGF.setSelected(true);
@@ -889,7 +910,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbEGF);
-        rdbEGF.setBounds(70, 40, 130, 23);
+        rdbEGF.setBounds(70, 40, 130, 25);
 
         btnUpdateRatingList.setText("Update rating list");
         btnUpdateRatingList.addActionListener(new java.awt.event.ActionListener() {
@@ -898,7 +919,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(btnUpdateRatingList);
-        btnUpdateRatingList.setBounds(20, 110, 220, 23);
+        btnUpdateRatingList.setBounds(20, 110, 220, 25);
 
         btnSearchId.setText("Search by Id");
         btnSearchId.addActionListener(new java.awt.event.ActionListener() {
@@ -913,9 +934,9 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
 
         jLabel12.setText("AGA ID");
         pnlPlayer.add(jLabel12);
-        jLabel12.setBounds(330, 435, 60, 14);
+        jLabel12.setBounds(330, 435, 60, 16);
         pnlPlayer.add(txfAgaId);
-        txfAgaId.setBounds(390, 435, 90, 20);
+        txfAgaId.setBounds(390, 435, 90, 22);
         pnlPlayer.add(lblPhoto);
         lblPhoto.setBounds(170, 250, 80, 115);
 
@@ -927,7 +948,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
 
         jLabel13.setText("Grade");
         pnlPlayer.add(jLabel13);
-        jLabel13.setBounds(10, 405, 60, 14);
+        jLabel13.setBounds(10, 405, 60, 16);
 
         txfGrade.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
@@ -935,7 +956,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(txfGrade);
-        txfGrade.setBounds(70, 405, 40, 20);
+        txfGrade.setBounds(70, 405, 40, 22);
 
         jLabel14.setFont(new java.awt.Font("Tahoma", 2, 11)); // NOI18N
         jLabel14.setText("user name");
@@ -945,7 +966,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
 
         txfUserName.setToolTipText("For online tournaments");
         pnlPlayer.add(txfUserName);
-        txfUserName.setBounds(320, 405, 100, 20);
+        txfUserName.setBounds(320, 405, 100, 22);
 
         getContentPane().add(pnlPlayer);
         pnlPlayer.setBounds(10, 0, 494, 560);
@@ -964,12 +985,12 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
         txfNbPlFin.setEditable(false);
         txfNbPlFin.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         pnlPlayersList.add(txfNbPlFin);
-        txfNbPlFin.setBounds(10, 70, 40, 20);
+        txfNbPlFin.setBounds(10, 70, 40, 22);
 
         txfNbPlPre.setEditable(false);
         txfNbPlPre.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         pnlPlayersList.add(txfNbPlPre);
-        txfNbPlPre.setBounds(10, 50, 40, 20);
+        txfNbPlPre.setBounds(10, 50, 40, 22);
 
         scpRegisteredPlayers.setToolTipText("");
 
@@ -1010,7 +1031,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
 
         jLabel15.setText("Display");
         pnlPlayersList.add(jLabel15);
-        jLabel15.setBounds(280, 60, 50, 14);
+        jLabel15.setBounds(280, 60, 50, 16);
 
         grpDisplayName.add(rdbLastName);
         rdbLastName.setSelected(true);
@@ -1021,7 +1042,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayersList.add(rdbLastName);
-        rdbLastName.setBounds(330, 50, 110, 23);
+        rdbLastName.setBounds(330, 50, 110, 25);
 
         grpDisplayName.add(rdbUserName);
         rdbUserName.setText("User name");
@@ -1031,7 +1052,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayersList.add(rdbUserName);
-        rdbUserName.setBounds(330, 70, 110, 23);
+        rdbUserName.setBounds(330, 70, 110, 25);
 
         txfSearchPlayer.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1039,11 +1060,11 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayersList.add(txfSearchPlayer);
-        txfSearchPlayer.setBounds(130, 20, 120, 20);
+        txfSearchPlayer.setBounds(130, 20, 120, 22);
 
         jLabel16.setText("Search for a Player:");
         pnlPlayersList.add(jLabel16);
-        jLabel16.setBounds(10, 22, 120, 14);
+        jLabel16.setBounds(10, 22, 120, 16);
 
         btnSearch.setText("Search/Next");
         btnSearch.addActionListener(new java.awt.event.ActionListener() {
@@ -1052,7 +1073,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayersList.add(btnSearch);
-        btnSearch.setBounds(260, 20, 110, 23);
+        btnSearch.setBounds(260, 20, 110, 25);
 
         BtnModifySelected.setText("Edit");
         BtnModifySelected.addActionListener(new java.awt.event.ActionListener() {
@@ -1061,7 +1082,7 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
             }
         });
         pnlPlayersList.add(BtnModifySelected);
-        BtnModifySelected.setBounds(380, 20, 60, 23);
+        BtnModifySelected.setBounds(380, 20, 60, 25);
 
         getContentPane().add(pnlPlayersList);
         pnlPlayersList.setBounds(510, 0, 470, 520);
@@ -1780,6 +1801,16 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
                 "Message", JOptionPane.ERROR_MESSAGE);            
         }
     }//GEN-LAST:event_BtnModifySelectedActionPerformed
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+            if(!Gotha.getPreference("rankPL").equals("true")){
+                this.rdbRankFromGradeGoR.setVisible(false);
+                this.btRankFromGradeGoRInfo.setVisible(false);
+                if(this.rdbRankFromGradeGoR.isSelected()){
+                    this.rdbRankFromGoR.setSelected(true);
+                }
+            }
+    }//GEN-LAST:event_formWindowOpened
     
     private void manageRankGradeAndRatingValues(){
         if (txfRank.getText().equals("") && !txfGrade.getText().equals("")){

@@ -30,9 +30,10 @@ import javax.swing.table.TableColumnModel;
 
 /**
  *
- * @author  Luc Vannier
+ * @author Luc Vannier
  */
 public class JFrPlayersManager extends javax.swing.JFrame {
+
     private static final long REFRESH_DELAY = 2000;
     private long lastComponentsUpdateTime = 0;
     private int playersSortType = PlayerComparator.NAME_ORDER;
@@ -48,15 +49,20 @@ public class JFrPlayersManager extends javax.swing.JFrame {
     private static final int CLUB_COL = COUNTRY_COL + 1;
     private static final int RANK_COL = CLUB_COL + 1;
     private static final int RATING_COL = RANK_COL + 1;
-    private static final int GRADE_COL = RATING_COL +1 ;
+    private static final int GRADE_COL = RATING_COL + 1;
     private static final int BZ_COL = GRADE_COL;
-    /**  current Tournament */
+    /**
+     * current Tournament
+     */
     private final TournamentInterface tournament;
-    /** Rating List */
+    /**
+     * Rating List
+     */
     private RatingList ratingList = new RatingList();
-    
+
     /**
      * Creates new form JFrPlayersManager
+     *
      * @param tournament
      * @throws java.rmi.RemoteException
      */
@@ -70,16 +76,19 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
     private volatile boolean running = true;
     javax.swing.Timer timer = null;
+
     private void setupRefreshTimer() {
         ActionListener taskPerformer;
         taskPerformer = new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent evt) {
-                if (!running){
+                if (!running) {
                     timer.stop();
                 }
                 try {
-                    if (!tournament.isOpen()) cleanClose();
+                    if (!tournament.isOpen()) {
+                        cleanClose();
+                    }
                     if (tournament.getLastTournamentModificationTime() > lastComponentsUpdateTime) {
                         updateAllViews();
                     }
@@ -92,8 +101,8 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         timer.start();
     }
 
-    /** This method is called from within the constructor to
-     * initialize the form.
+    /**
+     * This method is called from within the constructor to initialize the form.
      * Unlike initComponents, customInitComponents is editable
      */
     private void customInitComponents() throws RemoteException {
@@ -110,18 +119,18 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             pnlParticipation.add(tabCkbParticipation[i]);
             tabCkbParticipation[i].setBounds((i % 5) * 42 + 4, (i / 5) * 20 + 20, 40, 15);
         }
-               
+
         getRootPane().setDefaultButton(btnRegister);
 
         initCountriesList();
         initRatingListControls();
         resetPlayerControls();
         initPnlRegisteredPlayers();
-        
+
         this.updateAllViews();
     }
 
-    private void initCountriesList(){
+    private void initCountriesList() {
         File f = new File(Gotha.runningDirectory, "documents/iso_3166-1_list_en.xml");
         if (f == null) {
             System.out.println("Country list file not found");
@@ -131,54 +140,59 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         this.cbxCountry.removeAllItems();
         this.cbxCountry.addItem("  ");
 
-        if (alCountries == null) return;
+        if (alCountries == null) {
+            return;
+        }
 
-        for(Country c : alCountries){
+        for (Country c : alCountries) {
             cbxCountry.addItem(c.getAlpha2Code());
         }
     }
-    
-    private void initRatingListControls(){
+
+    private void initRatingListControls() {
         // Use the preferred rating list as in Preferences
         Preferences prefs = Preferences.userRoot().node(Gotha.strPreferences + "/playersmanager");
-        String defRL = prefs.get("defaultratinglist", "" );
+        String defRL = prefs.get("defaultratinglist", "");
         int rlType = RatingList.TYPE_UNDEFINED;
-        try{
+        try {
             rlType = Integer.parseInt(defRL);
-        }catch(Exception e){
+        } catch (Exception e) {
             rlType = RatingList.TYPE_UNDEFINED;
         }
         this.ckbRatingList.setSelected(true);
         this.btnSearchId.setVisible(false);
         this.txfSearchId.setVisible(false);
-        switch(rlType){
-            case RatingList.TYPE_UNDEFINED :
-                this.ckbRatingList.setSelected(false); break;
-            case RatingList.TYPE_EGF :
-                this.rdbEGF.setSelected(true); break;
-            case RatingList.TYPE_FFG :
-                this.rdbFFG.setSelected(true); break;
-            case RatingList.TYPE_AGA :
-                this.rdbAGA.setSelected(true); 
+        switch (rlType) {
+            case RatingList.TYPE_UNDEFINED:
+                this.ckbRatingList.setSelected(false);
+                break;
+            case RatingList.TYPE_EGF:
+                this.rdbEGF.setSelected(true);
+                break;
+            case RatingList.TYPE_FFG:
+                this.rdbFFG.setSelected(true);
+                break;
+            case RatingList.TYPE_AGA:
+                this.rdbAGA.setSelected(true);
                 this.btnSearchId.setVisible(true);
-                this.txfSearchId.setVisible(true); break;
-        }     
+                this.txfSearchId.setVisible(true);
+                break;
+        }
 
         this.resetRatingListControls();
     }
-    
 
     private void initPnlRegisteredPlayers() throws RemoteException {
         JFrGotha.formatColumn(tblRegisteredPlayers, REG_COL, "R", 10, JLabel.LEFT, JLabel.LEFT);
         JFrGotha.formatColumn(tblRegisteredPlayers, NAME_COL, "Name", 110, JLabel.LEFT, JLabel.LEFT);
         JFrGotha.formatColumn(tblRegisteredPlayers, USERNAME_COL, "User name", 110, JLabel.LEFT, JLabel.LEFT);
         JFrGotha.formatColumn(tblRegisteredPlayers, FIRSTNAME_COL, "First name", 80, JLabel.LEFT, JLabel.LEFT);
-        JFrGotha.formatColumn(tblRegisteredPlayers, COUNTRY_COL, "Co",30,  JLabel.LEFT, JLabel.LEFT);
+        JFrGotha.formatColumn(tblRegisteredPlayers, COUNTRY_COL, "Co", 30, JLabel.LEFT, JLabel.LEFT);
         JFrGotha.formatColumn(tblRegisteredPlayers, CLUB_COL, "Club", 40, JLabel.LEFT, JLabel.LEFT);
         JFrGotha.formatColumn(tblRegisteredPlayers, RANK_COL, "Rk", 30, JLabel.RIGHT, JLabel.RIGHT);
-        JFrGotha.formatColumn(tblRegisteredPlayers, RATING_COL, "Rating",  40, JLabel.RIGHT, JLabel.RIGHT);
-        JFrGotha.formatColumn(tblRegisteredPlayers, GRADE_COL, "Grade",  25, JLabel.RIGHT, JLabel.RIGHT);
-                
+        JFrGotha.formatColumn(tblRegisteredPlayers, RATING_COL, "Rating", 40, JLabel.RIGHT, JLabel.RIGHT);
+        JFrGotha.formatColumn(tblRegisteredPlayers, GRADE_COL, "Grade", 25, JLabel.RIGHT, JLabel.RIGHT);
+
         // Single selection
         tblRegisteredPlayers.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         updatePnlRegisteredPlayers(tournament.playersList());
@@ -206,10 +220,10 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         Collections.sort(displayedPlayersList, playerComparator);
 
         model.setRowCount(displayedPlayersList.size());
-        
+
         int tournamentType = 0;
         GeneralParameterSet gps = null;
-        
+
         try {
             TournamentParameterSet tps = tournament.getTournamentParameterSet();
             gps = tps.getGeneralParameterSet();
@@ -217,20 +231,24 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         } catch (RemoteException ex) {
             Logger.getLogger(JFrPlayersManager.class.getName()).log(Level.SEVERE, null, ex);
         }
-        if (tournamentType == TournamentParameterSet.TYPE_BREIZH) this.mniSortByBZHRat.setEnabled(true);
-        if (tournamentType == TournamentParameterSet.TYPE_BREIZH) 
-            JFrGotha.formatColumn(tblRegisteredPlayers, BZ_COL, "BZ",  25, JLabel.RIGHT, JLabel.RIGHT);
-        else JFrGotha.formatColumn(tblRegisteredPlayers, GRADE_COL, "Grade",  25, JLabel.RIGHT, JLabel.RIGHT);
+        if (tournamentType == TournamentParameterSet.TYPE_BREIZH) {
+            this.mniSortByBZHRat.setEnabled(true);
+        }
+        if (tournamentType == TournamentParameterSet.TYPE_BREIZH) {
+            JFrGotha.formatColumn(tblRegisteredPlayers, BZ_COL, "BZ", 25, JLabel.RIGHT, JLabel.RIGHT);
+        } else {
+            JFrGotha.formatColumn(tblRegisteredPlayers, GRADE_COL, "Grade", 25, JLabel.RIGHT, JLabel.RIGHT);
+        }
 
-        if (this.rdbLastName.isSelected()){
+        if (this.rdbLastName.isSelected()) {
             JFrGotha.formatColumn(tblRegisteredPlayers, NAME_COL, "Last name", 110, JLabel.LEFT, JLabel.LEFT);
             JFrGotha.formatColumn(tblRegisteredPlayers, USERNAME_COL, "", 0, JLabel.LEFT, JLabel.LEFT);
         }
-        if (this.rdbUserName.isSelected()){
+        if (this.rdbUserName.isSelected()) {
             JFrGotha.formatColumn(tblRegisteredPlayers, NAME_COL, "", 0, JLabel.LEFT, JLabel.LEFT);
             JFrGotha.formatColumn(tblRegisteredPlayers, USERNAME_COL, "User name", 110, JLabel.LEFT, JLabel.LEFT);
         }
-        
+
         for (Player p : displayedPlayersList) {
             int line = displayedPlayersList.indexOf(p);
             model.setValueAt((p.getRegisteringStatus().compareTo("PRE") == 0) ? "P" : "F", line, JFrPlayersManager.REG_COL);
@@ -241,16 +259,17 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             model.setValueAt(p.getCountry(), line, JFrPlayersManager.COUNTRY_COL);
             model.setValueAt(p.getClub(), line, JFrPlayersManager.CLUB_COL);
             model.setValueAt(p.getRating(), line, JFrPlayersManager.RATING_COL);
-            if (tournamentType == TournamentParameterSet.TYPE_BREIZH)
-                model.setValueAt("" + (p.bzhGroup(gps) +1), line, JFrPlayersManager.BZ_COL);
-            else
+            if (tournamentType == TournamentParameterSet.TYPE_BREIZH) {
+                model.setValueAt("" + (p.bzhGroup(gps) + 1), line, JFrPlayersManager.BZ_COL);
+            } else {
                 model.setValueAt(p.getStrGrade(), line, JFrPlayersManager.GRADE_COL);
+            }
         }
     }
 
-    private void resetRatingListControls() {                
+    private void resetRatingListControls() {
         boolean bRL = this.ckbRatingList.isSelected();
-               
+
         this.rdbEGF.setVisible(bRL);
         this.rdbFFG.setVisible(bRL);
         this.rdbAGA.setVisible(bRL);
@@ -259,52 +278,68 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         this.rdbLevenshtein.setVisible(bRL);
         this.btnSearchId.setVisible(false);
         this.txfSearchId.setVisible(false);
-                
+
         int rlType = RatingList.TYPE_UNDEFINED;
-        if (bRL){
-            if (this.rdbEGF.isSelected()) rlType = RatingList.TYPE_EGF;
-            if (this.rdbFFG.isSelected()) rlType = RatingList.TYPE_FFG;
-            if (this.rdbAGA.isSelected()) rlType = RatingList.TYPE_AGA;
+        if (bRL) {
+            if (this.rdbEGF.isSelected()) {
+                rlType = RatingList.TYPE_EGF;
+            }
+            if (this.rdbFFG.isSelected()) {
+                rlType = RatingList.TYPE_FFG;
+            }
+            if (this.rdbAGA.isSelected()) {
+                rlType = RatingList.TYPE_AGA;
+            }
         }
         // Save current rating list into Preferences
         Preferences prefs = Preferences.userRoot().node(Gotha.strPreferences + "/playersmanager");
         prefs.put("defaultratinglist", "" + rlType);
 
         this.useRatingList(rlType);
-                
-        switch(rlType){
-            case RatingList.TYPE_EGF :
+
+        switch (rlType) {
+            case RatingList.TYPE_EGF:
                 this.btnUpdateRatingList.setText("Update EGF rating list from ...");
                 break;
-            case RatingList.TYPE_FFG :
+            case RatingList.TYPE_FFG:
                 this.btnUpdateRatingList.setText("Update FFG rating list from ...");
                 break;
-            case RatingList.TYPE_AGA :
+            case RatingList.TYPE_AGA:
                 this.btnUpdateRatingList.setText("Update AGA rating list from ...");
                 this.btnSearchId.setVisible(true);
                 this.txfSearchId.setVisible(true);
                 break;
-            default :
+            default:
                 this.btnUpdateRatingList.setText("Update rating list");
-        }        
-        
+        }
+
         this.rdbRankFromGoR.setVisible(false);
         this.rdbRankFromGrade.setVisible(false);
         this.rdbRankFromGradeGoR.setVisible(false);
-        
+
         if (ratingList.getRatingListType() == RatingList.TYPE_EGF) {
             this.rdbRankFromGoR.setVisible(true);
             this.rdbRankFromGrade.setVisible(true);
-            this.rdbRankFromGradeGoR.setVisible(true);
-        } 
+            if (Gotha.getPreference("rankPL").equals("true")) {
+                this.rdbRankFromGradeGoR.setVisible(true);
+                this.btRankFromGradeGoRInfo.setVisible(true);
+            } else {
+                this.rdbRankFromGradeGoR.setVisible(false);
+                this.btRankFromGradeGoRInfo.setVisible(false);
+                if (this.rdbRankFromGradeGoR.isSelected()) {
+                    this.rdbRankFromGoR.setSelected(true);
+                }
+            }
+
+        }
         if (ratingList.getRatingListType() == RatingList.TYPE_FFG) {
             this.rdbRankFromGoR.setSelected(true);
         }
         if (ratingList.getRatingListType() == RatingList.TYPE_AGA) {
             this.rdbRankFromGoR.setSelected(true);
         }
-        
-        if (ratingList.getRatingListType() == RatingList.TYPE_UNDEFINED) {           
+
+        if (ratingList.getRatingListType() == RatingList.TYPE_UNDEFINED) {
             cbxRatingList.setEnabled(false);
             cbxRatingList.setVisible(true);
             txfPlayerNameChoice.setEnabled(false);
@@ -313,7 +348,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             scpPlayerNameChoice.setVisible(false);
             lstPlayerNameChoice.setEnabled(false);
             lstPlayerNameChoice.setVisible(false);
-            
+
             txfName.requestFocusInWindow();
         } else {
             if (rdbFirstCharacters.isSelected()) {
@@ -321,12 +356,12 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             } else {
                 resetControlsForLevenshteinSearching();
             }
-            
+
         }
     }
 
     // Reset player related controls
-    private void resetPlayerControls(){
+    private void resetPlayerControls() {
         this.playerMode = JFrPlayersManager.PLAYER_MODE_NEW;
         txfName.setText("");
         txfFirstName.setText("");
@@ -354,9 +389,12 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             tabCkbParticipation[i].setEnabled(true);
         }
         Preferences prefs = Preferences.userRoot().node(Gotha.strPreferences + "/playersmanager");
-        String defRS = prefs.get("defaultregistration", "FIN" );
-        if (defRS.equals("PRE")) this.rdbPreliminary.setSelected(true);
-        else this.rdbFinal.setSelected(true);
+        String defRS = prefs.get("defaultregistration", "FIN");
+        if (defRS.equals("PRE")) {
+            this.rdbPreliminary.setSelected(true);
+        } else {
+            this.rdbFinal.setSelected(true);
+        }
         this.rdbPreliminary.setEnabled(true);
         this.rdbFinal.setEnabled(true);
         this.btnRegister.setText(("Register"));
@@ -364,7 +402,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         setPnlParticipationVisibility();
     }
 
-    private void setPnlParticipationVisibility(){
+    private void setPnlParticipationVisibility() {
         //  set pnlPartipation height to what is good for actual number of rounds
         GeneralParameterSet gps = null;
         try {
@@ -383,10 +421,10 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         }
     }
 
-    /** This method is called from within the constructor to
-     * initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is
-     * always regenerated by the Form Editor.
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
      */
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -551,11 +589,17 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         setIconImage(getIconImage());
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                formWindowActivated(evt);
+            }
             public void windowClosed(java.awt.event.WindowEvent evt) {
                 formWindowClosed(evt);
             }
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
+            }
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
             }
         });
         getContentPane().setLayout(null);
@@ -565,22 +609,22 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         jLabel2.setText("First name");
         pnlPlayer.add(jLabel2);
-        jLabel2.setBounds(10, 280, 60, 14);
+        jLabel2.setBounds(10, 280, 60, 16);
 
         jLabel3.setText("Origin");
         jLabel3.setToolTipText("from 30K to 9D");
         pnlPlayer.add(jLabel3);
-        jLabel3.setBounds(120, 370, 55, 14);
+        jLabel3.setBounds(120, 370, 55, 16);
 
         jLabel4.setText("Country");
         jLabel4.setToolTipText("Country where the player lives (2 letters)");
         pnlPlayer.add(jLabel4);
-        jLabel4.setBounds(10, 320, 60, 14);
+        jLabel4.setBounds(10, 320, 60, 16);
 
         jLabel5.setText("Club");
         jLabel5.setToolTipText("");
         pnlPlayer.add(jLabel5);
-        jLabel5.setBounds(10, 340, 60, 14);
+        jLabel5.setBounds(10, 340, 60, 16);
 
         jLabel6.setText("FFG Lic");
         pnlPlayer.add(jLabel6);
@@ -588,7 +632,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         jLabel7.setText("EGF PIN");
         pnlPlayer.add(jLabel7);
-        jLabel7.setBounds(10, 435, 60, 14);
+        jLabel7.setBounds(10, 435, 60, 16);
 
         txfName.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
@@ -596,7 +640,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(txfName);
-        txfName.setBounds(70, 260, 100, 20);
+        txfName.setBounds(70, 260, 100, 22);
 
         txfFirstName.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
@@ -604,7 +648,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(txfFirstName);
-        txfFirstName.setBounds(70, 280, 100, 20);
+        txfFirstName.setBounds(70, 280, 100, 22);
 
         txfRank.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         txfRank.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -615,27 +659,27 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         pnlPlayer.add(txfRank);
         txfRank.setBounds(180, 405, 40, 20);
         pnlPlayer.add(txfClub);
-        txfClub.setBounds(70, 340, 50, 20);
+        txfClub.setBounds(70, 340, 50, 22);
         pnlPlayer.add(txfFfgLicence);
-        txfFfgLicence.setBounds(230, 435, 55, 20);
+        txfFfgLicence.setBounds(230, 435, 55, 22);
         pnlPlayer.add(txfEgfPin);
-        txfEgfPin.setBounds(70, 435, 90, 20);
+        txfEgfPin.setBounds(70, 435, 90, 22);
 
         txfRatingOrigin.setEditable(false);
         txfRatingOrigin.setFocusable(false);
         pnlPlayer.add(txfRatingOrigin);
-        txfRatingOrigin.setBounds(180, 370, 70, 20);
+        txfRatingOrigin.setBounds(180, 370, 70, 22);
 
         txfRating.setEditable(false);
         txfRating.setFocusable(false);
         pnlPlayer.add(txfRating);
-        txfRating.setBounds(70, 370, 40, 20);
+        txfRating.setBounds(70, 370, 40, 22);
 
         txfFfgLicenceStatus.setEditable(false);
         txfFfgLicenceStatus.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txfFfgLicenceStatus.setFocusable(false);
         pnlPlayer.add(txfFfgLicenceStatus);
-        txfFfgLicenceStatus.setBounds(290, 435, 15, 20);
+        txfFfgLicenceStatus.setBounds(290, 435, 15, 22);
 
         pnlParticipation.setBorder(javax.swing.BorderFactory.createTitledBorder("Participation"));
         pnlParticipation.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
@@ -670,14 +714,14 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         rdbPreliminary.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         rdbPreliminary.setText("Preliminary");
         pnlRegistration.add(rdbPreliminary);
-        rdbPreliminary.setBounds(10, 14, 90, 21);
+        rdbPreliminary.setBounds(10, 14, 90, 25);
 
         grpRegistration.add(rdbFinal);
         rdbFinal.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         rdbFinal.setSelected(true);
         rdbFinal.setText("Final");
         pnlRegistration.add(rdbFinal);
-        rdbFinal.setBounds(110, 14, 90, 21);
+        rdbFinal.setBounds(110, 14, 90, 25);
 
         pnlPlayer.add(pnlRegistration);
         pnlRegistration.setBounds(10, 465, 240, 40);
@@ -690,7 +734,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         jLabel1.setText("Last name");
         pnlPlayer.add(jLabel1);
-        jLabel1.setBounds(10, 260, 60, 14);
+        jLabel1.setBounds(10, 260, 60, 16);
 
         lblFfgLicenceStatus.setFont(new java.awt.Font("Tahoma", 2, 11)); // NOI18N
         lblFfgLicenceStatus.setForeground(new java.awt.Color(255, 0, 102));
@@ -731,7 +775,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(cbxRatingList);
-        cbxRatingList.setBounds(260, 30, 220, 20);
+        cbxRatingList.setBounds(260, 30, 220, 22);
 
         txfPlayerNameChoice.setText("Enter approximate name and firstname");
         txfPlayerNameChoice.addTextListener(new java.awt.event.TextListener() {
@@ -767,7 +811,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         ckbWelcomeSheet.setText("Print Welcome sheet");
         ckbWelcomeSheet.setToolTipText("Welcome sheet can be edited in welcomesheet/welcomesheet.html");
         pnlPlayer.add(ckbWelcomeSheet);
-        ckbWelcomeSheet.setBounds(10, 540, 220, 23);
+        ckbWelcomeSheet.setBounds(10, 540, 220, 25);
 
         scpWelcomeSheet.setViewportView(txpWelcomeSheet);
 
@@ -782,17 +826,17 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         pgbRatingList.setStringPainted(true);
         pnlPlayer.add(pgbRatingList);
-        pgbRatingList.setBounds(260, 30, 220, 17);
+        pgbRatingList.setBounds(260, 30, 220, 19);
 
         jLabel10.setText("Rank");
         jLabel10.setToolTipText("from 30K to 9D");
         pnlPlayer.add(jLabel10);
-        jLabel10.setBounds(120, 410, 55, 14);
+        jLabel10.setBounds(120, 410, 55, 16);
 
         jLabel11.setText("Rating");
         jLabel11.setToolTipText("from 30K to 9D");
         pnlPlayer.add(jLabel11);
-        jLabel11.setBounds(10, 370, 60, 14);
+        jLabel11.setBounds(10, 370, 60, 16);
 
         btnChangeRating.setText("Change rating");
         btnChangeRating.setFocusable(false);
@@ -802,7 +846,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(btnChangeRating);
-        btnChangeRating.setBounds(260, 370, 170, 23);
+        btnChangeRating.setBounds(260, 370, 170, 25);
 
         grpSetRank.add(rdbRankFromGoR);
         rdbRankFromGoR.setText("set Rank from rating (GoR)");
@@ -833,7 +877,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbRankFromGradeGoR);
-        rdbRankFromGradeGoR.setBounds(20, 205, 180, 23);
+        rdbRankFromGradeGoR.setBounds(20, 205, 180, 25);
 
         btRankFromGradeGoRInfo.setText("Info");
         btRankFromGradeGoRInfo.addActionListener(new java.awt.event.ActionListener() {
@@ -842,7 +886,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(btRankFromGradeGoRInfo);
-        btRankFromGradeGoRInfo.setBounds(200, 200, 60, 23);
+        btRankFromGradeGoRInfo.setBounds(200, 200, 60, 25);
 
         ckbRatingList.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
         ckbRatingList.setText("Use a rating list");
@@ -862,7 +906,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbFFG);
-        rdbFFG.setBounds(70, 60, 130, 23);
+        rdbFFG.setBounds(70, 60, 130, 25);
 
         grpRatingList.add(rdbAGA);
         rdbAGA.setText("AGA");
@@ -872,7 +916,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbAGA);
-        rdbAGA.setBounds(70, 80, 130, 23);
+        rdbAGA.setBounds(70, 80, 130, 25);
 
         grpRatingList.add(rdbEGF);
         rdbEGF.setSelected(true);
@@ -883,7 +927,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(rdbEGF);
-        rdbEGF.setBounds(70, 40, 130, 23);
+        rdbEGF.setBounds(70, 40, 130, 25);
 
         btnUpdateRatingList.setText("Update rating list");
         btnUpdateRatingList.addActionListener(new java.awt.event.ActionListener() {
@@ -892,7 +936,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(btnUpdateRatingList);
-        btnUpdateRatingList.setBounds(20, 110, 220, 23);
+        btnUpdateRatingList.setBounds(20, 110, 220, 25);
 
         btnSearchId.setText("Search by Id");
         btnSearchId.addActionListener(new java.awt.event.ActionListener() {
@@ -907,9 +951,9 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         jLabel12.setText("AGA ID");
         pnlPlayer.add(jLabel12);
-        jLabel12.setBounds(330, 435, 60, 14);
+        jLabel12.setBounds(330, 435, 60, 16);
         pnlPlayer.add(txfAgaId);
-        txfAgaId.setBounds(390, 435, 90, 20);
+        txfAgaId.setBounds(390, 435, 90, 22);
         pnlPlayer.add(lblPhoto);
         lblPhoto.setBounds(170, 250, 80, 115);
 
@@ -921,7 +965,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         jLabel13.setText("Grade");
         pnlPlayer.add(jLabel13);
-        jLabel13.setBounds(10, 405, 60, 14);
+        jLabel13.setBounds(10, 405, 60, 16);
 
         txfGrade.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
@@ -929,7 +973,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayer.add(txfGrade);
-        txfGrade.setBounds(70, 405, 40, 20);
+        txfGrade.setBounds(70, 405, 40, 22);
 
         jLabel14.setFont(new java.awt.Font("Tahoma", 2, 11)); // NOI18N
         jLabel14.setText("user name");
@@ -939,7 +983,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         txfUserName.setToolTipText("For online tournaments");
         pnlPlayer.add(txfUserName);
-        txfUserName.setBounds(320, 405, 100, 20);
+        txfUserName.setBounds(320, 405, 100, 22);
 
         getContentPane().add(pnlPlayer);
         pnlPlayer.setBounds(10, 0, 494, 560);
@@ -958,12 +1002,12 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         txfNbPlFin.setEditable(false);
         txfNbPlFin.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         pnlPlayersList.add(txfNbPlFin);
-        txfNbPlFin.setBounds(10, 50, 40, 20);
+        txfNbPlFin.setBounds(10, 50, 40, 22);
 
         txfNbPlPre.setEditable(false);
         txfNbPlPre.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         pnlPlayersList.add(txfNbPlPre);
-        txfNbPlPre.setBounds(10, 30, 40, 20);
+        txfNbPlPre.setBounds(10, 30, 40, 22);
 
         scpRegisteredPlayers.setToolTipText("");
 
@@ -1013,7 +1057,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         jLabel15.setText("Display");
         pnlPlayersList.add(jLabel15);
-        jLabel15.setBounds(280, 40, 50, 14);
+        jLabel15.setBounds(280, 40, 50, 16);
 
         grpDisplayName.add(rdbLastName);
         rdbLastName.setSelected(true);
@@ -1024,7 +1068,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayersList.add(rdbLastName);
-        rdbLastName.setBounds(330, 30, 110, 23);
+        rdbLastName.setBounds(330, 30, 110, 25);
 
         grpDisplayName.add(rdbUserName);
         rdbUserName.setText("User name");
@@ -1034,7 +1078,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
         });
         pnlPlayersList.add(rdbUserName);
-        rdbUserName.setBounds(330, 50, 110, 23);
+        rdbUserName.setBounds(330, 50, 110, 25);
 
         getContentPane().add(pnlPlayersList);
         pnlPlayersList.setBounds(510, 0, 470, 520);
@@ -1072,8 +1116,8 @@ public class JFrPlayersManager extends javax.swing.JFrame {
     private String normalizeCase(String name) {
         StringBuilder sb = new StringBuilder();
         Pattern namePattern = Pattern.compile(
-                "(?:(da|de|degli|del|der|di|el|la|le|ter|und|van|vom|von|zu|zum)" +
-                "|(.+?))(?:\\b|(?=_))([- _]?)", Pattern.CASE_INSENSITIVE);
+                "(?:(da|de|degli|del|der|di|el|la|le|ter|und|van|vom|von|zu|zum)"
+                + "|(.+?))(?:\\b|(?=_))([- _]?)", Pattern.CASE_INSENSITIVE);
         Matcher matcher = namePattern.matcher(name.trim().toLowerCase());
         while (matcher.find()) {
             String noblePart = matcher.group(1);
@@ -1190,27 +1234,32 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             modifySelectedPlayer();
         }
         // Right click
-        if (evt.getModifiers() != InputEvent.BUTTON3_MASK) return;
+        if (evt.getModifiers() != InputEvent.BUTTON3_MASK) {
+            return;
+        }
         Point p = evt.getLocationOnScreen();
         pupRegisteredPlayers.setLocation(p);
-        
+
         int tournamentType = 0;
         try {
             tournamentType = tournament.tournamentType();
         } catch (RemoteException ex) {
             Logger.getLogger(JFrPlayersManager.class.getName()).log(Level.SEVERE, null, ex);
         }
-        if (tournamentType == TournamentParameterSet.TYPE_BREIZH) this.mniSortByBZHRat.setEnabled(true);
-        else this.mniSortByBZHRat.setEnabled(false);
+        if (tournamentType == TournamentParameterSet.TYPE_BREIZH) {
+            this.mniSortByBZHRat.setEnabled(true);
+        } else {
+            this.mniSortByBZHRat.setEnabled(false);
+        }
 
-        pupRegisteredPlayers.setVisible(true);        
+        pupRegisteredPlayers.setVisible(true);
     }//GEN-LAST:event_tblRegisteredPlayersMouseClicked
 
     private void btnCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCloseActionPerformed
         this.cleanClose();
     }//GEN-LAST:event_btnCloseActionPerformed
 
-    private void cleanClose(){
+    private void cleanClose() {
         running = false;
         dispose();
     }
@@ -1277,8 +1326,8 @@ public class JFrPlayersManager extends javax.swing.JFrame {
                 while (strNumber.length() < 5) {
                     strNumber = " " + strNumber;
                 }
-                vS.addElement("(" + d + ")" + strNumber + " " + rP.getName() + " " + rP.getFirstName() + " " +
-                        rP.getCountry() + " " + rP.getClub() + " " + rP.getStrRawRating());
+                vS.addElement("(" + d + ")" + strNumber + " " + rP.getName() + " " + rP.getFirstName() + " "
+                        + rP.getCountry() + " " + rP.getClub() + " " + rP.getStrRawRating());
             }
         }
         if (vS.isEmpty()) {
@@ -1332,8 +1381,8 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         cbxRatingList.removeAllItems();
         cbxRatingList.addItem("");
         for (RatedPlayer rP : ratingList.getALRatedPlayers()) {
-            cbxRatingList.addItem(this.ratingList.getRatedPlayerString(rP));        
-            
+            cbxRatingList.addItem(this.ratingList.getRatedPlayerString(rP));
+
         }
         if (nbPlayersInRL == 0) {
             ratingList.setRatingListType(RatingList.TYPE_UNDEFINED);
@@ -1354,9 +1403,9 @@ public class JFrPlayersManager extends javax.swing.JFrame {
                     strType = "AGA rating list";
                     break;
             }
-            lblRatingList.setText(strType + " " +
-                    ratingList.getStrPublicationDate() +
-                    " " + nbPlayersInRL + " players");
+            lblRatingList.setText(strType + " "
+                    + ratingList.getStrPublicationDate()
+                    + " " + nbPlayersInRL + " players");
         }
     }
 
@@ -1379,25 +1428,27 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         int rating;
         int rank = Player.convertKDPToInt(txfRank.getText());
-        if (rank <= -30){
+        if (rank <= -30) {
             String strRank = Player.convertIntToKD(rank);
             strRank = JOptionPane.showInputDialog("Please, enter/confirm the real or probable rank, between 30K and 9D", strRank);
             rank = Player.convertKDPToInt(strRank);
         };
 
         String strOrigin;
-        try{
+        try {
             strOrigin = txfRatingOrigin.getText();
             rating = new Integer(txfRating.getText()).intValue();
-        }catch(Exception e){
+        } catch (Exception e) {
             strOrigin = "INI";
             rating = Player.ratingFromRank(rank);
         }
-        
+
         int smmsCorrection;
         try {
             String strCorr = txfSMMSCorrection.getText();
-            if (strCorr.substring(0, 1).equals("+")) strCorr = strCorr.substring(1);
+            if (strCorr.substring(0, 1).equals("+")) {
+                strCorr = strCorr.substring(1);
+            }
             smmsCorrection = Integer.parseInt(strCorr);
         } catch (NumberFormatException ex) {
             smmsCorrection = 0;
@@ -1408,7 +1459,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
                     txfName.getText(),
                     txfFirstName.getText(),
                     txfUserName.getText(),
-                    ((String)cbxCountry.getSelectedItem()).trim(),
+                    ((String) cbxCountry.getSelectedItem()).trim(),
                     txfClub.getText().trim(),
                     txfEgfPin.getText(),
                     txfFfgLicence.getText(),
@@ -1423,7 +1474,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
                     strRegistration);
 
             boolean[] bPart = new boolean[Gotha.MAX_NUMBER_OF_ROUNDS];
-            
+
             int nbRounds = 0;
             try {
                 nbRounds = tournament.getTournamentParameterSet().getGeneralParameterSet().getNumberOfRounds();
@@ -1433,10 +1484,10 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             for (int i = 0; i < nbRounds; i++) {
                 bPart[i] = tabCkbParticipation[i].isSelected();
             }
-           for (int i = nbRounds; i < Gotha.MAX_NUMBER_OF_ROUNDS; i++) {
+            for (int i = nbRounds; i < Gotha.MAX_NUMBER_OF_ROUNDS; i++) {
                 bPart[i] = tabCkbParticipation[nbRounds - 1].isSelected();
             }
-        p.setParticipating(bPart);
+            p.setParticipating(bPart);
         } catch (PlayerException pe) {
             JOptionPane.showMessageDialog(this, pe.getMessage(), "Message", JOptionPane.ERROR_MESSAGE);
             return;
@@ -1446,7 +1497,9 @@ public class JFrPlayersManager extends javax.swing.JFrame {
                 tournament.addPlayer(p);
                 // Keep current registration status as default registration status
                 strRegistration = "FIN";
-                if (grpRegistration.getSelection() == rdbPreliminary.getModel()) strRegistration = "PRE";
+                if (grpRegistration.getSelection() == rdbPreliminary.getModel()) {
+                    strRegistration = "PRE";
+                }
                 Preferences prefs = Preferences.userRoot().node(Gotha.strPreferences + "/playersmanager");
                 prefs.put("defaultregistration", strRegistration);
 
@@ -1464,7 +1517,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
         } else if (this.playerMode == JFrPlayersManager.PLAYER_MODE_MODIF) {
             try {
-                if (tournament.isPlayerImplied(p)){
+                if (tournament.isPlayerImplied(p)) {
                     p.setRegisteringStatus("FIN");
                 }
                 tournament.modifyPlayer(playerInModification, p);
@@ -1479,11 +1532,11 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             }
             this.tournamentChanged();
             resetPlayerControls();
-            
+
         }
         // Print Welcome sheet
         if (this.ckbWelcomeSheet.isSelected()) {
-            instanciateWelcomeSheet(new File(Gotha.runningDirectory, "welcomesheet/welcomesheet.html"), 
+            instanciateWelcomeSheet(new File(Gotha.runningDirectory, "welcomesheet/welcomesheet.html"),
                     new File(Gotha.runningDirectory, "welcomesheet/actualwelcomesheet.html"), p);
             try {
                 URL url = new File(Gotha.runningDirectory, "welcomesheet/actualwelcomesheet.html").toURI().toURL();
@@ -1517,41 +1570,42 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
     private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
         this.pupRegisteredPlayers.setVisible(false);
-        
+
         this.ratingList = null;
         Runtime.getRuntime().gc();
     }//GEN-LAST:event_formWindowClosed
 
     private void btnChangeRatingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnChangeRatingActionPerformed
         int oldRating;
-        try{
-            oldRating = Integer.parseInt(this.txfRating.getText());   
-        }
-        catch(NumberFormatException e){
+        try {
+            oldRating = Integer.parseInt(this.txfRating.getText());
+        } catch (NumberFormatException e) {
             oldRating = 0;
         }
-        
+
         String strMessage = "Enter new rating (" + Player.MIN_RATING + " <= rating <= " + Player.MAX_RATING + ")";
         String strResponse = JOptionPane.showInputDialog(strMessage);
         int newRating = oldRating;
-        try{
+        try {
             newRating = Integer.parseInt(strResponse);
-            if (newRating < Player.MIN_RATING) 
+            if (newRating < Player.MIN_RATING) {
                 newRating = Player.MIN_RATING;
-            if (newRating > Player.MAX_RATING) 
+            }
+            if (newRating > Player.MAX_RATING) {
                 newRating = Player.MAX_RATING;
-        }catch(Exception e){
-            newRating = oldRating;    
+            }
+        } catch (Exception e) {
+            newRating = oldRating;
         }
-        
-        if (newRating != oldRating){
+
+        if (newRating != oldRating) {
             this.txfRating.setText("" + newRating);
             this.txfRatingOrigin.setText("MAN");
         }
     }//GEN-LAST:event_btnChangeRatingActionPerformed
 
     private void txfRankFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txfRankFocusLost
-               this.manageRankGradeAndRatingValues();
+        this.manageRankGradeAndRatingValues();
     }//GEN-LAST:event_txfRankFocusLost
 
     private void rdbRankFromGradeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rdbRankFromGradeActionPerformed
@@ -1569,20 +1623,26 @@ public class JFrPlayersManager extends javax.swing.JFrame {
     // See also btnUpdateRatingListActionPerformed, which should stay a clone
     private void btnUpdateRatingListActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateRatingListActionPerformed
         int rlType = RatingList.TYPE_UNDEFINED;
-        if (!Gotha.isRatingListsDownloadEnabled()){
+        if (!Gotha.isRatingListsDownloadEnabled()) {
             String strMessage = "Access to Rating lists is currently disabled.\nSee Options .. Preferences menu item";
             JOptionPane.showMessageDialog(this, strMessage, "Message", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        if (this.rdbEGF.isSelected()) rlType = RatingList.TYPE_EGF;
-        if (this.rdbFFG.isSelected()) rlType = RatingList.TYPE_FFG;
-        if (this.rdbAGA.isSelected()) rlType = RatingList.TYPE_AGA;
+        if (this.rdbEGF.isSelected()) {
+            rlType = RatingList.TYPE_EGF;
+        }
+        if (this.rdbFFG.isSelected()) {
+            rlType = RatingList.TYPE_FFG;
+        }
+        if (this.rdbAGA.isSelected()) {
+            rlType = RatingList.TYPE_AGA;
+        }
 
         String strDefaultURL;
         File fDefaultFile;
         String strPrompt;
-        
-        switch(rlType){
+
+        switch (rlType) {
             case RatingList.TYPE_EGF:
                 strDefaultURL = "https://www.europeangodatabase.eu/EGD/EGD_2_0/downloads/allworld_lp.html";
                 fDefaultFile = new File(Gotha.runningDirectory, "ratinglists/egf_db.txt");
@@ -1602,10 +1662,12 @@ public class JFrPlayersManager extends javax.swing.JFrame {
                 System.out.println("btnUpdateRatingListActionPerformed : Internal error");
                 return;
         }
-        
+
         try {
             String str = JOptionPane.showInputDialog(strPrompt, strDefaultURL);
-            if (str == null ) return;
+            if (str == null) {
+                return;
+            }
             this.lblRatingList.setText("Download in progress");
             lblRatingList.paintImmediately(0, 0, lblRatingList.getWidth(), lblRatingList.getHeight());
             Gotha.download(this.pgbRatingList, str, fDefaultFile);
@@ -1614,7 +1676,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Unreachable file\nRating list could not be loaded", "Message", JOptionPane.ERROR_MESSAGE);
         }
-        this.useRatingList(rlType);        
+        this.useRatingList(rlType);
 
     }//GEN-LAST:event_btnUpdateRatingListActionPerformed
 
@@ -1630,7 +1692,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             updatePnlRegisteredPlayers(tournament.playersList());
         } catch (RemoteException ex) {
             Logger.getLogger(JFrPlayersManager.class.getName()).log(Level.SEVERE, null, ex);
-        }        
+        }
     }//GEN-LAST:event_mniSortByGradeActionPerformed
 
     private void mniSortByRatingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSortByRatingActionPerformed
@@ -1640,17 +1702,19 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             updatePnlRegisteredPlayers(tournament.playersList());
         } catch (RemoteException ex) {
             Logger.getLogger(JFrPlayersManager.class.getName()).log(Level.SEVERE, null, ex);
-        }        
+        }
     }//GEN-LAST:event_mniSortByRatingActionPerformed
 
     private void btnSearchIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchIdActionPerformed
         String strId = this.txfSearchId.getText();
         strId = strId.trim();
         int iRP = this.ratingList.getRatedPlayerByAGAID(strId);
-        if (iRP < 0) return;
+        if (iRP < 0) {
+            return;
+        }
         this.updatePlayerControlsFromRatingList(iRP);
-        
-        
+
+
     }//GEN-LAST:event_btnSearchIdActionPerformed
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
@@ -1664,7 +1728,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
             updatePnlRegisteredPlayers(tournament.playersList());
         } catch (RemoteException ex) {
             Logger.getLogger(JFrPlayersManager.class.getName()).log(Level.SEVERE, null, ex);
-        }        
+        }
     }//GEN-LAST:event_mniSortByBZHRatActionPerformed
 
     private void processDisplayNameChangeEvent(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_processDisplayNameChangeEvent
@@ -1680,30 +1744,53 @@ public class JFrPlayersManager extends javax.swing.JFrame {
     }//GEN-LAST:event_rdbRankFromGradeGoRActionPerformed
 
     private void btRankFromGradeGoRInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btRankFromGradeGoRInfoActionPerformed
-       JOptionPane.showMessageDialog(this, "Rank ustawiany jest wstępnie według ostatniego stopnia: jego podwyższenie następuje dla GoR modelowy +50, a obniżenie GoR modelowy -101", "set Rank from Grade + GoR", JOptionPane.INFORMATION_MESSAGE);
+        //JOptionPane.showMessageDialog(this, "Rank ustawiany jest wstępnie według ostatniego stopnia: jego podwyższenie następuje dla GoR modelowy +50, a obniżenie GoR modelowy -101", "set Rank from Grade + GoR", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, "Rank is set initially based on last grade: its increase is possible with model GoR +50, and decrease with model GoR -101", "set Rank from Grade + GoR", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_btRankFromGradeGoRInfoActionPerformed
-    
-    private void manageRankGradeAndRatingValues(){
-        if (txfRank.getText().equals("") && !txfGrade.getText().equals("")){
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        if (!Gotha.getPreference("rankPL").equals("true")) {
+            this.rdbRankFromGradeGoR.setVisible(false);
+            this.btRankFromGradeGoRInfo.setVisible(false);
+            if (this.rdbRankFromGradeGoR.isSelected()) {
+                this.rdbRankFromGoR.setSelected(true);
+            }
+        }
+    }//GEN-LAST:event_formWindowOpened
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+        if (!Gotha.getPreference("rankPL").equals("true")) {
+            this.rdbRankFromGradeGoR.setVisible(false);
+            this.btRankFromGradeGoRInfo.setVisible(false);
+            if (this.rdbRankFromGradeGoR.isSelected()) {
+                this.rdbRankFromGoR.setSelected(true);
+            }
+        }
+    }//GEN-LAST:event_formWindowActivated
+
+    private void manageRankGradeAndRatingValues() {
+        if (txfRank.getText().equals("") && !txfGrade.getText().equals("")) {
             int r = Player.convertKDPToInt(txfGrade.getText());
             txfRank.setText(Player.convertIntToKD(r));
         }
-        if (txfGrade.getText().equals("") && !txfRank.getText().equals("")){
+        if (txfGrade.getText().equals("") && !txfRank.getText().equals("")) {
             txfGrade.setText(txfRank.getText());
         }
-        
+
         String strRank = this.txfRank.getText();
-        if (strRank.equals("")) return;
+        if (strRank.equals("")) {
+            return;
+        }
         int rank = Player.convertKDPToInt(strRank);
-        if (this.txfRating.getText().equals("")){
+        if (this.txfRating.getText().equals("")) {
             int rating = rank * 100 + 2100;
             this.txfRating.setText("" + rating);
             this.txfRatingOrigin.setText("INI");
         }
-        
+
     }
-    
-    
+
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btRankFromGradeGoRInfo;
     private javax.swing.JButton btnChangeRating;
@@ -1829,20 +1916,27 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         int stdRating = rP.getStdRating();
         txfRating.setText("" + stdRating);
         String strRatingOrigin = rP.getRatingOrigin();
-        if (strRatingOrigin.equals("EGF")) 
+        if (strRatingOrigin.equals("EGF")) {
             strRatingOrigin += " : " + rP.getStrRawRating();
-        if (strRatingOrigin.equals("FFG")) 
+        }
+        if (strRatingOrigin.equals("FFG")) {
             strRatingOrigin += " : " + rP.getStrRawRating();
-        if (strRatingOrigin.equals("AGA")) 
+        }
+        if (strRatingOrigin.equals("AGA")) {
             strRatingOrigin += " : " + rP.getStrRawRating();
+        }
         txfRatingOrigin.setText(strRatingOrigin);
         this.txfSMMSCorrection.setText("" + 0);
         int rank = Player.rankFromRating(stdRating);
-        if (this.rdbRankFromGrade.isSelected()) rank = Player.convertKDPToInt(rP.getStrGrade());
-        if (this.rdbRankFromGradeGoR.isSelected()) rank = Player.rankFromGradeRating(rP.getStrGrade(),stdRating);
+        if (this.rdbRankFromGrade.isSelected()) {
+            rank = Player.convertKDPToInt(rP.getStrGrade());
+        }
+        if (this.rdbRankFromGradeGoR.isSelected()) {
+            rank = Player.rankFromGradeRating(rP.getStrGrade(), stdRating);
+        }
         txfRank.setText(Player.convertIntToKD(rank));
         txfGrade.setText(rP.getStrGrade());
-        
+
         cbxCountry.setSelectedItem(rP.getCountry());
         txfClub.setText(rP.getClub());
         txfFfgLicence.setText(rP.getFfgLicence());
@@ -1850,25 +1944,26 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         if (rP.getFfgLicenceStatus().compareTo("-") == 0) {
             lblFfgLicenceStatus.setText("Non licencié");
             lblFfgLicenceStatus.setForeground(Color.RED);
-        }
-        else if (rP.getFfgLicenceStatus().compareTo("C") == 0){
-            lblFfgLicenceStatus.setText("Licence loisir"); 
+        } else if (rP.getFfgLicenceStatus().compareTo("C") == 0) {
+            lblFfgLicenceStatus.setText("Licence loisir");
             lblFfgLicenceStatus.setForeground(Color.BLUE);
-        }
-        else {
+        } else {
             lblFfgLicenceStatus.setText("");
             lblFfgLicenceStatus.setForeground(Color.BLACK);
         }
 
-        String strEGFPin = rP.getEgfPin(); 
+        String strEGFPin = rP.getEgfPin();
         txfEgfPin.setText(strEGFPin);
-        if (strEGFPin != null && strEGFPin.length() == 8 && Gotha.isPhotosDownloadEnabled())
+        if (strEGFPin != null && strEGFPin.length() == 8 && Gotha.isPhotosDownloadEnabled()) {
             GothaImageLoader.loadImage("https://www.europeangodatabase.eu/EGD/Actions.php?key=" + strEGFPin, lblPhoto);
+        }
 
         this.txfAgaId.setText(rP.getAgaId());
         String strDate = rP.getAgaExpirationDate();
         lblAgaExpirationDate.setText(strDate);
-        if (Gotha.isDateExpired(strDate)) lblAgaExpirationDate.setForeground(Color.red);
+        if (Gotha.isDateExpired(strDate)) {
+            lblAgaExpirationDate.setForeground(Color.red);
+        }
 
     }
 
@@ -1885,14 +1980,20 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         int rating = playerInModification.getRating();
         txfRating.setText("" + rating);
         String strRatingOrigin = playerInModification.getStrRatingOrigin();
-        if (strRatingOrigin.equals("FFG")) strRatingOrigin += " : " + playerInModification.getStrRawRating();
-        if (strRatingOrigin.equals("AGA")) strRatingOrigin += " : " + playerInModification.getStrRawRating();
+        if (strRatingOrigin.equals("FFG")) {
+            strRatingOrigin += " : " + playerInModification.getStrRawRating();
+        }
+        if (strRatingOrigin.equals("AGA")) {
+            strRatingOrigin += " : " + playerInModification.getStrRawRating();
+        }
         txfRatingOrigin.setText(strRatingOrigin);
         txfGrade.setText(playerInModification.getStrGrade());
-        
+
         int corr = playerInModification.getSmmbzsCorrection();
         String strCorr = "" + corr;
-        if (corr > 0 ) strCorr = "+" + corr;
+        if (corr > 0) {
+            strCorr = "+" + corr;
+        }
         this.txfSMMSCorrection.setText(strCorr);
         int rank = (playerInModification.getRank());
         txfRank.setText(Player.convertIntToKD(rank));
@@ -1904,27 +2005,27 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         if (playerInModification.getFfgLicenceStatus().compareTo("-") == 0) {
             lblFfgLicenceStatus.setText("Non licencié");
             lblFfgLicenceStatus.setForeground(Color.RED);
-        }
-        else if (playerInModification.getFfgLicenceStatus().compareTo("C") == 0){
-            lblFfgLicenceStatus.setText("Licence loisir"); 
+        } else if (playerInModification.getFfgLicenceStatus().compareTo("C") == 0) {
+            lblFfgLicenceStatus.setText("Licence loisir");
             lblFfgLicenceStatus.setForeground(Color.BLUE);
-        }
-        else {
+        } else {
             lblFfgLicenceStatus.setText("");
             lblFfgLicenceStatus.setForeground(Color.BLACK);
         }
-        
-        String strEGFPin = playerInModification.getEgfPin(); 
-        txfEgfPin.setText(strEGFPin);
-        if (strEGFPin != null && strEGFPin.length() == 8 && Gotha.isPhotosDownloadEnabled())
-            GothaImageLoader.loadImage("https://www.europeangodatabase.eu/EGD/Actions.php?key=" + strEGFPin, lblPhoto);
 
-        
+        String strEGFPin = playerInModification.getEgfPin();
+        txfEgfPin.setText(strEGFPin);
+        if (strEGFPin != null && strEGFPin.length() == 8 && Gotha.isPhotosDownloadEnabled()) {
+            GothaImageLoader.loadImage("https://www.europeangodatabase.eu/EGD/Actions.php?key=" + strEGFPin, lblPhoto);
+        }
+
         txfAgaId.setText(playerInModification.getAgaId());
         String strDate = playerInModification.getAgaExpirationDate();
         lblAgaExpirationDate.setText(strDate);
-        if (Gotha.isDateExpired(strDate)) lblAgaExpirationDate.setForeground(Color.red);
-       
+        if (Gotha.isDateExpired(strDate)) {
+            lblAgaExpirationDate.setForeground(Color.red);
+        }
+
         boolean[] bPart = playerInModification.getParticipating();
         for (int r = 0; r < Gotha.MAX_NUMBER_OF_ROUNDS; r++) {
             tabCkbParticipation[r].setSelected(bPart[r]);
@@ -2041,7 +2142,9 @@ public class JFrPlayersManager extends javax.swing.JFrame {
 
     private void updateAllViews() {
         try {
-            if (!tournament.isOpen()) cleanClose();
+            if (!tournament.isOpen()) {
+                cleanClose();
+            }
             this.lastComponentsUpdateTime = tournament.getCurrentTournamentTime();
             setTitle("Players Manager. " + tournament.getFullName());
             updatePnlRegisteredPlayers(tournament.playersList());

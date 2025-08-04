@@ -1472,7 +1472,7 @@ public class JFrGamesPair extends javax.swing.JFrame {
                 tournament.getTournamentParameterSet().getGeneralParameterSet().setGenMMZero(tournament.getTournamentParameterSet().getGeneralParameterSet().getGenMMFloor());
                 this.tournamentChanged();
             }
-
+            
         } catch (Exception ex) {
 
         }

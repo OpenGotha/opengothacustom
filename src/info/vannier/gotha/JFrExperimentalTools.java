@@ -113,7 +113,7 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
             }
         });
         getContentPane().add(btnShiftRatings);
-        btnShiftRatings.setBounds(20, 600, 330, 23);
+        btnShiftRatings.setBounds(20, 600, 330, 25);
 
         jLabel1.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 0, 51));
@@ -129,7 +129,7 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
             }
         });
         getContentPane().add(btnShiftNONEGFRatings);
-        btnShiftNONEGFRatings.setBounds(20, 630, 330, 23);
+        btnShiftNONEGFRatings.setBounds(20, 630, 330, 25);
 
         jLabel2.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 0, 51));
@@ -142,11 +142,11 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
 
         jLabel3.setText("This converts Latin 9  and Turkish characters");
         pnlForceASCII.add(jLabel3);
-        jLabel3.setBounds(10, 30, 290, 14);
+        jLabel3.setBounds(10, 30, 290, 16);
 
         txfOrıgınal.setText("IĞÜŞİÖÇ ığüşiöç ");
         pnlForceASCII.add(txfOrıgınal);
-        txfOrıgınal.setBounds(10, 80, 290, 20);
+        txfOrıgınal.setBounds(10, 80, 290, 22);
 
         btnTestconversıon.setText("Test conversıon");
         btnTestconversıon.addActionListener(new java.awt.event.ActionListener() {
@@ -155,11 +155,11 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
             }
         });
         pnlForceASCII.add(btnTestconversıon);
-        btnTestconversıon.setBounds(10, 110, 290, 23);
+        btnTestconversıon.setBounds(10, 110, 290, 25);
 
         txfConverted.setBackground(new java.awt.Color(204, 255, 255));
         pnlForceASCII.add(txfConverted);
-        txfConverted.setBounds(10, 140, 290, 20);
+        txfConverted.setBounds(10, 140, 290, 22);
 
         btnForceConversion.setText("Force ASCII conversion for all players");
         btnForceConversion.addActionListener(new java.awt.event.ActionListener() {
@@ -168,11 +168,11 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
             }
         });
         pnlForceASCII.add(btnForceConversion);
-        btnForceConversion.setBounds(10, 190, 290, 23);
+        btnForceConversion.setBounds(10, 190, 290, 25);
 
         jLabel4.setText(" into theır usual ASCII equivalent");
         pnlForceASCII.add(jLabel4);
-        jLabel4.setBounds(10, 50, 290, 14);
+        jLabel4.setBounds(10, 50, 220, 16);
 
         getContentPane().add(pnlForceASCII);
         pnlForceASCII.setBounds(360, 40, 320, 230);
@@ -187,7 +187,7 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
             }
         });
         pnlImportGrades.add(btnImportGrades);
-        btnImportGrades.setBounds(10, 30, 290, 23);
+        btnImportGrades.setBounds(10, 30, 290, 25);
 
         getContentPane().add(pnlImportGrades);
         pnlImportGrades.setBounds(20, 90, 320, 80);
@@ -202,7 +202,7 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
             }
         });
         pnlForceParticipation.add(btnForceParticipation);
-        btnForceParticipation.setBounds(10, 30, 290, 23);
+        btnForceParticipation.setBounds(10, 30, 290, 25);
 
         getContentPane().add(pnlForceParticipation);
         pnlForceParticipation.setBounds(20, 190, 320, 80);
@@ -217,7 +217,7 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
             }
         });
         pnlForceCase.add(btnForceCaseCountry);
-        btnForceCaseCountry.setBounds(10, 30, 230, 23);
+        btnForceCaseCountry.setBounds(10, 30, 230, 25);
 
         btnForceCaseClub.setText("Force case in club names");
         btnForceCaseClub.addActionListener(new java.awt.event.ActionListener() {
@@ -226,15 +226,15 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
             }
         });
         pnlForceCase.add(btnForceCaseClub);
-        btnForceCaseClub.setBounds(10, 60, 230, 23);
+        btnForceCaseClub.setBounds(10, 60, 230, 25);
 
         jLabel5.setText("Club names will be forced to \"Club\" (eg : Wars, Camb)");
         pnlForceCase.add(jLabel5);
-        jLabel5.setBounds(250, 60, 350, 14);
+        jLabel5.setBounds(250, 60, 350, 16);
 
         jLabel6.setText("Country names will be forced to Uppercase (eg : FR, DE)");
         pnlForceCase.add(jLabel6);
-        jLabel6.setBounds(250, 30, 350, 14);
+        jLabel6.setBounds(250, 30, 350, 16);
 
         getContentPane().add(pnlForceCase);
         pnlForceCase.setBounds(20, 280, 660, 100);

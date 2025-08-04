@@ -280,6 +280,7 @@ public class ExternalDocument {
                         nbImportedPlayers++;
                     } catch (TournamentException | RemoteException ex) {
                         Logger.getLogger(ExternalDocument.class.getName()).log(Level.SEVERE, null, ex);
+                        System.out.println(p.getName());
                     }
                 }
                 nbNotImportedPlayers = alPlayers.size() - nbImportedPlayers;
@@ -1645,7 +1646,12 @@ public class ExternalDocument {
             if(gps.getLocation().contains(",")){
                 output.write("\n; PC[" + gps.getLocation() + "]");
             } else {
+                //output.write("\n; PC[PL," + gps.getLocation() + "]");
+                if(Gotha.getPreference("defaultCountry").length()<2){
                 output.write("\n; PC[PL," + gps.getLocation() + "]");
+                } else {
+                output.write("\n; PC["+Gotha.getPreference("defaultCountry")+"," + gps.getLocation() + "]");    
+                }
             }
             //output.write("\n; PC[," + gps.getLocation() + "]");
             output.write("\n; DT[" + new SimpleDateFormat("yyyy-MM-dd").format(gps.getBeginDate())
@@ -1731,6 +1737,11 @@ public class ExternalDocument {
 
             String strRank = "   " + Player.convertIntToKD(sP.getRank());
             if(sP.getRank()>=6){strRank = "   "+sP.getStrGrade();}
+            
+            if(Gotha.getPreference("printGrade").equals("true")){
+               strRank = "   "+sP.getStrGrade(); 
+            }
+            
             strRank = strRank.substring(strRank.length() - 3);
             strLine += strRank;
 
@@ -2025,7 +2036,12 @@ public class ExternalDocument {
             strLine = "";
             strLine += p.getName() + ";";
             strLine += p.getFirstName() + ";";
-            strLine += Player.convertIntToKD(p.getRank()) + ";";
+
+            if(Gotha.getPreference("printGrade").equals("true")){
+                strLine +=p.getStrGrade()+";";
+            } else {
+                strLine += Player.convertIntToKD(p.getRank()) + ";";
+            }
             strLine += p.getCountry() + ";";
             strLine += p.getClub() + ";";
 
@@ -2642,11 +2658,14 @@ public class ExternalDocument {
                 output.write("<td class=" + strPar + ">" + strNF + "</td>");
                 String strRank = Player.convertIntToKD(sP.getRank());
                 String strGrade = sP.getStrGrade();
-                if(sP.getRank()<6){
+                if(Gotha.getPreference("printGrade").equals("true")){
+                output.write("<td class=" + strPar + strAlCenter + ">" + strGrade + "</td>");                    
+                } else if(sP.getRank()<6){
                 output.write("<td class=" + strPar + strAlCenter + ">" + strRank + "</td>");
                 } else {
                 output.write("<td class=" + strPar + strAlCenter + ">" + strGrade + "</td>");
                 }
+
                 
                 if (tps.getDPParameterSet().isDisplayCoCol()){
                     String strCountry = sP.getCountry();

@@ -806,6 +806,9 @@ public class TournamentPrinting implements Printable {
             if(player.getRank()>=6){
                 strRk = player.getStrGrade();
             }
+            if(Gotha.getPreference("printGrade").equals("true")){
+            strRk = player.getStrGrade();    
+            }
             x = usableX + usableWidth * (PL_RANK_BEG + PL_RANK_LEN) / PL_NBCAR;
             drawRightAlignedString(g, strRk, x, y);
             
@@ -1050,6 +1053,13 @@ public class TournamentPrinting implements Printable {
         int irs;
         for(irs = 0; irs < TournamentPrinting.RS_RSBYPAGE; irs++){ 
             int abstractRSNumber = irs + pi * TournamentPrinting.RS_RSBYPAGE;
+        int max = alGamesToPrint.size();
+        int sbp = TournamentPrinting.RS_RSBYPAGE;
+        int i = irs + pi * sbp;
+            if(Gotha.getPreference("resultSheetsAlternative").equals("true") && ((max)/sbp>pi)){            
+        abstractRSNumber = ((max)/sbp)*(i%sbp)+i/sbp;
+            }               
+
             int gameNumber = abstractRSNumber;
             if (gameNumber >= alGamesToPrint.size()) {
                 break;
@@ -1377,6 +1387,9 @@ public class TournamentPrinting implements Printable {
             String strRk = Player.convertIntToKD(sp.getRank());
             if(sp.getRank()>=6){
                 strRk = sp.getStrGrade();
+            }
+            if(Gotha.getPreference("printGrade").equals("true")){
+             strRk = sp.getStrGrade();   
             }
             x = usableX + usableWidth * (this.stRkBeg + ST_RK_LEN) / numberOfCharactersInALine;
             drawRightAlignedString(g, strRk, x, y);

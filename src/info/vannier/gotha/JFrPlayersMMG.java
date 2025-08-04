@@ -752,7 +752,7 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
         ArrayList<Player> alOtherPlayers = new ArrayList<Player>();
         
         for (Player p : alPlayers){
-            if (p.smms(gps) == gps.getGenMMBar() - Gotha.MIN_RANK ){
+            if ((p.smms(gps) == gps.getGenMMBar() - Gotha.MIN_RANK) && (p.getRegisteringStatus().equals("FIN")|| !Gotha.getPreference("topFin").equalsIgnoreCase("true"))){
                 alMMG0Players.add(p);   
             }
             else if (p.smms(gps) == gps.getGenMMBar() - Gotha.MIN_RANK  + 1){
@@ -768,7 +768,7 @@ public class JFrPlayersMMG extends javax.swing.JFrame{
                 alMMG4Players.add(p);   
             }
             
-            else if (p.smms(gps) == gps.getGenMMBar() - Gotha.MIN_RANK  - 1){
+            else if ((p.smms(gps) == gps.getGenMMBar() - Gotha.MIN_RANK  - 1)&& (p.getRegisteringStatus().equals("FIN")|| !Gotha.getPreference("topFin").equalsIgnoreCase("true"))){
                 alOtherPlayers.add(p);
             }           
         }

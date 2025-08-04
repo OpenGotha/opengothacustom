@@ -12,6 +12,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -73,6 +74,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
         tblBasicPreferences = new javax.swing.JTable();
         btnAddPreference = new javax.swing.JButton();
         btnClearBasicPreferences = new javax.swing.JButton();
+        btnRemovePreference = new javax.swing.JButton();
         pnlInternetAccess = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         ckbRatingLists = new javax.swing.JCheckBox();
@@ -103,7 +105,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
         dlgAddPreference.getContentPane().add(jLabel3);
         jLabel3.setBounds(120, 60, 60, 20);
         dlgAddPreference.getContentPane().add(txfKey);
-        txfKey.setBounds(180, 60, 120, 20);
+        txfKey.setBounds(180, 60, 120, 22);
 
         jLabel4.setText("Value");
         dlgAddPreference.getContentPane().add(jLabel4);
@@ -115,7 +117,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             }
         });
         dlgAddPreference.getContentPane().add(txfValue);
-        txfValue.setBounds(180, 90, 120, 20);
+        txfValue.setBounds(180, 90, 120, 22);
 
         btnOK.setText("OK");
         btnOK.addActionListener(new java.awt.event.ActionListener() {
@@ -171,7 +173,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             }
         });
         pnlBasicPreferences.add(btnAddPreference);
-        btnAddPreference.setBounds(200, 250, 184, 23);
+        btnAddPreference.setBounds(60, 250, 184, 25);
 
         btnClearBasicPreferences.setText("Clear basic OpenGotha Preferences");
         btnClearBasicPreferences.addActionListener(new java.awt.event.ActionListener() {
@@ -182,6 +184,15 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
         pnlBasicPreferences.add(btnClearBasicPreferences);
         btnClearBasicPreferences.setBounds(10, 280, 564, 30);
 
+        btnRemovePreference.setText("Remove preference");
+        btnRemovePreference.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRemovePreferenceActionPerformed(evt);
+            }
+        });
+        pnlBasicPreferences.add(btnRemovePreference);
+        btnRemovePreference.setBounds(310, 250, 200, 25);
+
         getContentPane().add(pnlBasicPreferences);
         pnlBasicPreferences.setBounds(106, 20, 584, 320);
 
@@ -190,7 +201,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
 
         jLabel1.setText("Enable Download for :");
         pnlInternetAccess.add(jLabel1);
-        jLabel1.setBounds(10, 20, 180, 14);
+        jLabel1.setBounds(10, 20, 180, 16);
 
         ckbRatingLists.setSelected(true);
         ckbRatingLists.setText("Rating lists");
@@ -200,7 +211,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             }
         });
         pnlInternetAccess.add(ckbRatingLists);
-        ckbRatingLists.setBounds(30, 40, 160, 23);
+        ckbRatingLists.setBounds(30, 40, 160, 25);
 
         ckbPhotos.setSelected(true);
         ckbPhotos.setText("Photos");
@@ -210,11 +221,11 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             }
         });
         pnlInternetAccess.add(ckbPhotos);
-        ckbPhotos.setBounds(30, 70, 160, 23);
+        ckbPhotos.setBounds(30, 70, 160, 25);
 
         jLabel2.setText("Enable Upload for :");
         pnlInternetAccess.add(jLabel2);
-        jLabel2.setBounds(200, 20, 180, 14);
+        jLabel2.setBounds(200, 20, 180, 16);
 
         ckbTournaments.setSelected(true);
         ckbTournaments.setText("Tournaments files");
@@ -224,7 +235,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             }
         });
         pnlInternetAccess.add(ckbTournaments);
-        ckbTournaments.setBounds(210, 40, 150, 23);
+        ckbTournaments.setBounds(210, 40, 150, 25);
 
         grpTournaments.add(rdbAfterEverySave);
         rdbAfterEverySave.setText("After every save");
@@ -234,7 +245,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             }
         });
         pnlInternetAccess.add(rdbAfterEverySave);
-        rdbAfterEverySave.setBounds(370, 30, 180, 23);
+        rdbAfterEverySave.setBounds(370, 30, 180, 25);
 
         grpTournaments.add(rdbAfterEveryChange);
         rdbAfterEveryChange.setText("After every change");
@@ -244,7 +255,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             }
         });
         pnlInternetAccess.add(rdbAfterEveryChange);
-        rdbAfterEveryChange.setBounds(370, 60, 180, 23);
+        rdbAfterEveryChange.setBounds(370, 60, 180, 25);
 
         getContentPane().add(pnlInternetAccess);
         pnlInternetAccess.setBounds(110, 350, 580, 110);
@@ -390,6 +401,22 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
         this.dlgAddPreference.dispose();
     }//GEN-LAST:event_btnCancelActionPerformed
+
+    private void btnRemovePreferenceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemovePreferenceActionPerformed
+        if(this.tblBasicPreferences.getSelectedRow()>-1){
+            String key = tblBasicPreferences.getModel().getValueAt(tblBasicPreferences.getSelectedRow(), 0).toString();
+            if(key.equals("defaultDirectory")||key.equals("tournamentCopy")||key.equals("localUUID")||key.startsWith("recentTournament")){
+            JOptionPane.showMessageDialog(this, "You can only remove preferences from custom version, not original ones!");                
+            } else {
+            Gotha.removePreference(key);
+            JOptionPane.showMessageDialog(this, key+" was removed, you can add in again later"); 
+            updateAllViews();
+            }
+            
+        } else {
+            JOptionPane.showMessageDialog(this, "Please, select a preference !");            
+        }
+    }//GEN-LAST:event_btnRemovePreferenceActionPerformed
         
     private void customInitComponents(){
         this.updateAllViews();
@@ -490,6 +517,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
     private javax.swing.JButton btnClose;
     private javax.swing.JButton btnHelp;
     private javax.swing.JButton btnOK;
+    private javax.swing.JButton btnRemovePreference;
     private javax.swing.JCheckBox ckbPhotos;
     private javax.swing.JCheckBox ckbRatingLists;
     private javax.swing.JCheckBox ckbTournaments;

@@ -617,6 +617,11 @@ public class Gotha {
         Preferences gothaPrefs = prefsRoot.node(Gotha.strPreferences);
         gothaPrefs.put(strK, strValue);
     }
+    public static void removePreference(String strK){
+        Preferences prefsRoot = Preferences.userRoot();
+        Preferences gothaPrefs = prefsRoot.node(Gotha.strPreferences);
+        gothaPrefs.remove(strK);
+    }
 }
 
 
