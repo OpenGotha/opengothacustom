@@ -238,6 +238,15 @@ public class ExternalDocument {
         return doc;
     }
 
+    private static String addNotImportedPlayer(String list, String player){
+        if(player==null || player.isEmpty())return list;
+        
+        if(!list.isEmpty()){
+            list+=", ";
+        }
+        return list+player;
+    }
+    
     public static String importTournamentFromXMLFile(File sourceFile, TournamentInterface tournament, 
             boolean bPlayers, boolean bGames, boolean bTPS, boolean bTeams, boolean bClubsGroups) {
           
@@ -271,6 +280,7 @@ public class ExternalDocument {
         
         int nbImportedPlayers = 0;
         int nbNotImportedPlayers = 0;
+        String notImportedPlayersNames = "";
         if (bPlayers) {
             ArrayList<Player> alPlayers = ExternalDocument.importPlayersFromXMLFile(sourceFile);
             if (alPlayers != null) {
@@ -280,7 +290,7 @@ public class ExternalDocument {
                         nbImportedPlayers++;
                     } catch (TournamentException | RemoteException ex) {
                         Logger.getLogger(ExternalDocument.class.getName()).log(Level.SEVERE, null, ex);
-                        System.out.println(p.getName());
+                        notImportedPlayersNames = addNotImportedPlayer(notImportedPlayersNames,p.fullName());
                     }
                 }
                 nbNotImportedPlayers = alPlayers.size() - nbImportedPlayers;
@@ -458,7 +468,7 @@ public class ExternalDocument {
         // Report about imported objects
         String strReport = "" + nbImportedPlayers + " players have been imported";
         if (nbNotImportedPlayers > 0) {
-            strReport += "\n" + nbNotImportedPlayers + " players could not be imported.";
+            strReport += "\n" + nbNotImportedPlayers + " players could not be imported ("+notImportedPlayersNames+").";
         }
 
         strReport += "\n\n" + nbImportedGames + " games have been imported.";

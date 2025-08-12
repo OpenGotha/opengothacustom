@@ -415,7 +415,7 @@ public class Player implements java.io.Serializable{
         }
         catch(NumberFormatException ex){
 //            Logger.getLogger(Player.class.getName()).log(Level.SEVERE, null, ex);
-            rank = -99;
+            rank = -30;
         }
         return rank;
     }

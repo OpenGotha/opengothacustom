@@ -278,18 +278,6 @@ public class JFrGotha extends javax.swing.JFrame {
         lblTeamUpdateTime = new javax.swing.JLabel();
         spnTeamRoundNumber = new javax.swing.JSpinner();
         btnPrintTeamsStandings = new javax.swing.JButton();
-        pnlCustomAboutPL = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        txaCustomPL1 = new javax.swing.JTextArea();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        txaCustomPL2 = new javax.swing.JTextArea();
-        jLabel21 = new javax.swing.JLabel();
-        jLabel22 = new javax.swing.JLabel();
-        jScrollPane3 = new javax.swing.JScrollPane();
-        txaCustomPL3 = new javax.swing.JTextArea();
-        jLabel23 = new javax.swing.JLabel();
-        jScrollPane4 = new javax.swing.JScrollPane();
-        txaCustomPL4 = new javax.swing.JTextArea();
         pnlCustomAboutEn = new javax.swing.JPanel();
         jScrollPane5 = new javax.swing.JScrollPane();
         txaCustomEN1 = new javax.swing.JTextArea();
@@ -302,6 +290,18 @@ public class JFrGotha extends javax.swing.JFrame {
         jLabel26 = new javax.swing.JLabel();
         jScrollPane8 = new javax.swing.JScrollPane();
         txaCustomPL7 = new javax.swing.JTextArea();
+        pnlCustomAboutPL = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txaCustomPL1 = new javax.swing.JTextArea();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txaCustomPL2 = new javax.swing.JTextArea();
+        jLabel21 = new javax.swing.JLabel();
+        jLabel22 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txaCustomPL3 = new javax.swing.JTextArea();
+        jLabel23 = new javax.swing.JLabel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        txaCustomPL4 = new javax.swing.JTextArea();
         mnuMain = new javax.swing.JMenuBar();
         mnuTournament = new javax.swing.JMenu();
         mniNew = new javax.swing.JMenuItem();
@@ -1064,61 +1064,6 @@ public class JFrGotha extends javax.swing.JFrame {
 
         tpnGotha.addTab("Teams Standings", pnlTeamsStandings);
 
-        pnlCustomAboutPL.setLayout(null);
-
-        jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
-
-        txaCustomPL1.setColumns(20);
-        txaCustomPL1.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
-        txaCustomPL1.setRows(5);
-        txaCustomPL1.setText("Wersja ta służy do implementowania drobnych poprawek,usprawnień i parametrów do programu. (który już przestał być rozwijany)\nPropozycje zmian można przesyłać na kamyszyn@gmail.com (ostatnia aktualizacja 2025.08.02)");
-        jScrollPane1.setViewportView(txaCustomPL1);
-
-        pnlCustomAboutPL.add(jScrollPane1);
-        jScrollPane1.setBounds(10, 10, 950, 50);
-
-        txaCustomPL2.setColumns(20);
-        txaCustomPL2.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
-        txaCustomPL2.setRows(5);
-        txaCustomPL2.setText("- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.\n- gracze pro we wszystkich eksportach i wydrukach mają w końcu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d\n");
-        jScrollPane2.setViewportView(txaCustomPL2);
-
-        pnlCustomAboutPL.add(jScrollPane2);
-        jScrollPane2.setBounds(10, 90, 950, 100);
-
-        jLabel21.setText("Rzeczy nieco większe:");
-        pnlCustomAboutPL.add(jLabel21);
-        jLabel21.setBounds(10, 70, 180, 16);
-
-        jLabel22.setText("Parametryzacja (Options->Preferences) - żeby zadziałała trzeba dodać parametr samemu");
-        pnlCustomAboutPL.add(jLabel22);
-        jLabel22.setBounds(10, 200, 900, 16);
-
-        txaCustomPL3.setColumns(20);
-        txaCustomPL3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
-        txaCustomPL3.setRows(5);
-        txaCustomPL3.setText("- \"h9pin\" - wartość \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)\n- \"playersManagerSearch\" - wartość \"True\" pozwala na wyszukiwanie zarejestrowanych graczy w oknie \"Players Manager\"\n- \"zeroFloor\" - wartość \"True\" pozwala ustawić poziom McMahon 0 na wartości McMahon Floor (eksperymentalne - tylko Stand-Alone)\n- \"tourName\",\"tourShortName\",\"tourLocation\",\"tourDirector\" - utworzenie ich ustawia domyślne wartości przy tworzeniu turnieju\n- \"topFin\" - warość \"True\" pozwala na wyświetlanie w oknie \"McMahon groups\" w tabeli TopBar jedynie graczy ze statusem FIN\n- \"printGrade\" - wartość \"True pozwala na drukowanie/eksportowanie grade zamiast rank\n- \"rankPL\" - wartość \"True\" pozwala na opcję przeliczania stopni awans modelowy +50 i spadek -101(bliższe systemowi PSG)\n- \"resultSheetsAlternative\" - wartość \"True\" pozwala na lepiej posortowane wydruki arkuszy wyników gier (po ich pocięciu)");
-        jScrollPane3.setViewportView(txaCustomPL3);
-
-        pnlCustomAboutPL.add(jScrollPane3);
-        jScrollPane3.setBounds(10, 220, 950, 150);
-
-        jLabel23.setText("Rzeczy mniejsze:");
-        pnlCustomAboutPL.add(jLabel23);
-        jLabel23.setBounds(10, 390, 150, 16);
-
-        txaCustomPL4.setColumns(20);
-        txaCustomPL4.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
-        txaCustomPL4.setRows(5);
-        txaCustomPL4.setText("- domyślne komi 7.5 -> 6.5\n- obsługa przecinka przy eksporcie Location do pliku h9 (przydatne przy wysyłaniu do EGD)\n- domyślne usunięcie handicapów dla turniejów McMahon (czyli przesunięcie granicy handi z 1d na 30k) niech handi będą świadome");
-        jScrollPane4.setViewportView(txaCustomPL4);
-
-        pnlCustomAboutPL.add(jScrollPane4);
-        jScrollPane4.setBounds(10, 410, 950, 90);
-
-        tpnGotha.addTab("Wersja Custom PL", pnlCustomAboutPL);
-
         pnlCustomAboutEn.setLayout(null);
 
         jScrollPane5.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
@@ -1168,13 +1113,68 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL7.setColumns(20);
         txaCustomPL7.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL7.setRows(5);
-        txaCustomPL7.setText("- default komi 7.5 -> 6.5\n- handling a coma with export of Location to h9 file (submitting to EGD, for example \"CZ,Praha\")\n- handicaps switched off by default in McMahon system");
+        txaCustomPL7.setText("- default komi 7.5 -> 6.5\n- handling a coma with export of Location to h9 file (submitting to EGD, for example \"CZ,Praha\")\n- handicaps switched off by default in McMahon system\n- listing not imported players");
         jScrollPane8.setViewportView(txaCustomPL7);
 
         pnlCustomAboutEn.add(jScrollPane8);
         jScrollPane8.setBounds(10, 398, 950, 90);
 
         tpnGotha.addTab("Custom version EN", pnlCustomAboutEn);
+
+        pnlCustomAboutPL.setLayout(null);
+
+        jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+        txaCustomPL1.setColumns(20);
+        txaCustomPL1.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        txaCustomPL1.setRows(5);
+        txaCustomPL1.setText("Wersja ta służy do implementowania drobnych poprawek,usprawnień i parametrów do programu. (który już przestał być rozwijany)\nPropozycje zmian można przesyłać na kamyszyn@gmail.com (ostatnia aktualizacja 2025.08.02)");
+        jScrollPane1.setViewportView(txaCustomPL1);
+
+        pnlCustomAboutPL.add(jScrollPane1);
+        jScrollPane1.setBounds(10, 10, 950, 50);
+
+        txaCustomPL2.setColumns(20);
+        txaCustomPL2.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        txaCustomPL2.setRows(5);
+        txaCustomPL2.setText("- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.\n- gracze pro we wszystkich eksportach i wydrukach mają w końcu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d\n");
+        jScrollPane2.setViewportView(txaCustomPL2);
+
+        pnlCustomAboutPL.add(jScrollPane2);
+        jScrollPane2.setBounds(10, 90, 950, 100);
+
+        jLabel21.setText("Rzeczy nieco większe:");
+        pnlCustomAboutPL.add(jLabel21);
+        jLabel21.setBounds(10, 70, 180, 16);
+
+        jLabel22.setText("Parametryzacja (Options->Preferences) - żeby zadziałała trzeba dodać parametr samemu");
+        pnlCustomAboutPL.add(jLabel22);
+        jLabel22.setBounds(10, 200, 900, 16);
+
+        txaCustomPL3.setColumns(20);
+        txaCustomPL3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        txaCustomPL3.setRows(5);
+        txaCustomPL3.setText("- \"h9pin\" - wartość \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)\n- \"playersManagerSearch\" - wartość \"True\" pozwala na wyszukiwanie zarejestrowanych graczy w oknie \"Players Manager\"\n- \"zeroFloor\" - wartość \"True\" pozwala ustawić poziom McMahon 0 na wartości McMahon Floor (eksperymentalne - tylko Stand-Alone)\n- \"tourName\",\"tourShortName\",\"tourLocation\",\"tourDirector\" - utworzenie ich ustawia domyślne wartości przy tworzeniu turnieju\n- \"topFin\" - warość \"True\" pozwala na wyświetlanie w oknie \"McMahon groups\" w tabeli TopBar jedynie graczy ze statusem FIN\n- \"printGrade\" - wartość \"True pozwala na drukowanie/eksportowanie grade zamiast rank\n- \"rankPL\" - wartość \"True\" pozwala na opcję przeliczania stopni awans modelowy +50 i spadek -101(bliższe systemowi PSG)\n- \"resultSheetsAlternative\" - wartość \"True\" pozwala na lepiej posortowane wydruki arkuszy wyników gier (po ich pocięciu)");
+        jScrollPane3.setViewportView(txaCustomPL3);
+
+        pnlCustomAboutPL.add(jScrollPane3);
+        jScrollPane3.setBounds(10, 220, 950, 150);
+
+        jLabel23.setText("Rzeczy mniejsze:");
+        pnlCustomAboutPL.add(jLabel23);
+        jLabel23.setBounds(10, 390, 150, 16);
+
+        txaCustomPL4.setColumns(20);
+        txaCustomPL4.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
+        txaCustomPL4.setRows(5);
+        txaCustomPL4.setText("- domyślne komi 7.5 -> 6.5\n- obsługa przecinka przy eksporcie Location do pliku h9 (przydatne przy wysyłaniu do EGD)\n- domyślne usunięcie handicapów dla turniejów McMahon (czyli przesunięcie granicy handi z 1d na 30k) niech handi będą świadome\n- wyświetlenie listy graczy, których nie udało się zaimportować");
+        jScrollPane4.setViewportView(txaCustomPL4);
+
+        pnlCustomAboutPL.add(jScrollPane4);
+        jScrollPane4.setBounds(10, 410, 950, 90);
+
+        tpnGotha.addTab("Wersja Custom PL", pnlCustomAboutPL);
 
         getContentPane().add(tpnGotha);
         tpnGotha.setBounds(10, 10, 970, 550);
