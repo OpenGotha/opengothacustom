@@ -172,6 +172,7 @@ public class JFrBuildTestTournament extends javax.swing.JFrame{
         if (strSystem.compareTo("McMahon") == 0) system = TournamentParameterSet.TYPE_MCMAHON;
         if (strSystem.compareTo("Swiss") == 0) system = TournamentParameterSet.TYPE_SWISS;
         if (strSystem.compareTo("SwissCat") == 0) system = TournamentParameterSet.TYPE_SWISSCAT;
+        if (strSystem.compareTo("SwissHandi") == 0) system = TournamentParameterSet.TYPE_SWISSHANDI;
         
         TournamentParameterSet tps = new TournamentParameterSet();
         tps.initBase();
@@ -186,6 +187,8 @@ public class JFrBuildTestTournament extends javax.swing.JFrame{
             case TournamentParameterSet.TYPE_SWISSCAT:
                 tps.initForSwissCat();
                 break;
+            case TournamentParameterSet.TYPE_SWISSHANDI:
+                tps.initForSwissHandi();
             default:
                 tps.initForMM();
 

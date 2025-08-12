@@ -133,6 +133,16 @@ public class PlacementParameterSet implements java.io.Serializable{
         plaCriteria[4] = PLA_CRIT_NUL;
         plaCriteria[5] = PLA_CRIT_NUL;
     }
+
+    public void initForSwissHandi(){
+        plaCriteria = new int[PLA_MAX_NUMBER_OF_CRITERIA];
+        plaCriteria[0] = PLA_CRIT_NBW;
+        plaCriteria[1] = PLA_CRIT_SOSW;
+        plaCriteria[2] = PLA_CRIT_SOSOSW;
+        plaCriteria[3] = PLA_CRIT_NUL;
+        plaCriteria[4] = PLA_CRIT_NUL;
+        plaCriteria[5] = PLA_CRIT_NUL;
+    }
     
         public void initForCup(){
         plaCriteria = new int[PLA_MAX_NUMBER_OF_CRITERIA];

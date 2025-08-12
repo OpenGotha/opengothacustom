@@ -106,8 +106,9 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         jLabel27 = new javax.swing.JLabel();
         lblRecommended = new javax.swing.JLabel();
         ckbResetParameters = new javax.swing.JCheckBox();
-        rdbSwiss = new javax.swing.JRadioButton();
+        rdbSwissHandi = new javax.swing.JRadioButton();
         rdbBreizh = new javax.swing.JRadioButton();
+        rdbSwiss = new javax.swing.JRadioButton();
         grpNewSystem = new javax.swing.ButtonGroup();
         grpHdBase = new javax.swing.ButtonGroup();
         dlgEditClubsGroups = new javax.swing.JDialog();
@@ -298,7 +299,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         rdbMcMahon.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
         rdbMcMahon.setMargin(new java.awt.Insets(0, 0, 0, 0));
         dlgChangeSystem.getContentPane().add(rdbMcMahon);
-        rdbMcMahon.setBounds(180, 70, 170, 13);
+        rdbMcMahon.setBounds(180, 70, 170, 17);
 
         grpNewSystem.add(rdbCup);
         rdbCup.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -307,7 +308,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         rdbCup.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
         rdbCup.setMargin(new java.awt.Insets(0, 0, 0, 0));
         dlgChangeSystem.getContentPane().add(rdbCup);
-        rdbCup.setBounds(180, 160, 170, 13);
+        rdbCup.setBounds(180, 160, 170, 17);
 
         grpNewSystem.add(rdbSwissCat);
         rdbSwissCat.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -316,11 +317,11 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         rdbSwissCat.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
         rdbSwissCat.setMargin(new java.awt.Insets(0, 0, 0, 0));
         dlgChangeSystem.getContentPane().add(rdbSwissCat);
-        rdbSwissCat.setBounds(180, 130, 170, 13);
+        rdbSwissCat.setBounds(180, 130, 170, 17);
 
         lblNewSystem.setText("New system :");
         dlgChangeSystem.getContentPane().add(lblNewSystem);
-        lblNewSystem.setBounds(180, 40, 110, 14);
+        lblNewSystem.setBounds(180, 40, 110, 16);
 
         jLabel19.setFont(new java.awt.Font("Tahoma", 2, 11)); // NOI18N
         jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -335,7 +336,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         dlgChangeSystem.getContentPane().add(btnDlgChangeSystemOK);
-        btnDlgChangeSystemOK.setBounds(60, 270, 150, 23);
+        btnDlgChangeSystemOK.setBounds(60, 270, 150, 25);
 
         btnDlgChangeSystemCancel.setText("Cancel");
         btnDlgChangeSystemCancel.addActionListener(new java.awt.event.ActionListener() {
@@ -344,7 +345,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         dlgChangeSystem.getContentPane().add(btnDlgChangeSystemCancel);
-        btnDlgChangeSystemCancel.setBounds(330, 270, 150, 23);
+        btnDlgChangeSystemCancel.setBounds(330, 270, 150, 25);
 
         jLabel27.setFont(new java.awt.Font("Tahoma", 2, 11)); // NOI18N
         jLabel27.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -364,16 +365,16 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         dlgChangeSystem.getContentPane().add(ckbResetParameters);
-        ckbResetParameters.setBounds(80, 10, 400, 23);
+        ckbResetParameters.setBounds(80, 10, 400, 25);
 
-        grpNewSystem.add(rdbSwiss);
-        rdbSwiss.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
-        rdbSwiss.setText("Swiss");
-        rdbSwiss.setToolTipText("");
-        rdbSwiss.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        rdbSwiss.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        dlgChangeSystem.getContentPane().add(rdbSwiss);
-        rdbSwiss.setBounds(180, 100, 170, 13);
+        grpNewSystem.add(rdbSwissHandi);
+        rdbSwissHandi.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
+        rdbSwissHandi.setText("Swiss with handicaps");
+        rdbSwissHandi.setToolTipText("");
+        rdbSwissHandi.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        rdbSwissHandi.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        dlgChangeSystem.getContentPane().add(rdbSwissHandi);
+        rdbSwissHandi.setBounds(270, 100, 120, 17);
 
         grpNewSystem.add(rdbBreizh);
         rdbBreizh.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -382,7 +383,16 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         rdbBreizh.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
         rdbBreizh.setMargin(new java.awt.Insets(0, 0, 0, 0));
         dlgChangeSystem.getContentPane().add(rdbBreizh);
-        rdbBreizh.setBounds(180, 190, 170, 13);
+        rdbBreizh.setBounds(180, 190, 170, 17);
+
+        grpNewSystem.add(rdbSwiss);
+        rdbSwiss.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
+        rdbSwiss.setText("Swiss");
+        rdbSwiss.setToolTipText("");
+        rdbSwiss.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        rdbSwiss.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        dlgChangeSystem.getContentPane().add(rdbSwiss);
+        rdbSwiss.setBounds(180, 100, 80, 17);
 
         dlgEditClubsGroups.getContentPane().setLayout(null);
 
@@ -393,7 +403,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         dlgEditClubsGroups.getContentPane().add(btnDlgEditClubsGroupsClose);
-        btnDlgEditClubsGroupsClose.setBounds(10, 480, 770, 23);
+        btnDlgEditClubsGroupsClose.setBounds(10, 480, 770, 25);
 
         lstClubs.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
@@ -432,7 +442,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
 
         jLabel25.setText("Clubs groups");
         dlgEditClubsGroups.getContentPane().add(jLabel25);
-        jLabel25.setBounds(40, 40, 220, 14);
+        jLabel25.setBounds(40, 40, 220, 16);
 
         scpClubsInSelectedGroup.setViewportView(lstClubsInSelectedGroup);
 
@@ -441,7 +451,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
 
         jLabel42.setText("Clubs in selected group");
         dlgEditClubsGroups.getContentPane().add(jLabel42);
-        jLabel42.setBounds(280, 40, 220, 14);
+        jLabel42.setBounds(280, 40, 220, 16);
 
         btnAddGroup.setText("Add new group");
         btnAddGroup.addActionListener(new java.awt.event.ActionListener() {
@@ -450,7 +460,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         dlgEditClubsGroups.getContentPane().add(btnAddGroup);
-        btnAddGroup.setBounds(40, 340, 220, 23);
+        btnAddGroup.setBounds(40, 340, 220, 25);
 
         btnRemoveGroup.setText("Remove selected group");
         btnRemoveGroup.addActionListener(new java.awt.event.ActionListener() {
@@ -459,7 +469,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         dlgEditClubsGroups.getContentPane().add(btnRemoveGroup);
-        btnRemoveGroup.setBounds(40, 380, 220, 23);
+        btnRemoveGroup.setBounds(40, 380, 220, 25);
 
         btnAddClub.setText("Add club");
         btnAddClub.addActionListener(new java.awt.event.ActionListener() {
@@ -468,7 +478,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         dlgEditClubsGroups.getContentPane().add(btnAddClub);
-        btnAddClub.setBounds(280, 340, 220, 23);
+        btnAddClub.setBounds(280, 340, 220, 25);
 
         btnRemoveClub.setText("Remove selected club");
         btnRemoveClub.addActionListener(new java.awt.event.ActionListener() {
@@ -477,7 +487,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         dlgEditClubsGroups.getContentPane().add(btnRemoveClub);
-        btnRemoveClub.setBounds(280, 380, 220, 23);
+        btnRemoveClub.setBounds(280, 380, 220, 25);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Tournament settings");
@@ -505,11 +515,11 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
 
         jLabel9.setText("Number of categories");
         pnlCategories.add(jLabel9);
-        jLabel9.setBounds(10, 30, 140, 14);
+        jLabel9.setBounds(10, 30, 140, 16);
 
         jLabel7.setText("Lower limits :");
         pnlCategories.add(jLabel7);
-        jLabel7.setBounds(10, 100, 100, 14);
+        jLabel7.setBounds(10, 100, 100, 16);
 
         btnAdjustCategoryLimits.setText("Adjust categories");
         btnAdjustCategoryLimits.addActionListener(new java.awt.event.ActionListener() {
@@ -527,7 +537,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlCategories.add(txfNumberOfCategories);
-        txfNumberOfCategories.setBounds(160, 30, 20, 20);
+        txfNumberOfCategories.setBounds(160, 30, 20, 22);
 
         pnlGen.add(pnlCategories);
         pnlCategories.setBounds(560, 40, 200, 300);
@@ -542,11 +552,11 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
 
         jLabel43.setText("Number of groups");
         pnlBZHGroups.add(jLabel43);
-        jLabel43.setBounds(10, 30, 140, 14);
+        jLabel43.setBounds(10, 30, 140, 16);
 
         jLabel44.setText("Lower limits :");
         pnlBZHGroups.add(jLabel44);
-        jLabel44.setBounds(10, 60, 100, 14);
+        jLabel44.setBounds(10, 60, 100, 16);
 
         txfNumberOfBZHGroups.setText("1");
         txfNumberOfBZHGroups.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -555,7 +565,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlBZHGroups.add(txfNumberOfBZHGroups);
-        txfNumberOfBZHGroups.setBounds(160, 30, 20, 20);
+        txfNumberOfBZHGroups.setBounds(160, 30, 20, 22);
 
         btnEditBZHGroups.setText("Edit Breizh groups");
         btnEditBZHGroups.addActionListener(new java.awt.event.ActionListener() {
@@ -584,7 +594,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlTournamentDetails.add(txfShortName);
-        txfShortName.setBounds(120, 40, 150, 20);
+        txfShortName.setBounds(120, 40, 150, 22);
 
         jLabel2.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel2.setText("Full Name");
@@ -598,7 +608,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlTournamentDetails.add(txfName);
-        txfName.setBounds(120, 20, 150, 20);
+        txfName.setBounds(120, 20, 150, 22);
 
         jLabel3.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel3.setText("Location");
@@ -612,7 +622,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlTournamentDetails.add(txfLocation);
-        txfLocation.setBounds(120, 60, 150, 20);
+        txfLocation.setBounds(120, 60, 150, 22);
 
         jLabel4.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel4.setText("Begin date");
@@ -627,7 +637,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlTournamentDetails.add(txfBeginDate);
-        txfBeginDate.setBounds(120, 120, 110, 20);
+        txfBeginDate.setBounds(120, 120, 110, 22);
 
         jLabel5.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel5.setText("Number of rounds");
@@ -641,7 +651,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlTournamentDetails.add(txfNumberOfRounds);
-        txfNumberOfRounds.setBounds(120, 170, 30, 20);
+        txfNumberOfRounds.setBounds(120, 170, 30, 22);
 
         jLabel8.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel8.setText("End date");
@@ -656,7 +666,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlTournamentDetails.add(txfEndDate);
-        txfEndDate.setBounds(120, 140, 110, 20);
+        txfEndDate.setBounds(120, 140, 110, 22);
 
         jLabel37.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel37.setText("Director");
@@ -669,7 +679,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlTournamentDetails.add(txfDirector);
-        txfDirector.setBounds(120, 90, 150, 20);
+        txfDirector.setBounds(120, 90, 150, 22);
 
         pnlGen.add(pnlTournamentDetails);
         pnlTournamentDetails.setBounds(10, 10, 280, 200);
@@ -693,7 +703,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlMcMahon.add(txfMMBar);
-        txfMMBar.setBounds(150, 20, 40, 20);
+        txfMMBar.setBounds(150, 20, 40, 22);
 
         lblMMFloor.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         lblMMFloor.setText("McMahon Floor");
@@ -706,7 +716,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlMcMahon.add(txfMMFloor);
-        txfMMFloor.setBounds(150, 50, 40, 20);
+        txfMMFloor.setBounds(150, 50, 40, 22);
 
         lblMMZero.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         lblMMZero.setText("McMahon Zero");
@@ -720,7 +730,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlMcMahon.add(txfMMZero);
-        txfMMZero.setBounds(150, 110, 40, 20);
+        txfMMZero.setBounds(150, 110, 40, 22);
 
         pnlGen.add(pnlMcMahon);
         pnlMcMahon.setBounds(300, 90, 250, 150);
@@ -738,7 +748,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbAbsentNBW0);
-        rdbAbsentNBW0.setBounds(150, 20, 40, 15);
+        rdbAbsentNBW0.setBounds(150, 20, 40, 17);
 
         grpAbsentNBW.add(rdbAbsentNBW1);
         rdbAbsentNBW1.setText("½");
@@ -750,7 +760,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbAbsentNBW1);
-        rdbAbsentNBW1.setBounds(190, 20, 40, 15);
+        rdbAbsentNBW1.setBounds(190, 20, 40, 17);
 
         grpAbsentNBW.add(rdbAbsentNBW2);
         rdbAbsentNBW2.setText("1");
@@ -762,7 +772,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbAbsentNBW2);
-        rdbAbsentNBW2.setBounds(230, 20, 40, 15);
+        rdbAbsentNBW2.setBounds(230, 20, 40, 17);
 
         grpAbsentMMS.add(rdbAbsentMMS0);
         rdbAbsentMMS0.setText("0");
@@ -774,7 +784,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbAbsentMMS0);
-        rdbAbsentMMS0.setBounds(150, 40, 40, 15);
+        rdbAbsentMMS0.setBounds(150, 40, 40, 17);
 
         grpAbsentMMS.add(rdbAbsentMMS1);
         rdbAbsentMMS1.setText("½");
@@ -786,7 +796,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbAbsentMMS1);
-        rdbAbsentMMS1.setBounds(190, 40, 40, 15);
+        rdbAbsentMMS1.setBounds(190, 40, 40, 17);
 
         grpAbsentMMS.add(rdbAbsentMMS2);
         rdbAbsentMMS2.setText("1");
@@ -798,7 +808,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbAbsentMMS2);
-        rdbAbsentMMS2.setBounds(230, 40, 40, 15);
+        rdbAbsentMMS2.setBounds(230, 40, 40, 17);
 
         grpByeNBW.add(rdbByeNBW0);
         rdbByeNBW0.setText("0");
@@ -810,7 +820,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbByeNBW0);
-        rdbByeNBW0.setBounds(150, 60, 40, 15);
+        rdbByeNBW0.setBounds(150, 60, 40, 17);
 
         grpByeNBW.add(rdbByeNBW1);
         rdbByeNBW1.setText("½");
@@ -822,7 +832,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbByeNBW1);
-        rdbByeNBW1.setBounds(190, 60, 40, 15);
+        rdbByeNBW1.setBounds(190, 60, 40, 17);
 
         grpByeNBW.add(rdbByeNBW2);
         rdbByeNBW2.setText("1");
@@ -834,7 +844,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbByeNBW2);
-        rdbByeNBW2.setBounds(230, 60, 40, 15);
+        rdbByeNBW2.setBounds(230, 60, 40, 17);
 
         grpByeMMS.add(rdbByeMMS0);
         rdbByeMMS0.setText("0");
@@ -846,7 +856,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbByeMMS0);
-        rdbByeMMS0.setBounds(150, 80, 40, 15);
+        rdbByeMMS0.setBounds(150, 80, 40, 17);
 
         grpByeMMS.add(rdbByeMMS1);
         rdbByeMMS1.setText("½");
@@ -858,7 +868,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbByeMMS1);
-        rdbByeMMS1.setBounds(190, 80, 40, 15);
+        rdbByeMMS1.setBounds(190, 80, 40, 17);
 
         grpByeMMS.add(rdbByeMMS2);
         rdbByeMMS2.setText("1");
@@ -870,7 +880,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(rdbByeMMS2);
-        rdbByeMMS2.setBounds(230, 80, 40, 15);
+        rdbByeMMS2.setBounds(230, 80, 40, 17);
 
         jLabel15.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel15.setText("NBW for Absent player");
@@ -911,7 +921,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSpecialResults.add(ckbCountNPG);
-        ckbCountNPG.setBounds(10, 140, 260, 21);
+        ckbCountNPG.setBounds(10, 140, 260, 25);
 
         pnlGen.add(pnlSpecialResults);
         pnlSpecialResults.setBounds(10, 220, 280, 170);
@@ -946,7 +956,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlPrivacy.add(ckbPrivacy);
-        ckbPrivacy.setBounds(10, 20, 250, 21);
+        ckbPrivacy.setBounds(10, 20, 250, 25);
 
         pnlGen.add(pnlPrivacy);
         pnlPrivacy.setBounds(10, 400, 280, 50);
@@ -975,7 +985,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlHandicap.add(txfNoHdRankThreshold);
-        txfNoHdRankThreshold.setBounds(230, 30, 40, 20);
+        txfNoHdRankThreshold.setBounds(230, 30, 40, 22);
 
         grpHdCorrection.add(rdbHdCorrection0);
         rdbHdCorrection0.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1041,7 +1051,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlHandicap.add(txfHdCeiling);
-        txfHdCeiling.setBounds(230, 320, 40, 20);
+        txfHdCeiling.setBounds(230, 320, 40, 22);
 
         jLabel29.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel29.setText("Handicap based on :");
@@ -1228,7 +1238,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         ckbAvoidPairingSamePair.setEnabled(false);
         ckbAvoidPairingSamePair.setMargin(new java.awt.Insets(0, 0, 0, 0));
         pnlBase.add(ckbAvoidPairingSamePair);
-        ckbAvoidPairingSamePair.setBounds(10, 20, 280, 13);
+        ckbAvoidPairingSamePair.setBounds(10, 20, 280, 17);
 
         ckbBalanceWB.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         ckbBalanceWB.setSelected(true);
@@ -1241,7 +1251,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlBase.add(ckbBalanceWB);
-        ckbBalanceWB.setBounds(10, 110, 170, 13);
+        ckbBalanceWB.setBounds(10, 110, 170, 17);
 
         grpRandom.add(rdbNoRandom);
         rdbNoRandom.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1260,7 +1270,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlBase.add(rdbNoRandom);
-        rdbNoRandom.setBounds(20, 50, 130, 13);
+        rdbNoRandom.setBounds(20, 50, 130, 17);
 
         grpRandom.add(rdbAcceptRandom);
         rdbAcceptRandom.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1290,7 +1300,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlBase.add(ckbDeterministic);
-        ckbDeterministic.setBounds(160, 70, 150, 13);
+        ckbDeterministic.setBounds(160, 70, 150, 17);
 
         pnlPai.add(pnlBase);
         pnlBase.setBounds(420, 10, 350, 140);
@@ -1305,7 +1315,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         ckbAvoidMixingCategories.setEnabled(false);
         ckbAvoidMixingCategories.setMargin(new java.awt.Insets(0, 0, 0, 0));
         pnlMain.add(ckbAvoidMixingCategories);
-        ckbAvoidMixingCategories.setBounds(10, 20, 290, 13);
+        ckbAvoidMixingCategories.setBounds(10, 20, 290, 17);
 
         ckbMinimizeScoreDifference.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         ckbMinimizeScoreDifference.setSelected(true);
@@ -1314,7 +1324,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         ckbMinimizeScoreDifference.setEnabled(false);
         ckbMinimizeScoreDifference.setMargin(new java.awt.Insets(0, 0, 0, 0));
         pnlMain.add(ckbMinimizeScoreDifference);
-        ckbMinimizeScoreDifference.setBounds(10, 40, 290, 13);
+        ckbMinimizeScoreDifference.setBounds(10, 40, 290, 17);
 
         pnlDUDD.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "When pairing players from different groups is necessary :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 10))); // NOI18N
         pnlDUDD.setLayout(null);
@@ -1333,7 +1343,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlDUDDUG.add(rdbDUDDUGTop);
-        rdbDUDDUGTop.setBounds(10, 20, 170, 13);
+        rdbDUDDUGTop.setBounds(10, 20, 170, 17);
 
         grpDUDDUG.add(rdbDUDDUGMid);
         rdbDUDDUGMid.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1347,7 +1357,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlDUDDUG.add(rdbDUDDUGMid);
-        rdbDUDDUGMid.setBounds(10, 40, 170, 13);
+        rdbDUDDUGMid.setBounds(10, 40, 170, 17);
 
         grpDUDDUG.add(rdbDUDDUGBot);
         rdbDUDDUGBot.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1360,7 +1370,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlDUDDUG.add(rdbDUDDUGBot);
-        rdbDUDDUGBot.setBounds(10, 60, 170, 13);
+        rdbDUDDUGBot.setBounds(10, 60, 170, 17);
 
         pnlDUDD.add(pnlDUDDUG);
         pnlDUDDUG.setBounds(10, 90, 190, 90);
@@ -1379,7 +1389,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlDUDDLG.add(rdbDUDDLGTop);
-        rdbDUDDLGTop.setBounds(10, 20, 170, 13);
+        rdbDUDDLGTop.setBounds(10, 20, 170, 17);
 
         grpDUDDLG.add(rdbDUDDLGMid);
         rdbDUDDLGMid.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1393,7 +1403,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlDUDDLG.add(rdbDUDDLGMid);
-        rdbDUDDLGMid.setBounds(10, 40, 170, 13);
+        rdbDUDDLGMid.setBounds(10, 40, 170, 17);
 
         grpDUDDLG.add(rdbDUDDLGBot);
         rdbDUDDLGBot.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1406,7 +1416,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlDUDDLG.add(rdbDUDDLGBot);
-        rdbDUDDLGBot.setBounds(10, 60, 170, 13);
+        rdbDUDDLGBot.setBounds(10, 60, 170, 17);
 
         pnlDUDD.add(pnlDUDDLG);
         pnlDUDDLG.setBounds(200, 90, 190, 90);
@@ -1420,14 +1430,14 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlDUDD.add(ckbCompensate);
-        ckbCompensate.setBounds(10, 40, 350, 21);
+        ckbCompensate.setBounds(10, 40, 350, 25);
 
         ckbAvoid2DUDD.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         ckbAvoid2DUDD.setSelected(true);
         ckbAvoid2DUDD.setText("Avoid drawing up/down a player twice in the same sense");
         ckbAvoid2DUDD.setEnabled(false);
         pnlDUDD.add(ckbAvoid2DUDD);
-        ckbAvoid2DUDD.setBounds(10, 20, 350, 21);
+        ckbAvoid2DUDD.setBounds(10, 20, 350, 25);
 
         jLabel40.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel40.setText("Then, preferably choose :");
@@ -1447,7 +1457,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSeeding.add(txfLastRoundForSeedSystem1);
-        txfLastRoundForSeedSystem1.setBounds(190, 20, 30, 20);
+        txfLastRoundForSeedSystem1.setBounds(190, 20, 30, 22);
 
         jLabel20.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel20.setText("Earlier rounds up to round :");
@@ -1468,7 +1478,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlEarlier.add(ckbFormerAddSortOnRating);
-        ckbFormerAddSortOnRating.setBounds(10, 20, 200, 13);
+        ckbFormerAddSortOnRating.setBounds(10, 20, 200, 17);
 
         grpSeedingFormer.add(rdbFormerSplitAndRandom);
         rdbFormerSplitAndRandom.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1482,7 +1492,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlEarlier.add(rdbFormerSplitAndRandom);
-        rdbFormerSplitAndRandom.setBounds(10, 40, 150, 13);
+        rdbFormerSplitAndRandom.setBounds(10, 40, 150, 17);
 
         grpSeedingFormer.add(rdbFormerSplitAndFold);
         rdbFormerSplitAndFold.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1495,7 +1505,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlEarlier.add(rdbFormerSplitAndFold);
-        rdbFormerSplitAndFold.setBounds(10, 60, 150, 13);
+        rdbFormerSplitAndFold.setBounds(10, 60, 150, 17);
 
         grpSeedingFormer.add(rdbFormerSplitAndSlip);
         rdbFormerSplitAndSlip.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1508,7 +1518,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlEarlier.add(rdbFormerSplitAndSlip);
-        rdbFormerSplitAndSlip.setBounds(10, 80, 150, 13);
+        rdbFormerSplitAndSlip.setBounds(10, 80, 150, 17);
 
         pnlSeeding.add(pnlEarlier);
         pnlEarlier.setBounds(10, 40, 220, 110);
@@ -1527,7 +1537,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlLater.add(ckbLaterAddSortOnRating);
-        ckbLaterAddSortOnRating.setBounds(10, 20, 140, 13);
+        ckbLaterAddSortOnRating.setBounds(10, 20, 140, 17);
 
         grpSeedingLatter.add(rdbLatterSplitAndRandom);
         rdbLatterSplitAndRandom.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1540,7 +1550,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlLater.add(rdbLatterSplitAndRandom);
-        rdbLatterSplitAndRandom.setBounds(10, 40, 140, 13);
+        rdbLatterSplitAndRandom.setBounds(10, 40, 140, 17);
 
         grpSeedingLatter.add(rdbLatterSplitAndFold);
         rdbLatterSplitAndFold.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1554,7 +1564,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlLater.add(rdbLatterSplitAndFold);
-        rdbLatterSplitAndFold.setBounds(10, 60, 140, 13);
+        rdbLatterSplitAndFold.setBounds(10, 60, 140, 17);
 
         grpSeedingLatter.add(rdbLatterSplitAndSlip);
         rdbLatterSplitAndSlip.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1567,7 +1577,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlLater.add(rdbLatterSplitAndSlip);
-        rdbLatterSplitAndSlip.setBounds(10, 80, 140, 13);
+        rdbLatterSplitAndSlip.setBounds(10, 80, 140, 17);
 
         pnlSeeding.add(pnlLater);
         pnlLater.setBounds(230, 40, 160, 110);
@@ -1598,7 +1608,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSecondary.add(txfSeRankThreshold);
-        txfSeRankThreshold.setBounds(310, 50, 30, 20);
+        txfSeRankThreshold.setBounds(310, 50, 30, 22);
 
         ckbSeNbWinsThresholdActive.setFont(new java.awt.Font("Tahoma", 2, 11)); // NOI18N
         ckbSeNbWinsThresholdActive.setText("for players with at least nbRounds/2 wins");
@@ -1623,7 +1633,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSecondary.add(txfSeCountry);
-        txfSeCountry.setBounds(320, 130, 20, 20);
+        txfSeCountry.setBounds(320, 130, 20, 22);
 
         txfSeClub.setText("3");
         txfSeClub.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -1632,7 +1642,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSecondary.add(txfSeClub);
-        txfSeClub.setBounds(320, 170, 20, 20);
+        txfSeClub.setBounds(320, 170, 20, 22);
 
         ckbSeMinimizeHandicap.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         ckbSeMinimizeHandicap.setText("Minimize handicaps");
@@ -1644,7 +1654,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlSecondary.add(ckbSeMinimizeHandicap);
-        ckbSeMinimizeHandicap.setBounds(10, 210, 170, 13);
+        ckbSeMinimizeHandicap.setBounds(10, 210, 170, 17);
 
         jLabel26.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel26.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
@@ -1856,6 +1866,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         if (this.rdbMcMahon.isSelected()) system = TournamentParameterSet.TYPE_MCMAHON;
         if (this.rdbSwiss.isSelected()) system = TournamentParameterSet.TYPE_SWISS;
         if (this.rdbSwissCat.isSelected()) system = TournamentParameterSet.TYPE_SWISSCAT;
+        if (this.rdbSwissHandi.isSelected()) system = TournamentParameterSet.TYPE_SWISSHANDI;
         if (this.rdbCup.isSelected()) system = TournamentParameterSet.TYPE_CUP;
         if (this.rdbBreizh.isSelected()) system = TournamentParameterSet.TYPE_BREIZH;
         
@@ -1893,6 +1904,13 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
                 paiPS.initForSwissCat();
                 dpps.initForSwissCat();
                 break;
+            case TournamentParameterSet.TYPE_SWISSHANDI:
+                gps.initForSwissHandi();
+                hps.initForSwissHandi();
+                pps.initForSwissHandi();
+                paiPS.initForSwissHandi();
+                dpps.initForSwissHandi();
+                break;                
             case TournamentParameterSet.TYPE_CUP:
                 gps.initForCup();
                 hps.initForCup();
@@ -1930,8 +1948,9 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         this.ckbResetParameters.setSelected(false);
         this.lblNewSystem.setEnabled(true);
         this.rdbMcMahon.setEnabled(true);
-        this.rdbSwiss.setEnabled(true);
+        this.rdbSwissHandi.setEnabled(true);
         this.rdbSwissCat.setEnabled(true);
+        this.rdbSwissHandi.setEnabled(true);
         this.rdbCup.setEnabled(true);
         this.lblRecommended.setEnabled(true);
 
@@ -1942,8 +1961,9 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             Logger.getLogger(JFrTournamentOptions.class.getName()).log(Level.SEVERE, null, ex);
         }
         if (tournamentType == TournamentParameterSet.TYPE_MCMAHON) rdbMcMahon.setSelected(true);
-        if (tournamentType == TournamentParameterSet.TYPE_SWISS) rdbSwiss.setSelected(true);
+        if (tournamentType == TournamentParameterSet.TYPE_SWISS) rdbSwissHandi.setSelected(true);
         if (tournamentType == TournamentParameterSet.TYPE_SWISSCAT) rdbSwissCat.setSelected(true);
+        if (tournamentType == TournamentParameterSet.TYPE_SWISSHANDI) rdbSwissHandi.setSelected(true);
         if (tournamentType == TournamentParameterSet.TYPE_CUP) rdbCup.setSelected(true);
         if (tournamentType == TournamentParameterSet.TYPE_BREIZH) rdbBreizh.setSelected(true);
          
@@ -2874,8 +2894,9 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
 
         this.lblNewSystem.setEnabled(!bResetSelected);
         this.rdbMcMahon.setEnabled(!bResetSelected);
-        this.rdbSwiss.setEnabled(!bResetSelected);
+        this.rdbSwissHandi.setEnabled(!bResetSelected);
         this.rdbSwissCat.setEnabled(!bResetSelected);
+        this.rdbSwissHandi.setEnabled(!bResetSelected);
         this.rdbCup.setEnabled(!bResetSelected);
         this.rdbBreizh.setEnabled(!bResetSelected);
         this.lblRecommended.setEnabled(!bResetSelected);
@@ -2890,6 +2911,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             if (tournamentType == TournamentParameterSet.TYPE_MCMAHON) rdbMcMahon.setSelected(true);
             if (tournamentType == TournamentParameterSet.TYPE_SWISS) rdbCup.setSelected(true);
             if (tournamentType == TournamentParameterSet.TYPE_SWISSCAT) rdbSwissCat.setSelected(true);
+            if (tournamentType == TournamentParameterSet.TYPE_SWISSHANDI) rdbSwissHandi.setSelected(true);
             if (tournamentType == TournamentParameterSet.TYPE_CUP) rdbCup.setSelected(true);
             if (tournamentType == TournamentParameterSet.TYPE_BREIZH) rdbBreizh.setSelected(true);
         }
@@ -3380,12 +3402,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         cbxCrit1.setEnabled(false);
         // And for SwissCat Tournaments, crit 2 should not be modified
         if (tournament.tournamentType() == TournamentParameterSet.TYPE_SWISSCAT)         
-            cbxCrit2.setEnabled(false);
-        //CAT marnuje slota na breakera w turniejach handicapowych! - załatwię to gdzie indziej
-        //if (tournament.tournamentType() == TournamentParameterSet.TYPE_SWISSCAT){
-        //cbxCrit1.setEnabled(true);    
-        //cbxCrit2.setEnabled(true);
-        //}        
+            cbxCrit2.setEnabled(false);       
         
         // Fill Criterion Glossary JTable
         
@@ -3484,6 +3501,14 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             this.pnlBZHGroups.setVisible(false); 
             this.pnlMcMahon.setVisible(false);
         }
+        if (tournamentType == TournamentParameterSet.TYPE_SWISSHANDI){
+            this.pnlTournamentDetails.setVisible(true);
+            this.lblSystemName.setVisible(true);
+            this.lblSystemName.setText("SwissHandi system");
+            this.pnlCategories.setVisible(false);                      
+            this.pnlBZHGroups.setVisible(false); 
+            this.pnlMcMahon.setVisible(false);
+        }        
         if (tournamentType == TournamentParameterSet.TYPE_CUP){
             this.pnlTournamentDetails.setVisible(true);
             this.lblSystemName.setVisible(true);
@@ -3718,6 +3743,10 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             this.lblHandicap.setText("");
             this.pnlHandicap.setVisible(true);
         }
+        if (tournamentType == TournamentParameterSet.TYPE_SWISSHANDI){
+            this.lblHandicap.setText("");
+            this.pnlHandicap.setVisible(true);
+        }
         if (pnlHandicap.isVisible()){
             HandicapParameterSet hps = tournament.getTournamentParameterSet().getHandicapParameterSet();
             this.txfNoHdRankThreshold.setText(Player.convertIntToKD(hps.getHdNoHdRankThreshold()));
@@ -3773,7 +3802,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
     }
     
     private void updatePnlPai()throws RemoteException{
-        if (tournament.tournamentType() == TournamentParameterSet.TYPE_SWISSCAT)
+        if (tournament.tournamentType() == TournamentParameterSet.TYPE_SWISSCAT || tournament.tournamentType() == TournamentParameterSet.TYPE_SWISSHANDI)
             this.ckbSeMinimizeHandicap.setVisible(true);
         else 
             this.ckbSeMinimizeHandicap.setVisible(false);
@@ -4134,6 +4163,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
     private javax.swing.JRadioButton rdbNoRandom;
     private javax.swing.JRadioButton rdbSwiss;
     private javax.swing.JRadioButton rdbSwissCat;
+    private javax.swing.JRadioButton rdbSwissHandi;
     private javax.swing.JScrollPane scpClubs;
     private javax.swing.JScrollPane scpClubsGroups;
     private javax.swing.JScrollPane scpClubsInSelectedGroup;

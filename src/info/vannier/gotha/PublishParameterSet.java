@@ -28,6 +28,10 @@ public class PublishParameterSet implements java.io.Serializable{
         commonInit();
     }
     
+    public void initForSwissHandi(){
+        commonInit();
+    }
+    
     public void initForCup(){
         commonInit();
     }

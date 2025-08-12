@@ -366,7 +366,40 @@ public class PairingParameterSet implements java.io.Serializable{
         paiSePreferMMSDiffRatherThanSameCountry =   1;
 //        paiSePreferMMSDiffRatherThanSameClubsGroup =2;
         paiSePreferMMSDiffRatherThanSameClub    =   3;
-    }   
+    }
+    
+    public void initForSwissHandi() {
+        paiBaAvoidDuplGame                      =   PAIBA_MAX_AVOIDDUPLGAME;    
+        paiBaRandom                             =   0;
+        paiBaDeterministic                      =   true;
+        paiBaBalanceWB                          =   PAIBA_MAX_BALANCEWB  ;
+    
+        paiMaAvoidMixingCategories              =   0;          // Not relevant         
+
+        paiMaMinimizeScoreDifference            =   PAIMA_MAX_MINIMIZE_SCORE_DIFFERENCE;
+
+        paiMaDUDDWeight                         =   PAIMA_MAX_DUDD_WEIGHT;
+            paiMaCompensateDUDD                 =   true;    
+            paiMaDUDDUpperMode                  =   PAIMA_DUDD_MID;
+            paiMaDUDDLowerMode                  =   PAIMA_DUDD_MID;
+            
+        paiMaMaximizeSeeding                    =   PAIMA_MAX_MAXIMIZE_SEEDING;      // 10^5
+            paiMaLastRoundForSeedSystem1        =   1;
+            paiMaSeedSystem1                    =   PAIMA_SEED_SPLITANDRANDOM;                              
+            paiMaSeedSystem2                    =   PAIMA_SEED_SPLITANDFOLD; 
+            paiMaAdditionalPlacementCritSystem1 =   PlacementParameterSet.PLA_CRIT_RATING;
+            paiMaAdditionalPlacementCritSystem2 =   PlacementParameterSet.PLA_CRIT_NUL;
+        
+        paiSeBarThresholdActive                 =   true;           // Not relevant
+        paiSeRankThreshold                      =   0;           // Do not apply secondary criteria above 1D rank
+        setPaiSeNbWinsThresholdActive(true);        // Do not apply secondary criteria when nbWins >= nbRounds / 2
+        paiSeDefSecCrit                         =   PAIMA_MAX_AVOID_MIXING_CATEGORIES;
+        paiSeMinimizeHandicap                   =   paiSeDefSecCrit;     
+        paiSeAvoidSameGeo                       =   paiSeDefSecCrit;
+        paiSePreferMMSDiffRatherThanSameCountry =   1;
+//        paiSePreferMMSDiffRatherThanSameClubsGroup =2;
+        paiSePreferMMSDiffRatherThanSameClub    =   3;
+    }    
     
         public void initForCup(){
         paiBaAvoidDuplGame                      =   PAIBA_MAX_AVOIDDUPLGAME;    

@@ -1724,6 +1724,9 @@ public class TournamentPrinting implements Printable {
             if (tournamentType == TournamentParameterSet.TYPE_SWISSCAT) {
                 strType = "SwissCat system";
             }
+            if (tournamentType == TournamentParameterSet.TYPE_SWISSHANDI) {
+                strType = "SwissHandi system";
+            }            
             if (tournamentType == TournamentParameterSet.TYPE_CUP) {
                 strType = "Cup system";
             }

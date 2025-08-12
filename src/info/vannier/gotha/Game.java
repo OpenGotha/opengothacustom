@@ -140,7 +140,7 @@ package info.vannier.gotha;
     public void setHandicap(int val) {
         handicap = val;
         if (handicap < 0) handicap = 0;
-        if (handicap > 9) handicap = 9;  
+        //if (handicap > 9) handicap = 9;  
     }
 
     public int getResult()   {

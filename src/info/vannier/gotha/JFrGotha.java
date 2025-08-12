@@ -186,6 +186,7 @@ public class JFrGotha extends javax.swing.JFrame {
         lblRecommended = new javax.swing.JLabel();
         rdbSwiss = new javax.swing.JRadioButton();
         rdbBreizh = new javax.swing.JRadioButton();
+        rdbSwissHandi = new javax.swing.JRadioButton();
         pnlTournamentDetails = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
         txfShortName = new javax.swing.JTextField();
@@ -382,7 +383,7 @@ public class JFrGotha extends javax.swing.JFrame {
         rdbCup.setMinimumSize(new java.awt.Dimension(41, 13));
         rdbCup.setPreferredSize(new java.awt.Dimension(41, 13));
         pnlSystem.add(rdbCup);
-        rdbCup.setBounds(50, 120, 170, 13);
+        rdbCup.setBounds(50, 150, 170, 13);
 
         grpPS.add(rdbSwissCat);
         rdbSwissCat.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -394,21 +395,21 @@ public class JFrGotha extends javax.swing.JFrame {
         rdbSwissCat.setMinimumSize(new java.awt.Dimension(41, 13));
         rdbSwissCat.setPreferredSize(new java.awt.Dimension(41, 13));
         pnlSystem.add(rdbSwissCat);
-        rdbSwissCat.setBounds(50, 90, 170, 13);
+        rdbSwissCat.setBounds(50, 120, 170, 13);
 
         jLabel13.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel13.setText("Number of rounds");
         pnlSystem.add(jLabel13);
-        jLabel13.setBounds(50, 190, 120, 13);
+        jLabel13.setBounds(50, 220, 120, 13);
 
         txfNumberOfRounds.setText("0");
         pnlSystem.add(txfNumberOfRounds);
-        txfNumberOfRounds.setBounds(190, 190, 30, 22);
+        txfNumberOfRounds.setBounds(190, 220, 30, 22);
 
         lblRecommended.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         lblRecommended.setText("(recommended for ancilliary standings only)");
         pnlSystem.add(lblRecommended);
-        lblRecommended.setBounds(60, 100, 240, 13);
+        lblRecommended.setBounds(60, 130, 240, 13);
 
         grpPS.add(rdbSwiss);
         rdbSwiss.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -429,7 +430,16 @@ public class JFrGotha extends javax.swing.JFrame {
         rdbBreizh.setMinimumSize(new java.awt.Dimension(41, 13));
         rdbBreizh.setPreferredSize(new java.awt.Dimension(41, 13));
         pnlSystem.add(rdbBreizh);
-        rdbBreizh.setBounds(50, 150, 170, 13);
+        rdbBreizh.setBounds(50, 180, 170, 13);
+
+        grpPS.add(rdbSwissHandi);
+        rdbSwissHandi.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
+        rdbSwissHandi.setText("Swiss with handicaps");
+        rdbSwissHandi.setToolTipText("Good system for championships");
+        rdbSwissHandi.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        rdbSwissHandi.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        pnlSystem.add(rdbSwissHandi);
+        rdbSwissHandi.setBounds(50, 90, 170, 17);
 
         dlgNew.getContentPane().add(pnlSystem);
         pnlSystem.setBounds(410, 10, 300, 220);
@@ -1645,6 +1655,9 @@ public class JFrGotha extends javax.swing.JFrame {
         if (this.rdbSwissCat.isSelected()) {
             system = TournamentParameterSet.TYPE_SWISSCAT;
         }
+        if (this.rdbSwissHandi.isSelected()){
+            system = TournamentParameterSet.TYPE_SWISSHANDI;
+        }
         if (this.rdbCup.isSelected()) {
             system = TournamentParameterSet.TYPE_CUP;
         }
@@ -1685,6 +1698,9 @@ public class JFrGotha extends javax.swing.JFrame {
                 break;
             case TournamentParameterSet.TYPE_SWISSCAT:
                 tps.initForSwissCat();
+                break;
+            case TournamentParameterSet.TYPE_SWISSHANDI:
+                tps.initForSwissHandi();
                 break;
             case TournamentParameterSet.TYPE_CUP:
                 tps.initForCup();
@@ -3891,6 +3907,7 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private javax.swing.JRadioButton rdbMcMahon;
     private javax.swing.JRadioButton rdbSwiss;
     private javax.swing.JRadioButton rdbSwissCat;
+    private javax.swing.JRadioButton rdbSwissHandi;
     private javax.swing.JRadioButton rdbTemporaryPS;
     private javax.swing.JRadioButton rdbTemporaryTeamPS;
     private javax.swing.JScrollPane scpControlPanel;

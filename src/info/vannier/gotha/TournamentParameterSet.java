@@ -17,6 +17,7 @@ public class TournamentParameterSet implements java.io.Serializable{
     public final static int TYPE_SWISSCAT   = 3;
     public final static int TYPE_CUP        = 4;
     public final static int TYPE_BREIZH     = 5;
+    public final static int TYPE_SWISSHANDI = 6;
 
     
     private GeneralParameterSet generalParameterSet = new GeneralParameterSet();
@@ -48,7 +49,9 @@ public class TournamentParameterSet implements java.io.Serializable{
         if (plaCrit == null) return TournamentParameterSet.TYPE_UNDEFINED;
         switch(plaCrit[0]){
             case PlacementParameterSet.PLA_CRIT_MMS : return TournamentParameterSet.TYPE_MCMAHON;
-            case PlacementParameterSet.PLA_CRIT_NBW : return TournamentParameterSet.TYPE_SWISS;
+            case PlacementParameterSet.PLA_CRIT_NBW : 
+                if(this.handicapParameterSet.getHdCeiling()==0)return TournamentParameterSet.TYPE_SWISS;
+                return TournamentParameterSet.TYPE_SWISSHANDI;
             case PlacementParameterSet.PLA_CRIT_CAT : return TournamentParameterSet.TYPE_SWISSCAT;
             case PlacementParameterSet.PLA_CRIT_CPS : return TournamentParameterSet.TYPE_CUP;
             case PlacementParameterSet.PLA_CRIT_BZS : return TournamentParameterSet.TYPE_BREIZH;
@@ -93,7 +96,16 @@ public class TournamentParameterSet implements java.io.Serializable{
         dpParameterSet.initForSwissCat();
         publishParameterSet.initForSwissCat();
     }
-        
+
+    public void initForSwissHandi(){
+        generalParameterSet.initForSwissHandi();
+        handicapParameterSet.initForSwissHandi();
+        placementParameterSet.initForSwissHandi();
+        pairingParameterSet.initForSwissHandi();
+        dpParameterSet.initForSwissHandi();
+        publishParameterSet.initForSwissHandi();
+    }    
+    
     public void initForCup(){
         generalParameterSet.initForCup();
         handicapParameterSet.initForCup();

@@ -228,7 +228,27 @@ public class GeneralParameterSet implements java.io.Serializable{
         this.genRoundDownNBWMMS = true;
         this.genCountNotPlayedGamesAsHalfPoint = false;
     }
-    
+
+    public void initForSwissHandi(){
+        setNumberOfCategories(1);
+        setNumberOfBZHGroups(1);
+
+        genMMFloor              = -30;    // Relevant only for pseudo MMS in sec criteria pairing
+        genMMBar                = 8;    // Relevant only for pseudo MMS in sec criteria pairing
+        genMMZero               = -30;  // Not relevant
+        
+        genNBW2ValueAbsent      = 0;    // 2 * Number of NBW points for a player absent of a round
+        genNBW2ValueBye         = 2;    // 2 * Number of NBW points for a player not paired in a round (uneven)
+
+        genMMSBZS2ValueAbsent      = 1;    // Not relevant
+        genMMSBZS2ValueBye         = 2;    // Not relevant  
+        
+        genCPS2ValueAbsent      = 0;    // Not relevant
+        genCPS2ValueBye         = 0;    // Not relevant
+
+        this.genRoundDownNBWMMS = true;
+        this.genCountNotPlayedGamesAsHalfPoint = false;
+    }    
         public void initForCup(){
         setNumberOfCategories(1);
         setNumberOfBZHGroups(1);

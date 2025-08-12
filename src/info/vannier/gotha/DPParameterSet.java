@@ -72,6 +72,11 @@ public class DPParameterSet implements java.io.Serializable{
         commonInit();
     }
     
+    public void initForSwissHandi(){
+        this.gameFormat = DPParameterSet.DP_GAME_FORMAT_FULL;
+        commonInit();        
+    }
+    
     public void initForCup(){
         this.gameFormat = DPParameterSet.DP_GAME_FORMAT_SHORT;
         commonInit();
