@@ -112,6 +112,12 @@ public class PlacementParameterSet implements java.io.Serializable{
         plaCriteria[3] = PLA_CRIT_NUL;
         plaCriteria[4] = PLA_CRIT_NUL;
         plaCriteria[5] = PLA_CRIT_NUL;
+        if(!Gotha.getPreference("mcmahonPlacement").isEmpty()){
+        plaCriteria[0] = Gotha.getPreferenceElement("mcmahonPlacement", 0);
+        plaCriteria[1] = Gotha.getPreferenceElement("mcmahonPlacement", 1);
+        plaCriteria[2] = Gotha.getPreferenceElement("mcmahonPlacement", 2);
+        plaCriteria[3] = Gotha.getPreferenceElement("mcmahonPlacement", 3);            
+        }        
     }
     
     public void initForSwiss(){
@@ -122,6 +128,12 @@ public class PlacementParameterSet implements java.io.Serializable{
         plaCriteria[3] = PLA_CRIT_NUL;
         plaCriteria[4] = PLA_CRIT_NUL;
         plaCriteria[5] = PLA_CRIT_NUL;
+        if(!Gotha.getPreference("swissPlacement").isEmpty()){
+        plaCriteria[0] = Gotha.getPreferenceElement("swissPlacement", 0);
+        plaCriteria[1] = Gotha.getPreferenceElement("swissPlacement", 1);
+        plaCriteria[2] = Gotha.getPreferenceElement("swissPlacement", 2);
+        plaCriteria[3] = Gotha.getPreferenceElement("swissPlacement", 3);            
+        }          
     }
     
     public void initForSwissCat(){
@@ -132,6 +144,12 @@ public class PlacementParameterSet implements java.io.Serializable{
         plaCriteria[3] = PLA_CRIT_EXR;
         plaCriteria[4] = PLA_CRIT_NUL;
         plaCriteria[5] = PLA_CRIT_NUL;
+        if(!Gotha.getPreference("swisscatPlacement").isEmpty()){
+        plaCriteria[0] = Gotha.getPreferenceElement("swisscatPlacement", 0);
+        plaCriteria[1] = Gotha.getPreferenceElement("swisscatPlacement", 1);
+        plaCriteria[2] = Gotha.getPreferenceElement("swisscatPlacement", 2);
+        plaCriteria[3] = Gotha.getPreferenceElement("swisscatPlacement", 3);            
+        }          
     }
 
     public void initForSwissHandi(){
@@ -142,6 +160,12 @@ public class PlacementParameterSet implements java.io.Serializable{
         plaCriteria[3] = PLA_CRIT_NUL;
         plaCriteria[4] = PLA_CRIT_NUL;
         plaCriteria[5] = PLA_CRIT_NUL;
+        if(!Gotha.getPreference("swisshandiPlacement").isEmpty()){
+        plaCriteria[0] = Gotha.getPreferenceElement("swisshandiPlacement", 0);
+        plaCriteria[1] = Gotha.getPreferenceElement("swisshandiPlacement", 1);
+        plaCriteria[2] = Gotha.getPreferenceElement("swisshandiPlacement", 2);
+        plaCriteria[3] = Gotha.getPreferenceElement("swisshandiPlacement", 3);            
+        }         
     }
     
         public void initForCup(){
@@ -153,6 +177,12 @@ public class PlacementParameterSet implements java.io.Serializable{
         plaCriteria[3] = PLA_CRIT_NUL;
         plaCriteria[4] = PLA_CRIT_NUL;
         plaCriteria[5] = PLA_CRIT_NUL;
+        if(!Gotha.getPreference("cupPlacement").isEmpty()){
+        plaCriteria[0] = Gotha.getPreferenceElement("cupPlacement", 0);
+        plaCriteria[1] = Gotha.getPreferenceElement("cupPlacement", 1);
+        plaCriteria[2] = Gotha.getPreferenceElement("cupPlacement", 2);
+        plaCriteria[3] = Gotha.getPreferenceElement("cupPlacement", 3);            
+        }         
     }
         
     public void initForBreizh(){
@@ -163,6 +193,12 @@ public class PlacementParameterSet implements java.io.Serializable{
         plaCriteria[3] = PLA_CRIT_NUL;
         plaCriteria[4] = PLA_CRIT_NUL;
         plaCriteria[5] = PLA_CRIT_NUL;
+        if(!Gotha.getPreference("breizhPlacement").isEmpty()){
+        plaCriteria[0] = Gotha.getPreferenceElement("breizhPlacement", 0);
+        plaCriteria[1] = Gotha.getPreferenceElement("breizhPlacement", 1);
+        plaCriteria[2] = Gotha.getPreferenceElement("breizhPlacement", 2);
+        plaCriteria[3] = Gotha.getPreferenceElement("breizhPlacement", 3);            
+        }         
     }
 
     public String checkCriteriaCoherence(javax.swing.JFrame jfr){

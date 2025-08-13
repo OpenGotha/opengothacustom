@@ -1467,8 +1467,12 @@ public class Tournament extends UnicastRemoteObject implements TournamentInterfa
                 break;
         
         }
+        if(Gotha.getPreference("handicapAlternative").equalsIgnoreCase("true") && (pseudoRank1<=hdPS.getHdNoHdRankThreshold() || pseudoRank2<=hdPS.getHdNoHdRankThreshold())){
+            
+        } else {
         pseudoRank1 = Math.min(pseudoRank1, hdPS.getHdNoHdRankThreshold());
         pseudoRank2 = Math.min(pseudoRank2, hdPS.getHdNoHdRankThreshold());
+        }
         hd = pseudoRank1 - pseudoRank2;
 
         if (hd > 0) {

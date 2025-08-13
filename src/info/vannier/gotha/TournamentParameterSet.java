@@ -59,6 +59,25 @@ public class TournamentParameterSet implements java.io.Serializable{
         }
     }
 
+    public String tournamentTypeParameter(){
+        switch(tournamentType()){
+            case TYPE_MCMAHON:
+                return "mcmahon";
+            case TYPE_SWISS:
+                return "swiss";
+            case TYPE_SWISSCAT:
+                return "swisscat";
+            case TYPE_SWISSHANDI:
+                return "swisshandi";
+            case TYPE_CUP:
+                return "cup";
+            case TYPE_BREIZH:
+                return "breizh";
+            default:
+                return "undefined";
+        }
+    }
+    
     public void initBase(){
         initBase("Undefined", "Undefined", "", "", new java.util.Date (),  new java.util.Date (), 5, 1, 1);
     }

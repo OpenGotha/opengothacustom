@@ -202,6 +202,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         jLabel30 = new javax.swing.JLabel();
         rdbHdCorrection3 = new javax.swing.JRadioButton();
         rdbHdBaseRank = new javax.swing.JRadioButton();
+        btHandicapSetDefault = new javax.swing.JButton();
         btnHelpHandicap = new javax.swing.JButton();
         pnlPla = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
@@ -218,6 +219,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         jScrollPane1 = new javax.swing.JScrollPane();
         txaWarning = new javax.swing.JTextArea();
         btnHelpPlacement = new javax.swing.JButton();
+        btPlacementSetDefault = new javax.swing.JButton();
         pnlPai = new javax.swing.JPanel();
         pnlBase = new javax.swing.JPanel();
         ckbAvoidPairingSamePair = new javax.swing.JCheckBox();
@@ -1056,7 +1058,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         jLabel29.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel29.setText("Handicap based on :");
         pnlHandicap.add(jLabel29);
-        jLabel29.setBounds(10, 70, 140, 13);
+        jLabel29.setBounds(10, 70, 130, 13);
 
         grpHdBase.add(rdbHdBaseMMS);
         rdbHdBaseMMS.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1067,7 +1069,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlHandicap.add(rdbHdBaseMMS);
-        rdbHdBaseMMS.setBounds(20, 110, 150, 20);
+        rdbHdBaseMMS.setBounds(20, 110, 120, 20);
 
         grpHdBase.add(rdbHdBaseBZS);
         rdbHdBaseBZS.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
@@ -1078,7 +1080,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlHandicap.add(rdbHdBaseBZS);
-        rdbHdBaseBZS.setBounds(20, 130, 150, 20);
+        rdbHdBaseBZS.setBounds(20, 130, 120, 20);
 
         jLabel30.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         jLabel30.setText("Handicap correction");
@@ -1107,7 +1109,16 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlHandicap.add(rdbHdBaseRank);
-        rdbHdBaseRank.setBounds(20, 90, 150, 20);
+        rdbHdBaseRank.setBounds(20, 90, 110, 20);
+
+        btHandicapSetDefault.setText("<html><center>Set as Default<br>\nfor current system</center>\n</html>");
+        btHandicapSetDefault.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btHandicapSetDefaultActionPerformed(evt);
+            }
+        });
+        pnlHandicap.add(btHandicapSetDefault);
+        btHandicapSetDefault.setBounds(137, 70, 150, 40);
 
         pnlHan.add(pnlHandicap);
         pnlHandicap.setBounds(10, 50, 300, 370);
@@ -1223,6 +1234,15 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         });
         pnlPla.add(btnHelpPlacement);
         btnHelpPlacement.setBounds(470, 390, 110, 30);
+
+        btPlacementSetDefault.setText("<html><center>Set as Default<br>\nfor current system</center>\n</html>");
+        btPlacementSetDefault.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btPlacementSetDefaultActionPerformed(evt);
+            }
+        });
+        pnlPla.add(btPlacementSetDefault);
+        btPlacementSetDefault.setBounds(467, 25, 150, 40);
 
         tpnParameters.addTab("Placement", pnlPla);
 
@@ -2425,7 +2445,8 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
             return;
         }
-        if (newHdCeiling < 0 || newHdCeiling > 9) {  
+        //if (newHdCeiling < 0 || newHdCeiling > 9) {  
+        if (newHdCeiling < 0 || newHdCeiling > 30) {  
             try {
                 this.updatePnlHan();
             } catch (RemoteException ex) {
@@ -3342,6 +3363,53 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
 
     }//GEN-LAST:event_ckbPrivacyFocusLost
 
+    private void btHandicapSetDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btHandicapSetDefaultActionPerformed
+     setDefaultHandicap();     
+    }//GEN-LAST:event_btHandicapSetDefaultActionPerformed
+
+    private void btPlacementSetDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btPlacementSetDefaultActionPerformed
+    setDefaultPlacement();
+    }//GEN-LAST:event_btPlacementSetDefaultActionPerformed
+
+    private void setDefaultPlacement(){
+        String parValue = PlacementParameterSet.criterionUID((String)cbxCrit1.getModel().getSelectedItem())+",";
+        parValue+= PlacementParameterSet.criterionUID((String)cbxCrit2.getModel().getSelectedItem())+",";
+        parValue+= PlacementParameterSet.criterionUID((String)cbxCrit3.getModel().getSelectedItem())+",";
+        parValue+= PlacementParameterSet.criterionUID((String)cbxCrit4.getModel().getSelectedItem());
+        try {        
+            Gotha.setPreference(tournament.getTournamentParameterSet().tournamentTypeParameter()+"Placement", parValue);
+        } catch (RemoteException ex) {
+            Logger.getLogger(JFrTournamentOptions.class.getName()).log(Level.SEVERE, null, ex);
+        }        
+    }
+    private void setDefaultHandicap(){
+        String parValue = Player.convertKDPToInt(txfNoHdRankThreshold.getText())+",";
+     if(rdbHdBaseRank.isSelected()){
+       parValue+= HandicapParameterSet.HD_BASED_ON_RANK+",";  
+     } else if(rdbHdBaseMMS.isSelected()) {
+       parValue+= HandicapParameterSet.HD_BASED_ON_MMS+",";  
+     } else {
+       parValue+= HandicapParameterSet.HD_BASED_ON_BZS+",";  
+     }
+     if (rdbHdCorrection0.isSelected()){
+         parValue+= "0,";
+     } else if (rdbHdCorrection1.isSelected()){
+         parValue+= "1,";
+     } else if (rdbHdCorrection2.isSelected()){
+         parValue+= "2,";
+     } else if (rdbHdCorrection3.isSelected()){
+         parValue+= "3,";
+     } else {
+         parValue+= "-1,";
+     } 
+     parValue+=txfHdCeiling.getText();
+        try {        
+            Gotha.setPreference(tournament.getTournamentParameterSet().tournamentTypeParameter()+"Handicap", parValue);
+        } catch (RemoteException ex) {
+            Logger.getLogger(JFrTournamentOptions.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+    
     private void updHdBase(){
         TournamentParameterSet tps;
         try {
@@ -3990,6 +4058,8 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
     
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btHandicapSetDefault;
+    private javax.swing.JButton btPlacementSetDefault;
     private javax.swing.JButton btnAddClub;
     private javax.swing.JButton btnAddGroup;
     private javax.swing.JButton btnAdjustCategoryLimits;

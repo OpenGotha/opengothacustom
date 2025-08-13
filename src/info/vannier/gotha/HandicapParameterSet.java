@@ -58,6 +58,12 @@ public class HandicapParameterSet implements java.io.Serializable{
         hdNoHdRankThreshold = -30;
         hdCorrection = 1;       
         hdCeiling = 0;
+        if(!Gotha.getPreference("mcmahonHandicap").isEmpty()){
+        hdNoHdRankThreshold = Gotha.getPreferenceElement("mcmahonHandicap", 0);
+        hdBase = Gotha.getPreferenceElement("mcmahonHandicap", 1);
+        hdCorrection = Gotha.getPreferenceElement("mcmahonHandicap", 2);
+        hdCeiling = Gotha.getPreferenceElement("mcmahonHandicap", 3);        
+        }
     }
     
     public void initForSwiss(){
@@ -65,7 +71,7 @@ public class HandicapParameterSet implements java.io.Serializable{
         hdBase = HD_BASED_ON_RANK;
         hdNoHdRankThreshold = -30;
         hdCorrection = 0;       
-        hdCeiling = 0;
+        hdCeiling = 0;       
     }
     
     public void initForSwissCat(){
@@ -74,6 +80,12 @@ public class HandicapParameterSet implements java.io.Serializable{
         hdNoHdRankThreshold = 8;
         hdCorrection = 1;       
         hdCeiling = 9;
+        if(!Gotha.getPreference("swisscatHandicap").isEmpty()){
+        hdNoHdRankThreshold = Gotha.getPreferenceElement("swisscatHandicap", 0);
+        hdBase = Gotha.getPreferenceElement("swisscatHandicap", 1);
+        hdCorrection = Gotha.getPreferenceElement("swisscatHandicap", 2);
+        hdCeiling = Gotha.getPreferenceElement("swisscatHandicap", 3);        
+        }         
     }
 
     public void initForSwissHandi(){
@@ -82,6 +94,12 @@ public class HandicapParameterSet implements java.io.Serializable{
         hdNoHdRankThreshold = 8;
         hdCorrection = 0;       
         hdCeiling = 9;
+        if(!Gotha.getPreference("swisshandiHandicap").isEmpty()){
+        hdNoHdRankThreshold = Gotha.getPreferenceElement("swisshandiHandicap", 0);
+        hdBase = Gotha.getPreferenceElement("swisshandiHandicap", 1);
+        hdCorrection = Gotha.getPreferenceElement("swisshandiHandicap", 2);
+        hdCeiling = Gotha.getPreferenceElement("swisshandiHandicap", 3);        
+        }         
     }    
     public void initForCup(){
 //        hdBasedOnMMS = false;        // Obsolete from 3.52.04        

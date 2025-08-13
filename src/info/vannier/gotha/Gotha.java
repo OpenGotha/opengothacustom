@@ -622,6 +622,12 @@ public class Gotha {
         Preferences gothaPrefs = prefsRoot.node(Gotha.strPreferences);
         gothaPrefs.remove(strK);
     }
+    public static int getPreferenceElement(String strK,int index){
+        String pref = getPreference(strK);
+        if(pref.isEmpty())return 0;
+        String[] elements = pref.split(",");
+        return Integer.parseInt(elements[index]);
+    }
 }
 
 

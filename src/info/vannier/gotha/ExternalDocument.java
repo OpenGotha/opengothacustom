@@ -1625,6 +1625,18 @@ public class ExternalDocument {
         }
     }
 
+    public static int[] addWins(int[] criteria){
+        for(int i=0;i<=3;i++){
+            if(criteria[i]==PlacementParameterSet.PLA_CRIT_NBW)return criteria;
+            if(criteria[i]==PlacementParameterSet.PLA_CRIT_NUL){
+                criteria[i]=PlacementParameterSet.PLA_CRIT_NBW;
+                return criteria;
+            }
+        }
+        criteria[3]=PlacementParameterSet.PLA_CRIT_NBW;
+        return criteria;
+    }
+    
     public static void generateH9File(TournamentInterface tournament, File f, boolean bKeepByDefResults) {
         TournamentParameterSet tps;
         try {
@@ -1639,6 +1651,7 @@ public class ExternalDocument {
 
         // Prepare tabCrit from pps
         int[] tC = pps.getPlaCriteria();
+        if(Gotha.getPreference("h9win").equalsIgnoreCase("true"))addWins(tC);
         int[] tabCrit = PlacementParameterSet.purgeUselessCriteria(tC);
 
         Writer output;
