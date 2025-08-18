@@ -626,8 +626,22 @@ public class Gotha {
         String pref = getPreference(strK);
         if(pref.isEmpty())return 0;
         String[] elements = pref.split(",");
+        if(elements[index].equalsIgnoreCase("true"))return 1;
+        if(elements[index].equalsIgnoreCase("false"))return 0;
         return Integer.parseInt(elements[index]);
     }
+    public static String getPreferenceElementStr(String strK,int index){
+        String pref = getPreference(strK);
+        if(pref.isEmpty())return "";
+        String[] elements = pref.split(",");
+        return elements[index];
+    }
+    public static Long getPreferenceElementLong(String strK,int index){
+        String pref = getPreference(strK);
+        if(pref.isEmpty())return 0L;
+        String[] elements = pref.split(",");
+        return Long.parseLong(elements[index]);
+    }    
 }
 
 

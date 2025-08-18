@@ -185,6 +185,15 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         btnHelpGeneral = new javax.swing.JButton();
         pnlPrivacy = new javax.swing.JPanel();
         ckbPrivacy = new javax.swing.JCheckBox();
+        pnlSetDefault = new javax.swing.JPanel();
+        txfDefaultCountry = new javax.swing.JTextField();
+        btDefaultCountry = new javax.swing.JButton();
+        btDefaultLocation = new javax.swing.JButton();
+        btDefaultDirector = new javax.swing.JButton();
+        btDefaultRounds = new javax.swing.JButton();
+        btDefaultFullName = new javax.swing.JButton();
+        btDefaultShortName = new javax.swing.JButton();
+        btDefaultSpecialResults = new javax.swing.JButton();
         pnlHan = new javax.swing.JPanel();
         lblHandicap = new javax.swing.JLabel();
         pnlHandicap = new javax.swing.JPanel();
@@ -255,6 +264,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         rdbLatterSplitAndRandom = new javax.swing.JRadioButton();
         rdbLatterSplitAndFold = new javax.swing.JRadioButton();
         rdbLatterSplitAndSlip = new javax.swing.JRadioButton();
+        btPairingSetDefault = new javax.swing.JButton();
         pnlSecondary = new javax.swing.JPanel();
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
@@ -289,6 +299,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         scpTeamWarning = new javax.swing.JScrollPane();
         txaTeamWarning = new javax.swing.JTextArea();
         btnHelpTeamPlacement = new javax.swing.JButton();
+        btTeamPlacementSetDefault = new javax.swing.JButton();
         btnPrint = new javax.swing.JButton();
 
         dlgChangeSystem.getContentPane().setLayout(null);
@@ -945,7 +956,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlGen.add(btnHelpGeneral);
-        btnHelpGeneral.setBounds(420, 390, 110, 30);
+        btnHelpGeneral.setBounds(250, 400, 110, 30);
 
         pnlPrivacy.setBorder(javax.swing.BorderFactory.createTitledBorder("Privacy"));
         pnlPrivacy.setLayout(null);
@@ -958,10 +969,76 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             }
         });
         pnlPrivacy.add(ckbPrivacy);
-        ckbPrivacy.setBounds(10, 20, 250, 25);
+        ckbPrivacy.setBounds(10, 20, 170, 25);
 
         pnlGen.add(pnlPrivacy);
-        pnlPrivacy.setBounds(10, 400, 280, 50);
+        pnlPrivacy.setBounds(10, 400, 190, 50);
+
+        pnlSetDefault.setBorder(javax.swing.BorderFactory.createTitledBorder("Set default"));
+
+        txfDefaultCountry.setEditable(false);
+        txfDefaultCountry.setPreferredSize(new java.awt.Dimension(30, 22));
+        pnlSetDefault.add(txfDefaultCountry);
+
+        btDefaultCountry.setText("Country");
+        btDefaultCountry.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btDefaultCountryActionPerformed(evt);
+            }
+        });
+        pnlSetDefault.add(btDefaultCountry);
+
+        btDefaultLocation.setText("Location");
+        btDefaultLocation.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btDefaultLocationActionPerformed(evt);
+            }
+        });
+        pnlSetDefault.add(btDefaultLocation);
+
+        btDefaultDirector.setText("Director");
+        btDefaultDirector.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btDefaultDirectorActionPerformed(evt);
+            }
+        });
+        pnlSetDefault.add(btDefaultDirector);
+
+        btDefaultRounds.setText("Rounds");
+        btDefaultRounds.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btDefaultRoundsActionPerformed(evt);
+            }
+        });
+        pnlSetDefault.add(btDefaultRounds);
+
+        btDefaultFullName.setText("Full Name");
+        btDefaultFullName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btDefaultFullNameActionPerformed(evt);
+            }
+        });
+        pnlSetDefault.add(btDefaultFullName);
+
+        btDefaultShortName.setText("Short Name");
+        btDefaultShortName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btDefaultShortNameActionPerformed(evt);
+            }
+        });
+        pnlSetDefault.add(btDefaultShortName);
+
+        pnlGen.add(pnlSetDefault);
+        pnlSetDefault.setBounds(300, 250, 250, 120);
+
+        btDefaultSpecialResults.setText("<html><center>Set Special Results<br>\nfor Current System<br>\nas Default</center></html>");
+        btDefaultSpecialResults.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btDefaultSpecialResultsActionPerformed(evt);
+            }
+        });
+        pnlGen.add(btDefaultSpecialResults);
+        btDefaultSpecialResults.setBounds(381, 380, 160, 50);
 
         tpnParameters.addTab("General", pnlGen);
 
@@ -1335,7 +1412,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         ckbAvoidMixingCategories.setEnabled(false);
         ckbAvoidMixingCategories.setMargin(new java.awt.Insets(0, 0, 0, 0));
         pnlMain.add(ckbAvoidMixingCategories);
-        ckbAvoidMixingCategories.setBounds(10, 20, 290, 17);
+        ckbAvoidMixingCategories.setBounds(10, 20, 180, 17);
 
         ckbMinimizeScoreDifference.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
         ckbMinimizeScoreDifference.setSelected(true);
@@ -1344,7 +1421,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         ckbMinimizeScoreDifference.setEnabled(false);
         ckbMinimizeScoreDifference.setMargin(new java.awt.Insets(0, 0, 0, 0));
         pnlMain.add(ckbMinimizeScoreDifference);
-        ckbMinimizeScoreDifference.setBounds(10, 40, 290, 17);
+        ckbMinimizeScoreDifference.setBounds(10, 40, 180, 17);
 
         pnlDUDD.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "When pairing players from different groups is necessary :", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 10))); // NOI18N
         pnlDUDD.setLayout(null);
@@ -1605,6 +1682,15 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         pnlMain.add(pnlSeeding);
         pnlSeeding.setBounds(10, 60, 400, 160);
 
+        btPairingSetDefault.setText("<html><center>Set as Default<br>\nfor current system</center></html>");
+        btPairingSetDefault.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btPairingSetDefaultActionPerformed(evt);
+            }
+        });
+        pnlMain.add(btPairingSetDefault);
+        btPairingSetDefault.setBounds(200, 20, 140, 40);
+
         pnlPai.add(pnlMain);
         pnlMain.setBounds(0, 10, 420, 420);
 
@@ -1859,6 +1945,15 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         });
         pnlTPL.add(btnHelpTeamPlacement);
         btnHelpTeamPlacement.setBounds(470, 390, 110, 30);
+
+        btTeamPlacementSetDefault.setText("Set as Default");
+        btTeamPlacementSetDefault.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btTeamPlacementSetDefaultActionPerformed(evt);
+            }
+        });
+        pnlTPL.add(btTeamPlacementSetDefault);
+        btTeamPlacementSetDefault.setBounds(460, 70, 130, 25);
 
         tpnParameters.addTab("Team placement", pnlTPL);
 
@@ -3371,6 +3466,42 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
     setDefaultPlacement();
     }//GEN-LAST:event_btPlacementSetDefaultActionPerformed
 
+    private void btDefaultCountryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDefaultCountryActionPerformed
+    setDefaultCountry();
+    }//GEN-LAST:event_btDefaultCountryActionPerformed
+
+    private void btDefaultLocationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDefaultLocationActionPerformed
+    setDefaultLocation();
+    }//GEN-LAST:event_btDefaultLocationActionPerformed
+
+    private void btDefaultDirectorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDefaultDirectorActionPerformed
+    setDefaultDirector();
+    }//GEN-LAST:event_btDefaultDirectorActionPerformed
+
+    private void btDefaultRoundsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDefaultRoundsActionPerformed
+    setDefaultRounds();
+    }//GEN-LAST:event_btDefaultRoundsActionPerformed
+
+    private void btDefaultFullNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDefaultFullNameActionPerformed
+    setDefaultFullName();
+    }//GEN-LAST:event_btDefaultFullNameActionPerformed
+
+    private void btDefaultShortNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDefaultShortNameActionPerformed
+    setDefaultShortName();
+    }//GEN-LAST:event_btDefaultShortNameActionPerformed
+
+    private void btTeamPlacementSetDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btTeamPlacementSetDefaultActionPerformed
+    setDefaultTeamPlacement();
+    }//GEN-LAST:event_btTeamPlacementSetDefaultActionPerformed
+
+    private void btDefaultSpecialResultsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btDefaultSpecialResultsActionPerformed
+    setDefaultSpecialResults();
+    }//GEN-LAST:event_btDefaultSpecialResultsActionPerformed
+
+    private void btPairingSetDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btPairingSetDefaultActionPerformed
+    setDefaultPairing();
+    }//GEN-LAST:event_btPairingSetDefaultActionPerformed
+
     private void setDefaultPlacement(){
         String parValue = PlacementParameterSet.criterionUID((String)cbxCrit1.getModel().getSelectedItem())+",";
         parValue+= PlacementParameterSet.criterionUID((String)cbxCrit2.getModel().getSelectedItem())+",";
@@ -3378,10 +3509,23 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
         parValue+= PlacementParameterSet.criterionUID((String)cbxCrit4.getModel().getSelectedItem());
         try {        
             Gotha.setPreference(tournament.getTournamentParameterSet().tournamentTypeParameter()+"Placement", parValue);
+                JOptionPane.showMessageDialog(btPlacementSetDefault, "Default breakers for current system have been saved");
         } catch (RemoteException ex) {
             Logger.getLogger(JFrTournamentOptions.class.getName()).log(Level.SEVERE, null, ex);
         }        
     }
+    
+    private void setDefaultTeamPlacement(){
+    String parValue = TeamPlacementParameterSet.criterionUID((String) cbxTeamCrit1.getModel().getSelectedItem())+",";
+    parValue+= TeamPlacementParameterSet.criterionUID((String) cbxTeamCrit2.getModel().getSelectedItem())+",";    
+    parValue+= TeamPlacementParameterSet.criterionUID((String) cbxTeamCrit3.getModel().getSelectedItem())+",";    
+    parValue+= TeamPlacementParameterSet.criterionUID((String) cbxTeamCrit4.getModel().getSelectedItem())+",";    
+    parValue+= TeamPlacementParameterSet.criterionUID((String) cbxTeamCrit5.getModel().getSelectedItem())+",";    
+    parValue+= TeamPlacementParameterSet.criterionUID((String) cbxTeamCrit6.getModel().getSelectedItem());           
+    Gotha.setPreference("teamPlacement", parValue);
+    JOptionPane.showMessageDialog(btTeamPlacementSetDefault, "Default breakers for team tournament have been saved");
+    }
+    
     private void setDefaultHandicap(){
         String parValue = Player.convertKDPToInt(txfNoHdRankThreshold.getText())+",";
      if(rdbHdBaseRank.isSelected()){
@@ -3405,11 +3549,176 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
      parValue+=txfHdCeiling.getText();
         try {        
             Gotha.setPreference(tournament.getTournamentParameterSet().tournamentTypeParameter()+"Handicap", parValue);
+            JOptionPane.showMessageDialog(btHandicapSetDefault, "Default handicap settings for current system have been saved");
         } catch (RemoteException ex) {
             Logger.getLogger(JFrTournamentOptions.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
     
+    private void setDefaultCountry(){
+     Object[] possibleValues = CountriesList.getCountriesList();
+     Object selectedValue;
+     String currentCountry = Gotha.getPreference("defaultCountry");
+     if(currentCountry.isEmpty())currentCountry = "PL";
+     selectedValue = JOptionPane.showInputDialog(pnlSetDefault, "Choose default country for tournaments", "", JOptionPane.INFORMATION_MESSAGE, null, possibleValues, currentCountry);
+     if(selectedValue!=null){
+         String value = selectedValue.toString().substring(0, 2);
+         Gotha.setPreference("defaultCountry", value);
+         txfDefaultCountry.setText(value);
+         JOptionPane.showMessageDialog(pnlSetDefault, "Default value of country for tournaments set to "+value);
+     }        
+    }
+    private void setDefaultLocation(){
+        String input = JOptionPane.showInputDialog(pnlSetDefault, "Please enter default value of Location",
+                                           Gotha.getPreference("tourLocation"));
+        if(input!=null && !input.isEmpty()){
+            Gotha.setPreference("tourLocation", input);
+            txfLocation.setText(input);
+            JOptionPane.showMessageDialog(pnlSetDefault, "Default value of location set to "+input);
+        }
+    }
+    private void setDefaultDirector(){
+        String input = JOptionPane.showInputDialog(pnlSetDefault, "Please enter default value of Director",
+                                           Gotha.getPreference("tourDirector"));
+        if(input!=null && !input.isEmpty()){
+            Gotha.setPreference("tourDirector", input);
+            txfDirector.setText(input);
+            JOptionPane.showMessageDialog(pnlSetDefault, "Default value of director set to "+input);
+        }        
+    }
+    private void setDefaultFullName(){
+        String input = JOptionPane.showInputDialog(pnlSetDefault, "Please enter default value of tournament full name",
+                                           Gotha.getPreference("tourName"));
+        if(input!=null && !input.isEmpty()){
+            Gotha.setPreference("tourName", input);
+            txfName.setText(input);
+            JOptionPane.showMessageDialog(pnlSetDefault, "Default value of tournament full name set to "+input);
+        }         
+    }
+    private void setDefaultShortName(){
+        String input = JOptionPane.showInputDialog(pnlSetDefault, "Please enter default value of tournament short name",
+                                           Gotha.getPreference("tourShortName"));
+        if(input!=null && !input.isEmpty()){
+            Gotha.setPreference("tourShortName", input);
+            txfShortName.setText(input);
+            JOptionPane.showMessageDialog(pnlSetDefault, "Default value of tournament short name set to "+input);
+        }         
+    }
+    private void setDefaultRounds(){
+     Object[] possibleValues = {"3","4","5","6"};
+     Object selectedValue;
+     String currentRounds = Gotha.getPreference("tourRounds");
+     if(currentRounds.isEmpty())currentRounds = "5";
+     selectedValue = JOptionPane.showInputDialog(pnlSetDefault, "Choose default number of rounds", "", JOptionPane.INFORMATION_MESSAGE, null, possibleValues, currentRounds);
+     if(selectedValue!=null){
+         Gotha.setPreference("tourRounds", selectedValue.toString());
+         txfNumberOfRounds.setText(selectedValue.toString());
+         JOptionPane.showMessageDialog(pnlSetDefault, "Default value of tournament rounds set to "+selectedValue.toString());
+     }
+    }
+    private void setDefaultSpecialResults(){
+        int GenNBW2ValueAbsent = 0;
+        if (this.rdbAbsentNBW1.isSelected()) GenNBW2ValueAbsent = 1;
+        if (this.rdbAbsentNBW2.isSelected()) GenNBW2ValueAbsent = 2;
+        int GenNBW2ValueBye = 0;
+        if (this.rdbByeNBW1.isSelected()) GenNBW2ValueBye = 1;
+        if (this.rdbByeNBW2.isSelected()) GenNBW2ValueBye = 2;         
+        int GenMMS2ValueAbsent = 0;
+        if (this.rdbAbsentMMS1.isSelected()) GenMMS2ValueAbsent = 1;
+        if (this.rdbAbsentMMS2.isSelected()) GenMMS2ValueAbsent = 2;
+        int GenMMS2ValueBye = 0;
+        if (this.rdbByeMMS1.isSelected()) GenMMS2ValueBye = 1;
+        if (this.rdbByeMMS2.isSelected()) GenMMS2ValueBye = 2;       
+        String parValue  = GenNBW2ValueAbsent+","+GenNBW2ValueBye+","+GenMMS2ValueAbsent+","+GenMMS2ValueBye+",";
+        if(ckbRoundDown.isSelected()){
+            parValue+= "true,";
+        } else {
+            parValue+= "false,";
+        }
+        if(ckbCountNPG.isSelected()){
+            parValue+= "true";
+        } else {
+            parValue+= "false";
+        }
+        try {        
+            Gotha.setPreference(tournament.getTournamentParameterSet().tournamentTypeParameter()+"SpecialResults", parValue);
+            JOptionPane.showMessageDialog(btDefaultSpecialResults, "Default special results for current system have been saved");
+        } catch (RemoteException ex) {
+            Logger.getLogger(JFrTournamentOptions.class.getName()).log(Level.SEVERE, null, ex);
+        }        
+    }
+    private void setDefaultPairing(){
+        //ignore paiMaAvoidMixingCategories,paiMaMinimizeScoreDifference,paiSeAvoidSameGeo,paiBaAvoidDuplGame - always disabled
+        String parValue = (Integer.parseInt(txfLastRoundForSeedSystem1.getText()) - 1)+",";//paiMaLastRoundForSeedSystem1 int
+        if(ckbFormerAddSortOnRating.isSelected()){//paiMaAdditionalPlacementCritSystem1 int
+            parValue+= PlacementParameterSet.PLA_CRIT_RATING+",";
+        } else {
+            parValue+="0,";
+        }
+        if(rdbFormerSplitAndRandom.isSelected())parValue+=PairingParameterSet.PAIMA_SEED_SPLITANDRANDOM+",";//paiMaSeedSystem1 int
+        if(rdbFormerSplitAndFold.isSelected())parValue+=PairingParameterSet.PAIMA_SEED_SPLITANDFOLD+",";
+        if(rdbFormerSplitAndSlip.isSelected())parValue+=PairingParameterSet.PAIMA_SEED_SPLITANDSLIP+",";
+        
+        if(ckbLaterAddSortOnRating.isSelected()){//paiMaAdditionalPlacementCritSystem2 int           
+            parValue+= PlacementParameterSet.PLA_CRIT_RATING+",";
+        } else {
+            parValue+="0,";
+        }
+        if(rdbLatterSplitAndRandom.isSelected())parValue+=PairingParameterSet.PAIMA_SEED_SPLITANDRANDOM+",";//paiMaSeedSystem2 int
+        if(rdbLatterSplitAndFold.isSelected())parValue+=PairingParameterSet.PAIMA_SEED_SPLITANDFOLD+",";
+        if(rdbLatterSplitAndSlip.isSelected())parValue+=PairingParameterSet.PAIMA_SEED_SPLITANDSLIP+",";
+        if(ckbCompensate.isSelected()){//paiMaCompensateDUDD
+            parValue+="true,";
+        } else {
+            parValue+="false,";
+        }
+        if(rdbDUDDUGTop.isSelected())parValue+=PairingParameterSet.PAIMA_DUDD_TOP+",";//paiMaDUDDUpperMode int
+        if(rdbDUDDUGMid.isSelected())parValue+=PairingParameterSet.PAIMA_DUDD_MID+",";
+        if(rdbDUDDUGBot.isSelected())parValue+=PairingParameterSet.PAIMA_DUDD_BOT+",";
+        if(rdbDUDDLGTop.isSelected())parValue+=PairingParameterSet.PAIMA_DUDD_TOP+",";//paiMaDUDDLowerMode int
+        if(rdbDUDDLGMid.isSelected())parValue+=PairingParameterSet.PAIMA_DUDD_MID+",";
+        if(rdbDUDDLGBot.isSelected())parValue+=PairingParameterSet.PAIMA_DUDD_BOT+",";        
+
+        if(rdbAcceptRandom.isSelected()){//paiBaRandom long
+            parValue+=PairingParameterSet.PAIBA_MAX_RANDOM+",";
+        } else {
+            parValue+="0,";
+        }
+        if(ckbDeterministic.isSelected()){//paiBaDeterministic
+            parValue+="true,";
+        } else {
+            parValue+="false,";
+        }
+        if(ckbBalanceWB.isSelected()){//paiBaBalanceWB long
+            parValue+=PairingParameterSet.PAIBA_MAX_BALANCEWB+",";
+        } else {
+            parValue+="0,";
+        }
+        parValue+=Player.convertKDPToInt(this.txfSeRankThreshold.getText())+",";//paiSeRankThreshold int
+        if(ckbSeNbWinsThresholdActive.isSelected()){//paiSeNbWinsThresholdActive
+            parValue+="true,";
+        } else {
+            parValue+="false,";
+        }
+        if(ckbSeBarThresholdActive.isSelected()){//paiSeBarThresholdActive
+            parValue+="true,";
+        } else {
+            parValue+="false,";
+        }
+        parValue+=txfSeCountry.getText()+","+txfSeClub.getText()+",";//paiSePreferMMSDiffRatherThanSameCountry paiSePreferMMSDiffRatherThanSameClub int
+        if(ckbSeMinimizeHandicap.isSelected()){//paiSeMinimizeHandicap long; 1->paiSeDefSecCrit, 0->0
+            parValue+="1";
+        } else {
+            parValue+="0";
+        }
+        
+        try {        
+            Gotha.setPreference(tournament.getTournamentParameterSet().tournamentTypeParameter()+"Pairing", parValue);
+            JOptionPane.showMessageDialog(btPairingSetDefault, "Default pairing settings for current system have been saved");
+        } catch (RemoteException ex) {
+            Logger.getLogger(JFrTournamentOptions.class.getName()).log(Level.SEVERE, null, ex);
+        }        
+    }
     private void updHdBase(){
         TournamentParameterSet tps;
         try {
@@ -3788,6 +4097,9 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             case 2 : this.rdbByeNBW2.setSelected(true); break;
         }
         
+        // Set default panel
+        txfDefaultCountry.setText(Gotha.getPreference("defaultCountry"));
+        
         this.ckbRoundDown.setSelected(gps.isGenRoundDownNBWMMS());
         this.ckbCountNPG.setSelected(gps.isGenCountNotPlayedGamesAsHalfPoint());
         this.ckbPrivacy.setSelected(tournament.isPrivateTournament());
@@ -4058,8 +4370,17 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
     
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btDefaultCountry;
+    private javax.swing.JButton btDefaultDirector;
+    private javax.swing.JButton btDefaultFullName;
+    private javax.swing.JButton btDefaultLocation;
+    private javax.swing.JButton btDefaultRounds;
+    private javax.swing.JButton btDefaultShortName;
+    private javax.swing.JButton btDefaultSpecialResults;
     private javax.swing.JButton btHandicapSetDefault;
+    private javax.swing.JButton btPairingSetDefault;
     private javax.swing.JButton btPlacementSetDefault;
+    private javax.swing.JButton btTeamPlacementSetDefault;
     private javax.swing.JButton btnAddClub;
     private javax.swing.JButton btnAddGroup;
     private javax.swing.JButton btnAdjustCategoryLimits;
@@ -4190,6 +4511,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
     private javax.swing.JPanel pnlPrivacy;
     private javax.swing.JPanel pnlSecondary;
     private javax.swing.JPanel pnlSeeding;
+    private javax.swing.JPanel pnlSetDefault;
     private javax.swing.JPanel pnlSpecialResults;
     private javax.swing.JPanel pnlTPL;
     private javax.swing.JPanel pnlTeamGlossary;
@@ -4246,6 +4568,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
     private javax.swing.JTextArea txaTeamWarning;
     private javax.swing.JTextArea txaWarning;
     private javax.swing.JTextField txfBeginDate;
+    private javax.swing.JTextField txfDefaultCountry;
     private javax.swing.JTextField txfDirector;
     private javax.swing.JTextField txfEndDate;
     private javax.swing.JTextField txfHdCeiling;

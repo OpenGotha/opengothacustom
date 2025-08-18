@@ -1056,13 +1056,17 @@ public class TournamentPrinting implements Printable {
             int abstractRSNumber = irs + pi * TournamentPrinting.RS_RSBYPAGE;
         int max = alGamesToPrint.size();
         int sbp = TournamentPrinting.RS_RSBYPAGE;
+        int maxpage = (max-1)/sbp+1;
+
         int i = irs + pi * sbp;
-            if(Gotha.getPreference("resultSheetsAlternative").equals("true") && ((max)/sbp>pi)){            
-        abstractRSNumber = ((max)/sbp)*(i%sbp)+i/sbp;
+            //if(Gotha.getPreference("resultSheetsAlternative").equals("true") && ((max)/sbp>pi)){            
+            //abstractRSNumber = ((max)/sbp)*(i%sbp)+i/sbp; //old version
+            if(Gotha.getPreference("resultSheetsAlternative").equals("true") && max>=8){         
+            abstractRSNumber = ((max-1)/sbp+1)*(i%sbp)+i/sbp;
             }               
 
             int gameNumber = abstractRSNumber;
-            if (gameNumber >= alGamesToPrint.size()) {
+            if (gameNumber >= alGamesToPrint.size() || pi>=maxpage) {
                 break;
             }
             Game game = alGamesToPrint.get(gameNumber);

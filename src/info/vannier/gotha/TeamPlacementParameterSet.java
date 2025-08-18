@@ -74,6 +74,14 @@ public class TeamPlacementParameterSet implements java.io.Serializable{
         plaCriteria[3] = TPL_CRIT_BOARDWINS_2UB;
         plaCriteria[4] = TPL_CRIT_BOARDWINS_1UB;
         plaCriteria[5] = TPL_CRIT_MEAN_RATING;
+        if(!Gotha.getPreference("teamPlacement").isEmpty()){
+        plaCriteria[0] = Gotha.getPreferenceElement("teamPlacement", 0);
+        plaCriteria[1] = Gotha.getPreferenceElement("teamPlacement", 1);
+        plaCriteria[2] = Gotha.getPreferenceElement("teamPlacement", 2);
+        plaCriteria[3] = Gotha.getPreferenceElement("teamPlacement", 3);            
+        plaCriteria[4] = Gotha.getPreferenceElement("teamPlacement", 4); 
+        plaCriteria[5] = Gotha.getPreferenceElement("teamPlacement", 5);         
+        } 
     }
 
     public static String criterionShortName(int crit){

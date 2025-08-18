@@ -297,10 +297,91 @@ public class PairingParameterSet implements java.io.Serializable{
         paiSePreferMMSDiffRatherThanSameCountry =   1;
 //        paiSePreferMMSDiffRatherThanSameClubsGroup =2;
         paiSePreferMMSDiffRatherThanSameClub    =   3;
+        
+        String parName = "mcmahonPairing";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            paiMaLastRoundForSeedSystem1 = Gotha.getPreferenceElement(parName, 0);
+            paiMaAdditionalPlacementCritSystem1 = Gotha.getPreferenceElement(parName, 1);
+            paiMaSeedSystem1 = Gotha.getPreferenceElement(parName, 2);
+            paiMaAdditionalPlacementCritSystem2 = Gotha.getPreferenceElement(parName, 3);
+            paiMaSeedSystem2 = Gotha.getPreferenceElement(parName, 4);
+            paiMaCompensateDUDD = Gotha.getPreferenceElement(parName, 5)==1;
+            paiMaDUDDUpperMode = Gotha.getPreferenceElement(parName, 6);
+            paiMaDUDDLowerMode = Gotha.getPreferenceElement(parName, 7);
+            paiBaRandom = Gotha.getPreferenceElementLong(parName, 8);
+            paiBaDeterministic = Gotha.getPreferenceElement(parName, 9)==1;
+            paiBaBalanceWB = Gotha.getPreferenceElementLong(parName, 10);
+            paiSeRankThreshold = Gotha.getPreferenceElement(parName, 11);
+            paiSeNbWinsThresholdActive = Gotha.getPreferenceElement(parName, 12)==1;
+            paiSeBarThresholdActive = Gotha.getPreferenceElement(parName, 13)==1;
+            paiSePreferMMSDiffRatherThanSameCountry = Gotha.getPreferenceElement(parName, 14);
+            paiSePreferMMSDiffRatherThanSameClub = Gotha.getPreferenceElement(parName, 15);
+            if(Gotha.getPreferenceElement(parName, 16)==1){
+            paiSeMinimizeHandicap = paiSeDefSecCrit;    
+            } else {
+            paiSeMinimizeHandicap = 0;    
+            }
+        }        
     }
     
     public void initForBreizh() {
-        initForMM();
+        //initForMM();
+        paiBaAvoidDuplGame                      =   PAIBA_MAX_AVOIDDUPLGAME;    
+        paiBaRandom                             =   0;
+        paiBaDeterministic                      =   true;
+        paiBaBalanceWB                          =   PAIBA_MAX_BALANCEWB;
+    
+        paiMaAvoidMixingCategories              =   0;         // Not relevant in McMahon
+
+        paiMaMinimizeScoreDifference            =   PAIMA_MAX_MINIMIZE_SCORE_DIFFERENCE;
+
+        paiMaDUDDWeight                         =   PAIMA_MAX_DUDD_WEIGHT;
+            paiMaCompensateDUDD                 =   true;    
+            paiMaDUDDUpperMode                  =   PAIMA_DUDD_MID;
+            paiMaDUDDLowerMode                  =   PAIMA_DUDD_MID;
+    
+        paiMaMaximizeSeeding                    =   PAIMA_MAX_MAXIMIZE_SEEDING;      // 10^5
+            paiMaLastRoundForSeedSystem1        =   1;
+            paiMaSeedSystem1                    =   PAIMA_SEED_SPLITANDRANDOM;                              
+//            paiMaSeedSystem2                    =   PAIMA_SEED_SPLITANDFOLD; 
+            paiMaSeedSystem2                    =   PAIMA_SEED_SPLITANDSLIP; 
+            paiMaAdditionalPlacementCritSystem1 =   PlacementParameterSet.PLA_CRIT_RATING;
+            paiMaAdditionalPlacementCritSystem2 =   PlacementParameterSet.PLA_CRIT_NUL;
+        
+        paiSeBarThresholdActive                 =   true;         // Do not apply secondary criteria above bar
+        paiSeRankThreshold                      =   0;           // Do not apply secondary criteria above 1D rank
+        setPaiSeNbWinsThresholdActive(false);       // paiSeNbWinsThresholdActive not relevant in MM
+        paiSeDefSecCrit                         =   PAIMA_MAX_MINIMIZE_SCORE_DIFFERENCE;
+        paiSeMinimizeHandicap                   =   0;           // Not relevant in McMahon
+        paiSeAvoidSameGeo                       =   paiMaMinimizeScoreDifference;
+        paiSePreferMMSDiffRatherThanSameCountry =   1;
+//        paiSePreferMMSDiffRatherThanSameClubsGroup =2;
+        paiSePreferMMSDiffRatherThanSameClub    =   3;
+        
+        String parName = "breizhPairing";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            paiMaLastRoundForSeedSystem1 = Gotha.getPreferenceElement(parName, 0);
+            paiMaAdditionalPlacementCritSystem1 = Gotha.getPreferenceElement(parName, 1);
+            paiMaSeedSystem1 = Gotha.getPreferenceElement(parName, 2);
+            paiMaAdditionalPlacementCritSystem2 = Gotha.getPreferenceElement(parName, 3);
+            paiMaSeedSystem2 = Gotha.getPreferenceElement(parName, 4);
+            paiMaCompensateDUDD = Gotha.getPreferenceElement(parName, 5)==1;
+            paiMaDUDDUpperMode = Gotha.getPreferenceElement(parName, 6);
+            paiMaDUDDLowerMode = Gotha.getPreferenceElement(parName, 7);
+            paiBaRandom = Gotha.getPreferenceElementLong(parName, 8);
+            paiBaDeterministic = Gotha.getPreferenceElement(parName, 9)==1;
+            paiBaBalanceWB = Gotha.getPreferenceElementLong(parName, 10);
+            paiSeRankThreshold = Gotha.getPreferenceElement(parName, 11);
+            paiSeNbWinsThresholdActive = Gotha.getPreferenceElement(parName, 12)==1;
+            paiSeBarThresholdActive = Gotha.getPreferenceElement(parName, 13)==1;
+            paiSePreferMMSDiffRatherThanSameCountry = Gotha.getPreferenceElement(parName, 14);
+            paiSePreferMMSDiffRatherThanSameClub = Gotha.getPreferenceElement(parName, 15);
+            if(Gotha.getPreferenceElement(parName, 16)==1){
+            paiSeMinimizeHandicap = paiSeDefSecCrit;    
+            } else {
+            paiSeMinimizeHandicap = 0;    
+            }
+        }        
     }
 
     public void initForSwiss(){
@@ -334,6 +415,31 @@ public class PairingParameterSet implements java.io.Serializable{
         paiSePreferMMSDiffRatherThanSameCountry =   0;              // Not Relevant
 //        paiSePreferMMSDiffRatherThanSameClubsGroup =0;              // Not Relevant
         paiSePreferMMSDiffRatherThanSameClub    =   0;              // Not Relevant
+        String parName = "swissPairing";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            paiMaLastRoundForSeedSystem1 = Gotha.getPreferenceElement(parName, 0);
+            paiMaAdditionalPlacementCritSystem1 = Gotha.getPreferenceElement(parName, 1);
+            paiMaSeedSystem1 = Gotha.getPreferenceElement(parName, 2);
+            paiMaAdditionalPlacementCritSystem2 = Gotha.getPreferenceElement(parName, 3);
+            paiMaSeedSystem2 = Gotha.getPreferenceElement(parName, 4);
+            paiMaCompensateDUDD = Gotha.getPreferenceElement(parName, 5)==1;
+            paiMaDUDDUpperMode = Gotha.getPreferenceElement(parName, 6);
+            paiMaDUDDLowerMode = Gotha.getPreferenceElement(parName, 7);
+            paiBaRandom = Gotha.getPreferenceElementLong(parName, 8);
+            paiBaDeterministic = Gotha.getPreferenceElement(parName, 9)==1;
+            paiBaBalanceWB = Gotha.getPreferenceElementLong(parName, 10);
+            paiSeRankThreshold = Gotha.getPreferenceElement(parName, 11);
+            paiSeNbWinsThresholdActive = Gotha.getPreferenceElement(parName, 12)==1;
+            paiSeBarThresholdActive = Gotha.getPreferenceElement(parName, 13)==1;
+            paiSePreferMMSDiffRatherThanSameCountry = Gotha.getPreferenceElement(parName, 14);
+            paiSePreferMMSDiffRatherThanSameClub = Gotha.getPreferenceElement(parName, 15);
+            if(Gotha.getPreferenceElement(parName, 16)==1){
+            paiSeMinimizeHandicap = paiSeDefSecCrit;    
+            } else {
+            paiSeMinimizeHandicap = 0;    
+            }
+        }        
+        
     }
     public void initForSwissCat() {
         paiBaAvoidDuplGame                      =   PAIBA_MAX_AVOIDDUPLGAME;    
@@ -366,6 +472,31 @@ public class PairingParameterSet implements java.io.Serializable{
         paiSePreferMMSDiffRatherThanSameCountry =   1;
 //        paiSePreferMMSDiffRatherThanSameClubsGroup =2;
         paiSePreferMMSDiffRatherThanSameClub    =   3;
+        String parName = "swisscatPairing";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            paiMaLastRoundForSeedSystem1 = Gotha.getPreferenceElement(parName, 0);
+            paiMaAdditionalPlacementCritSystem1 = Gotha.getPreferenceElement(parName, 1);
+            paiMaSeedSystem1 = Gotha.getPreferenceElement(parName, 2);
+            paiMaAdditionalPlacementCritSystem2 = Gotha.getPreferenceElement(parName, 3);
+            paiMaSeedSystem2 = Gotha.getPreferenceElement(parName, 4);
+            paiMaCompensateDUDD = Gotha.getPreferenceElement(parName, 5)==1;
+            paiMaDUDDUpperMode = Gotha.getPreferenceElement(parName, 6);
+            paiMaDUDDLowerMode = Gotha.getPreferenceElement(parName, 7);
+            paiBaRandom = Gotha.getPreferenceElementLong(parName, 8);
+            paiBaDeterministic = Gotha.getPreferenceElement(parName, 9)==1;
+            paiBaBalanceWB = Gotha.getPreferenceElementLong(parName, 10);
+            paiSeRankThreshold = Gotha.getPreferenceElement(parName, 11);
+            paiSeNbWinsThresholdActive = Gotha.getPreferenceElement(parName, 12)==1;
+            paiSeBarThresholdActive = Gotha.getPreferenceElement(parName, 13)==1;
+            paiSePreferMMSDiffRatherThanSameCountry = Gotha.getPreferenceElement(parName, 14);
+            paiSePreferMMSDiffRatherThanSameClub = Gotha.getPreferenceElement(parName, 15);
+            if(Gotha.getPreferenceElement(parName, 16)==1){
+            paiSeMinimizeHandicap = paiSeDefSecCrit;    
+            } else {
+            paiSeMinimizeHandicap = 0;    
+            }
+        }        
+        
     }
     
     public void initForSwissHandi() {
@@ -399,6 +530,31 @@ public class PairingParameterSet implements java.io.Serializable{
         paiSePreferMMSDiffRatherThanSameCountry =   1;
 //        paiSePreferMMSDiffRatherThanSameClubsGroup =2;
         paiSePreferMMSDiffRatherThanSameClub    =   3;
+        String parName = "swisshandiPairing";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            paiMaLastRoundForSeedSystem1 = Gotha.getPreferenceElement(parName, 0);
+            paiMaAdditionalPlacementCritSystem1 = Gotha.getPreferenceElement(parName, 1);
+            paiMaSeedSystem1 = Gotha.getPreferenceElement(parName, 2);
+            paiMaAdditionalPlacementCritSystem2 = Gotha.getPreferenceElement(parName, 3);
+            paiMaSeedSystem2 = Gotha.getPreferenceElement(parName, 4);
+            paiMaCompensateDUDD = Gotha.getPreferenceElement(parName, 5)==1;
+            paiMaDUDDUpperMode = Gotha.getPreferenceElement(parName, 6);
+            paiMaDUDDLowerMode = Gotha.getPreferenceElement(parName, 7);
+            paiBaRandom = Gotha.getPreferenceElementLong(parName, 8);
+            paiBaDeterministic = Gotha.getPreferenceElement(parName, 9)==1;
+            paiBaBalanceWB = Gotha.getPreferenceElementLong(parName, 10);
+            paiSeRankThreshold = Gotha.getPreferenceElement(parName, 11);
+            paiSeNbWinsThresholdActive = Gotha.getPreferenceElement(parName, 12)==1;
+            paiSeBarThresholdActive = Gotha.getPreferenceElement(parName, 13)==1;
+            paiSePreferMMSDiffRatherThanSameCountry = Gotha.getPreferenceElement(parName, 14);
+            paiSePreferMMSDiffRatherThanSameClub = Gotha.getPreferenceElement(parName, 15);
+            if(Gotha.getPreferenceElement(parName, 16)==1){
+            paiSeMinimizeHandicap = paiSeDefSecCrit;    
+            } else {
+            paiSeMinimizeHandicap = 0;    
+            }
+        }        
+        
     }    
     
         public void initForCup(){
@@ -432,6 +588,31 @@ public class PairingParameterSet implements java.io.Serializable{
         paiSePreferMMSDiffRatherThanSameCountry =   0;              // Not Relevant
 //        paiSePreferMMSDiffRatherThanSameClubsGroup =0;              // Not Relevant
         paiSePreferMMSDiffRatherThanSameClub    =   0;              // Not Relevant
+        String parName = "cupPairing";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            paiMaLastRoundForSeedSystem1 = Gotha.getPreferenceElement(parName, 0);
+            paiMaAdditionalPlacementCritSystem1 = Gotha.getPreferenceElement(parName, 1);
+            paiMaSeedSystem1 = Gotha.getPreferenceElement(parName, 2);
+            paiMaAdditionalPlacementCritSystem2 = Gotha.getPreferenceElement(parName, 3);
+            paiMaSeedSystem2 = Gotha.getPreferenceElement(parName, 4);
+            paiMaCompensateDUDD = Gotha.getPreferenceElement(parName, 5)==1;
+            paiMaDUDDUpperMode = Gotha.getPreferenceElement(parName, 6);
+            paiMaDUDDLowerMode = Gotha.getPreferenceElement(parName, 7);
+            paiBaRandom = Gotha.getPreferenceElementLong(parName, 8);
+            paiBaDeterministic = Gotha.getPreferenceElement(parName, 9)==1;
+            paiBaBalanceWB = Gotha.getPreferenceElementLong(parName, 10);
+            paiSeRankThreshold = Gotha.getPreferenceElement(parName, 11);
+            paiSeNbWinsThresholdActive = Gotha.getPreferenceElement(parName, 12)==1;
+            paiSeBarThresholdActive = Gotha.getPreferenceElement(parName, 13)==1;
+            paiSePreferMMSDiffRatherThanSameCountry = Gotha.getPreferenceElement(parName, 14);
+            paiSePreferMMSDiffRatherThanSameClub = Gotha.getPreferenceElement(parName, 15);
+            if(Gotha.getPreferenceElement(parName, 16)==1){
+            paiSeMinimizeHandicap = paiSeDefSecCrit;    
+            } else {
+            paiSeMinimizeHandicap = 0;    
+            }
+        }        
+        
     }
 
     public long getPaiSeDefSecCrit() {

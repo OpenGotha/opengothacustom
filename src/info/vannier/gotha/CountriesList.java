@@ -35,7 +35,7 @@ public class CountriesList {
                     country.name = cn.getTextContent();
                 }
                 if (cn.getNodeName().equals("ISO_3166-1_Alpha-2_Code_element")){
-                    country.setAlpha2Code(cn.getTextContent());
+                    country.setAlpha2Code(cn.getTextContent().replace("GB", "UK"));
                 }
             }
             
@@ -43,6 +43,55 @@ public class CountriesList {
         }
         return alCountries;
     }
+    
+       public static ArrayList<String> getCountriesAbbr(){
+        File f = new File(Gotha.runningDirectory, "documents/iso_3166-1_list_en.xml");
+        if (f == null) {
+            System.out.println("Country list file not found");
+            return new ArrayList<>();
+        }
+        ArrayList<Country> alCountries = CountriesList.importCountriesFromXMLFile(f);
+        if (alCountries == null) return new ArrayList<>();
+
+        ArrayList<String> alAbbr = new ArrayList<>();
+        for(Country c : alCountries){
+            alAbbr.add(c.getAlpha2Code().replace("GB", "UK"));
+        }
+        return alAbbr;
+    }
+       
+       public static String[] getCountriesAbbrList(){
+        File f = new File(Gotha.runningDirectory, "documents/iso_3166-1_list_en.xml");
+        if (f == null) {
+            System.out.println("Country list file not found");
+            return new String[0];
+        }
+        ArrayList<Country> alCountries = CountriesList.importCountriesFromXMLFile(f);
+        if (alCountries == null) return new String[0];
+
+        String[] listAbbr = new String[alCountries.size()];
+        for(int i=0;i<alCountries.size();i++){
+            listAbbr[i] = alCountries.get(i).getAlpha2Code();
+        }
+
+        return listAbbr;
+    }       
+       public static String[] getCountriesList(){
+        File f = new File(Gotha.runningDirectory, "documents/iso_3166-1_list_en.xml");
+        if (f == null) {
+            System.out.println("Country list file not found");
+            return new String[0];
+        }
+        ArrayList<Country> alCountries = CountriesList.importCountriesFromXMLFile(f);
+        if (alCountries == null) return new String[0];
+
+        String[] listAbbr = new String[alCountries.size()];
+        for(int i=0;i<alCountries.size();i++){
+            listAbbr[i] = alCountries.get(i).getAlpha2Code()+" ("+alCountries.get(i).name+")";
+        }
+
+        return listAbbr;
+    }        
 }
 
 

@@ -183,6 +183,28 @@ public class GeneralParameterSet implements java.io.Serializable{
         
         this.genRoundDownNBWMMS = true;
         this.genCountNotPlayedGamesAsHalfPoint = false;
+        
+        String parName = "mcmahonSpecialResults";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            genNBW2ValueAbsent = Gotha.getPreferenceElement(parName, 0);
+            genNBW2ValueBye = Gotha.getPreferenceElement(parName, 1);
+            genMMSBZS2ValueAbsent = Gotha.getPreferenceElement(parName, 2);
+            genMMSBZS2ValueBye = Gotha.getPreferenceElement(parName, 3);
+            genRoundDownNBWMMS = Gotha.getPreferenceElement(parName, 4)==1;
+            genCountNotPlayedGamesAsHalfPoint = Gotha.getPreferenceElement(parName, 5)==1;
+        }
+        parName = "mcmahonGames";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            strSize = Gotha.getPreferenceElementStr(parName, 0);
+            strKomi = Gotha.getPreferenceElementStr(parName, 1);
+            bInternetGame = Gotha.getPreferenceElement(parName, 2)==1;
+            basicTime = Gotha.getPreferenceElement(parName, 3);
+            complementaryTimeSystem = Gotha.getPreferenceElement(parName, 4);
+            stdByoYomiTime = Gotha.getPreferenceElement(parName, 5);
+            nbMovesCanTime = Gotha.getPreferenceElement(parName, 6);
+            canByoYomiTime = Gotha.getPreferenceElement(parName, 7);
+            fischerTime = Gotha.getPreferenceElement(parName, 8);                    
+        }                              
     }
     
     public void initForSwiss(){
@@ -204,6 +226,28 @@ public class GeneralParameterSet implements java.io.Serializable{
 
         this.genRoundDownNBWMMS = true;
         this.genCountNotPlayedGamesAsHalfPoint = false;
+        
+        String parName = "swissSpecialResults";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            genNBW2ValueAbsent = Gotha.getPreferenceElement(parName, 0);
+            genNBW2ValueBye = Gotha.getPreferenceElement(parName, 1);
+            genMMSBZS2ValueAbsent = Gotha.getPreferenceElement(parName, 2);
+            genMMSBZS2ValueBye = Gotha.getPreferenceElement(parName, 3);
+            genRoundDownNBWMMS = Gotha.getPreferenceElement(parName, 4)==1;
+            genCountNotPlayedGamesAsHalfPoint = Gotha.getPreferenceElement(parName, 5)==1;
+        }
+        parName = "swissGames";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            strSize = Gotha.getPreferenceElementStr(parName, 0);
+            strKomi = Gotha.getPreferenceElementStr(parName, 1);
+            bInternetGame = Gotha.getPreferenceElement(parName, 2)==1;
+            basicTime = Gotha.getPreferenceElement(parName, 3);
+            complementaryTimeSystem = Gotha.getPreferenceElement(parName, 4);
+            stdByoYomiTime = Gotha.getPreferenceElement(parName, 5);
+            nbMovesCanTime = Gotha.getPreferenceElement(parName, 6);
+            canByoYomiTime = Gotha.getPreferenceElement(parName, 7);
+            fischerTime = Gotha.getPreferenceElement(parName, 8);                    
+        }        
     }
     
     public void initForSwissCat(){
@@ -227,6 +271,28 @@ public class GeneralParameterSet implements java.io.Serializable{
 
         this.genRoundDownNBWMMS = true;
         this.genCountNotPlayedGamesAsHalfPoint = false;
+
+        String parName = "swisscatSpecialResults";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            genNBW2ValueAbsent = Gotha.getPreferenceElement(parName, 0);
+            genNBW2ValueBye = Gotha.getPreferenceElement(parName, 1);
+            genMMSBZS2ValueAbsent = Gotha.getPreferenceElement(parName, 2);
+            genMMSBZS2ValueBye = Gotha.getPreferenceElement(parName, 3);
+            genRoundDownNBWMMS = Gotha.getPreferenceElement(parName, 4)==1;
+            genCountNotPlayedGamesAsHalfPoint = Gotha.getPreferenceElement(parName, 5)==1;
+        }
+        parName = "swisscatGames";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            strSize = Gotha.getPreferenceElementStr(parName, 0);
+            strKomi = Gotha.getPreferenceElementStr(parName, 1);
+            bInternetGame = Gotha.getPreferenceElement(parName, 2)==1;
+            basicTime = Gotha.getPreferenceElement(parName, 3);
+            complementaryTimeSystem = Gotha.getPreferenceElement(parName, 4);
+            stdByoYomiTime = Gotha.getPreferenceElement(parName, 5);
+            nbMovesCanTime = Gotha.getPreferenceElement(parName, 6);
+            canByoYomiTime = Gotha.getPreferenceElement(parName, 7);
+            fischerTime = Gotha.getPreferenceElement(parName, 8);                    
+        }        
     }
 
     public void initForSwissHandi(){
@@ -248,6 +314,28 @@ public class GeneralParameterSet implements java.io.Serializable{
 
         this.genRoundDownNBWMMS = true;
         this.genCountNotPlayedGamesAsHalfPoint = false;
+        
+        String parName = "swisshandiSpecialResults";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            genNBW2ValueAbsent = Gotha.getPreferenceElement(parName, 0);
+            genNBW2ValueBye = Gotha.getPreferenceElement(parName, 1);
+            genMMSBZS2ValueAbsent = Gotha.getPreferenceElement(parName, 2);
+            genMMSBZS2ValueBye = Gotha.getPreferenceElement(parName, 3);
+            genRoundDownNBWMMS = Gotha.getPreferenceElement(parName, 4)==1;
+            genCountNotPlayedGamesAsHalfPoint = Gotha.getPreferenceElement(parName, 5)==1;
+        }
+        parName = "swisshandiGames";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            strSize = Gotha.getPreferenceElementStr(parName, 0);
+            strKomi = Gotha.getPreferenceElementStr(parName, 1);
+            bInternetGame = Gotha.getPreferenceElement(parName, 2)==1;
+            basicTime = Gotha.getPreferenceElement(parName, 3);
+            complementaryTimeSystem = Gotha.getPreferenceElement(parName, 4);
+            stdByoYomiTime = Gotha.getPreferenceElement(parName, 5);
+            nbMovesCanTime = Gotha.getPreferenceElement(parName, 6);
+            canByoYomiTime = Gotha.getPreferenceElement(parName, 7);
+            fischerTime = Gotha.getPreferenceElement(parName, 8);                    
+        }        
     }    
         public void initForCup(){
         setNumberOfCategories(1);
@@ -268,6 +356,28 @@ public class GeneralParameterSet implements java.io.Serializable{
 
         this.genRoundDownNBWMMS = true;
         this.genCountNotPlayedGamesAsHalfPoint = false;
+        
+        String parName = "cupSpecialResults";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            genNBW2ValueAbsent = Gotha.getPreferenceElement(parName, 0);
+            genNBW2ValueBye = Gotha.getPreferenceElement(parName, 1);
+            genMMSBZS2ValueAbsent = Gotha.getPreferenceElement(parName, 2);
+            genMMSBZS2ValueBye = Gotha.getPreferenceElement(parName, 3);
+            genRoundDownNBWMMS = Gotha.getPreferenceElement(parName, 4)==1;
+            genCountNotPlayedGamesAsHalfPoint = Gotha.getPreferenceElement(parName, 5)==1;
+        }
+        parName = "cupGames";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            strSize = Gotha.getPreferenceElementStr(parName, 0);
+            strKomi = Gotha.getPreferenceElementStr(parName, 1);
+            bInternetGame = Gotha.getPreferenceElement(parName, 2)==1;
+            basicTime = Gotha.getPreferenceElement(parName, 3);
+            complementaryTimeSystem = Gotha.getPreferenceElement(parName, 4);
+            stdByoYomiTime = Gotha.getPreferenceElement(parName, 5);
+            nbMovesCanTime = Gotha.getPreferenceElement(parName, 6);
+            canByoYomiTime = Gotha.getPreferenceElement(parName, 7);
+            fischerTime = Gotha.getPreferenceElement(parName, 8);                    
+        }        
     }
     public void initForBreizh(){
         setNumberOfCategories(1);
@@ -293,6 +403,28 @@ public class GeneralParameterSet implements java.io.Serializable{
         
         this.genRoundDownNBWMMS = true;
         this.genCountNotPlayedGamesAsHalfPoint = false;
+        
+        String parName = "breizhSpecialResults";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            genNBW2ValueAbsent = Gotha.getPreferenceElement(parName, 0);
+            genNBW2ValueBye = Gotha.getPreferenceElement(parName, 1);
+            genMMSBZS2ValueAbsent = Gotha.getPreferenceElement(parName, 2);
+            genMMSBZS2ValueBye = Gotha.getPreferenceElement(parName, 3);
+            genRoundDownNBWMMS = Gotha.getPreferenceElement(parName, 4)==1;
+            genCountNotPlayedGamesAsHalfPoint = Gotha.getPreferenceElement(parName, 5)==1;
+        }
+        parName = "breizhGames";
+        if(!Gotha.getPreference(parName).isEmpty()){
+            strSize = Gotha.getPreferenceElementStr(parName, 0);
+            strKomi = Gotha.getPreferenceElementStr(parName, 1);
+            bInternetGame = Gotha.getPreferenceElement(parName, 2)==1;
+            basicTime = Gotha.getPreferenceElement(parName, 3);
+            complementaryTimeSystem = Gotha.getPreferenceElement(parName, 4);
+            stdByoYomiTime = Gotha.getPreferenceElement(parName, 5);
+            nbMovesCanTime = Gotha.getPreferenceElement(parName, 6);
+            canByoYomiTime = Gotha.getPreferenceElement(parName, 7);
+            fischerTime = Gotha.getPreferenceElement(parName, 8);                    
+        }        
     }
 
         

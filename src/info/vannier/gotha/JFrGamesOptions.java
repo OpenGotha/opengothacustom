@@ -8,6 +8,7 @@ import java.awt.event.ActionListener;
 import java.rmi.RemoteException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -86,6 +87,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         lblAT = new javax.swing.JLabel();
         cbInternetGame = new javax.swing.JCheckBox();
+        btGamesSetDefault = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Games settings");
@@ -101,11 +103,11 @@ public class JFrGamesOptions extends javax.swing.JFrame {
 
         jLabel2.setText("Goban size");
         pnlGam.add(jLabel2);
-        jLabel2.setBounds(100, 30, 80, 14);
+        jLabel2.setBounds(20, 30, 80, 16);
 
         jLabel3.setText("Komi");
         pnlGam.add(jLabel3);
-        jLabel3.setBounds(100, 60, 80, 14);
+        jLabel3.setBounds(20, 60, 80, 16);
 
         txfSize.setText("19");
         txfSize.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -114,7 +116,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
             }
         });
         pnlGam.add(txfSize);
-        txfSize.setBounds(220, 30, 50, 20);
+        txfSize.setBounds(130, 30, 50, 22);
 
         txfKomi.setText("7.5");
         txfKomi.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -123,7 +125,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
             }
         });
         pnlGam.add(txfKomi);
-        txfKomi.setBounds(220, 60, 50, 20);
+        txfKomi.setBounds(130, 60, 50, 22);
 
         btnClose.setText("Close");
         btnClose.addActionListener(new java.awt.event.ActionListener() {
@@ -149,7 +151,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
 
         jLabel1.setText("Basic time (min)");
         pnlTime.add(jLabel1);
-        jLabel1.setBounds(10, 70, 120, 14);
+        jLabel1.setBounds(10, 70, 120, 16);
 
         txfBasicTime.setText("0");
         txfBasicTime.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -158,7 +160,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
             }
         });
         pnlTime.add(txfBasicTime);
-        txfBasicTime.setBounds(280, 60, 40, 20);
+        txfBasicTime.setBounds(280, 60, 40, 22);
 
         grpComplTimeSystem.add(rdbSuddenDeath);
         rdbSuddenDeath.setSelected(true);
@@ -212,7 +214,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
             }
         });
         pnlTime.add(txfFischerTime);
-        txfFischerTime.setBounds(280, 250, 40, 20);
+        txfFischerTime.setBounds(280, 250, 40, 22);
 
         lblStdTime.setText("Time(seconds)");
         pnlTime.add(lblStdTime);
@@ -225,7 +227,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
             }
         });
         pnlTime.add(txfStdTime);
-        txfStdTime.setBounds(280, 150, 40, 20);
+        txfStdTime.setBounds(280, 150, 40, 22);
 
         lblCanTime.setText("Time(seconds)");
         pnlTime.add(lblCanTime);
@@ -238,7 +240,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
             }
         });
         pnlTime.add(txfCanTime);
-        txfCanTime.setBounds(280, 200, 40, 20);
+        txfCanTime.setBounds(280, 200, 40, 22);
 
         txfCanNbMoves.setText("15");
         txfCanNbMoves.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -247,7 +249,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
             }
         });
         pnlTime.add(txfCanNbMoves);
-        txfCanNbMoves.setBounds(30, 200, 40, 20);
+        txfCanNbMoves.setBounds(30, 200, 40, 22);
 
         lblEGFClass.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         lblEGFClass.setForeground(new java.awt.Color(255, 0, 0));
@@ -274,10 +276,19 @@ public class JFrGamesOptions extends javax.swing.JFrame {
             }
         });
         pnlTime.add(cbInternetGame);
-        cbInternetGame.setBounds(110, 20, 120, 23);
+        cbInternetGame.setBounds(110, 20, 120, 25);
 
         pnlGam.add(pnlTime);
         pnlTime.setBounds(10, 90, 340, 350);
+
+        btGamesSetDefault.setText("<html><center>Set as Default<br>\nfor current system</center></html>");
+        btGamesSetDefault.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btGamesSetDefaultActionPerformed(evt);
+            }
+        });
+        pnlGam.add(btGamesSetDefault);
+        btGamesSetDefault.setBounds(197, 30, 140, 50);
 
         getContentPane().add(pnlGam);
         pnlGam.setBounds(223, 0, 350, 500);
@@ -509,11 +520,36 @@ public class JFrGamesOptions extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_cbInternetGameFocusLost
 
+    private void btGamesSetDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btGamesSetDefaultActionPerformed
+        setDefaultGames();
+    }//GEN-LAST:event_btGamesSetDefaultActionPerformed
+
     private void customInitComponents() throws RemoteException {
         updateAllViews();
         // this.updatePnlGam();
     }
 
+    private void setDefaultGames(){
+        String parValue = txfSize.getText()+","+txfKomi.getText()+",";
+        if(cbInternetGame.isSelected()){
+            parValue+="true,";
+        } else {
+            parValue+="false,";
+        }
+        parValue+=txfBasicTime.getText()+",";
+        if(rdbSuddenDeath.isSelected())parValue+=GeneralParameterSet.GEN_GP_CTS_SUDDENDEATH;
+        if(rdbStdByoYomi.isSelected())parValue+=GeneralParameterSet.GEN_GP_CTS_STDBYOYOMI;
+        if(rdbCanByoYomi.isSelected())parValue+=GeneralParameterSet.GEN_GP_CTS_CANBYOYOMI;
+        if(rdbFischer.isSelected())parValue+=GeneralParameterSet.GEN_GP_CTS_FISCHER;
+        parValue+=","+txfStdTime.getText()+","+txfCanNbMoves.getText()+","+txfCanTime.getText()+","+txfFischerTime.getText();
+        try {        
+            Gotha.setPreference(tournament.getTournamentParameterSet().tournamentTypeParameter()+"Games", parValue);
+            JOptionPane.showMessageDialog(btGamesSetDefault, "Default games settings for current system have been saved");
+        } catch (RemoteException ex) {
+            Logger.getLogger(JFrTournamentOptions.class.getName()).log(Level.SEVERE, null, ex);
+        }              
+    }
+    
     private void tournamentChanged() {
         try {
             tournament.setLastTournamentModificationTime(tournament.getCurrentTournamentTime());
@@ -592,6 +628,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
         
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btGamesSetDefault;
     private javax.swing.JButton btnClose;
     private javax.swing.JButton btnHelp;
     private javax.swing.JCheckBox cbInternetGame;

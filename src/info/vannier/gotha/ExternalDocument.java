@@ -1773,9 +1773,9 @@ public class ExternalDocument {
             if (strCountry.length() < 2) {
                 strCountry = "XX";
             }
-            strCountry = "  " + strCountry;
+            strCountry = "  " + strCountry.toUpperCase();
             strCountry = strCountry.substring(strCountry.length() - 2);
-            strLine += " " + strCountry;
+            strLine += " " + strCountry.replace("GB", "UK");
 
             String strClub = sP.getClub().trim();
             if (strClub.length() < 1) {
@@ -3747,6 +3747,26 @@ public class ExternalDocument {
         }
     }
 
+        public static File chooseAFileForExport(File path, String extension, String defaultName) {
+        JFileChooser fileChoice = new JFileChooser(path);
+
+        fileChoice.setFileSelectionMode(JFileChooser.FILES_ONLY);
+        fileChoice.setDialogType(JFileChooser.SAVE_DIALOG);
+        String shortName = defaultName;
+
+        fileChoice.setSelectedFile(new File(path, shortName + "." + extension));
+
+        MyFileFilter mff = new MyFileFilter(new String[]{extension}, "*." + extension);
+        fileChoice.addChoosableFileFilter(mff);
+        fileChoice.setFileFilter(mff);
+        int result = fileChoice.showSaveDialog(null);
+        if (result == JFileChooser.CANCEL_OPTION) {
+            return null;
+        } else {
+            return fileChoice.getSelectedFile();
+        }
+    }        
+        
     /**
      * Parses a Result Line and inserts all half games found into alHalfGames
      * @param strResultLine

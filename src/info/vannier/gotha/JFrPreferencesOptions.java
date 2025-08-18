@@ -8,10 +8,12 @@ import java.awt.Rectangle;
 import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -69,12 +71,25 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
         txfValue = new javax.swing.JTextField();
         btnOK = new javax.swing.JButton();
         btnCancel = new javax.swing.JButton();
+        dlgAddPreferenceCustom = new javax.swing.JDialog();
+        btTrueFalseSave = new javax.swing.JButton();
+        btnAddClose = new javax.swing.JButton();
+        cmbKeyCustom = new javax.swing.JComboBox<>();
+        rbKeyNoValue = new javax.swing.JRadioButton();
+        rbKeyTrue = new javax.swing.JRadioButton();
+        rbKeyFalse = new javax.swing.JRadioButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txaDescription = new javax.swing.JTextArea();
+        bgKeyTrueFalse = new javax.swing.ButtonGroup();
         pnlBasicPreferences = new javax.swing.JPanel();
         scpBasicPreferences = new javax.swing.JScrollPane();
         tblBasicPreferences = new javax.swing.JTable();
         btnAddPreference = new javax.swing.JButton();
         btnClearBasicPreferences = new javax.swing.JButton();
         btnRemovePreference = new javax.swing.JButton();
+        btAddCustomPreference = new javax.swing.JButton();
+        btExportPreferences = new javax.swing.JButton();
+        btImportPreferences = new javax.swing.JButton();
         pnlInternetAccess = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         ckbRatingLists = new javax.swing.JCheckBox();
@@ -110,12 +125,6 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
         jLabel4.setText("Value");
         dlgAddPreference.getContentPane().add(jLabel4);
         jLabel4.setBounds(120, 90, 40, 20);
-
-        txfValue.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txfValueActionPerformed(evt);
-            }
-        });
         dlgAddPreference.getContentPane().add(txfValue);
         txfValue.setBounds(180, 90, 120, 22);
 
@@ -136,6 +145,69 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
         });
         dlgAddPreference.getContentPane().add(btnCancel);
         btnCancel.setBounds(110, 140, 90, 30);
+
+        dlgAddPreferenceCustom.setTitle("Add/Modify custom preferences");
+        dlgAddPreferenceCustom.addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                dlgAddPreferenceCustomWindowActivated(evt);
+            }
+        });
+        dlgAddPreferenceCustom.getContentPane().setLayout(null);
+
+        btTrueFalseSave.setText("Save");
+        btTrueFalseSave.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btTrueFalseSaveActionPerformed(evt);
+            }
+        });
+        dlgAddPreferenceCustom.getContentPane().add(btTrueFalseSave);
+        btTrueFalseSave.setBounds(280, 40, 90, 30);
+
+        btnAddClose.setText("Close");
+        btnAddClose.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddCloseActionPerformed(evt);
+            }
+        });
+        dlgAddPreferenceCustom.getContentPane().add(btnAddClose);
+        btnAddClose.setBounds(190, 220, 100, 50);
+
+        cmbKeyCustom.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "choose", "handicapAlternative", "h9pin", "h9win", "playersManagerSearch", "printGrade", "resultSheetsAlternative", "topFin" }));
+        cmbKeyCustom.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbKeyCustomActionPerformed(evt);
+            }
+        });
+        dlgAddPreferenceCustom.getContentPane().add(cmbKeyCustom);
+        cmbKeyCustom.setBounds(20, 50, 170, 22);
+
+        bgKeyTrueFalse.add(rbKeyNoValue);
+        rbKeyNoValue.setSelected(true);
+        rbKeyNoValue.setText("No value");
+        dlgAddPreferenceCustom.getContentPane().add(rbKeyNoValue);
+        rbKeyNoValue.setBounds(200, 20, 77, 25);
+
+        bgKeyTrueFalse.add(rbKeyTrue);
+        rbKeyTrue.setText("True");
+        dlgAddPreferenceCustom.getContentPane().add(rbKeyTrue);
+        rbKeyTrue.setBounds(200, 50, 55, 25);
+
+        bgKeyTrueFalse.add(rbKeyFalse);
+        rbKeyFalse.setText("False");
+        dlgAddPreferenceCustom.getContentPane().add(rbKeyFalse);
+        rbKeyFalse.setBounds(200, 80, 59, 25);
+
+        jScrollPane1.setToolTipText("");
+        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
+        txaDescription.setEditable(false);
+        txaDescription.setColumns(20);
+        txaDescription.setRows(4);
+        txaDescription.setWrapStyleWord(true);
+        jScrollPane1.setViewportView(txaDescription);
+
+        dlgAddPreferenceCustom.getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(10, 120, 500, 90);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Preferences");
@@ -173,7 +245,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             }
         });
         pnlBasicPreferences.add(btnAddPreference);
-        btnAddPreference.setBounds(60, 250, 184, 25);
+        btnAddPreference.setBounds(10, 240, 170, 25);
 
         btnClearBasicPreferences.setText("Clear basic OpenGotha Preferences");
         btnClearBasicPreferences.addActionListener(new java.awt.event.ActionListener() {
@@ -182,7 +254,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             }
         });
         pnlBasicPreferences.add(btnClearBasicPreferences);
-        btnClearBasicPreferences.setBounds(10, 280, 564, 30);
+        btnClearBasicPreferences.setBounds(10, 270, 564, 30);
 
         btnRemovePreference.setText("Remove preference");
         btnRemovePreference.addActionListener(new java.awt.event.ActionListener() {
@@ -191,10 +263,37 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             }
         });
         pnlBasicPreferences.add(btnRemovePreference);
-        btnRemovePreference.setBounds(310, 250, 200, 25);
+        btnRemovePreference.setBounds(410, 240, 160, 25);
+
+        btAddCustomPreference.setText("Add/Modify custom preference");
+        btAddCustomPreference.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btAddCustomPreferenceActionPerformed(evt);
+            }
+        });
+        pnlBasicPreferences.add(btAddCustomPreference);
+        btAddCustomPreference.setBounds(190, 240, 210, 25);
+
+        btExportPreferences.setText("Export preferences");
+        btExportPreferences.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btExportPreferencesActionPerformed(evt);
+            }
+        });
+        pnlBasicPreferences.add(btExportPreferences);
+        btExportPreferences.setBounds(10, 310, 180, 25);
+
+        btImportPreferences.setText("Import preferences");
+        btImportPreferences.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btImportPreferencesActionPerformed(evt);
+            }
+        });
+        pnlBasicPreferences.add(btImportPreferences);
+        btImportPreferences.setBounds(419, 310, 150, 25);
 
         getContentPane().add(pnlBasicPreferences);
-        pnlBasicPreferences.setBounds(106, 20, 584, 320);
+        pnlBasicPreferences.setBounds(110, 10, 584, 340);
 
         pnlInternetAccess.setBorder(javax.swing.BorderFactory.createTitledBorder("Internet access"));
         pnlInternetAccess.setLayout(null);
@@ -258,7 +357,7 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
         rdbAfterEveryChange.setBounds(370, 60, 180, 25);
 
         getContentPane().add(pnlInternetAccess);
-        pnlInternetAccess.setBounds(110, 350, 580, 110);
+        pnlInternetAccess.setBounds(110, 360, 580, 100);
 
         btnHelp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/info/vannier/gotha/gothalogo16.png"))); // NOI18N
         btnHelp.setText("help");
@@ -384,17 +483,17 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
         updateAllViews();      
     }//GEN-LAST:event_btnClearBasicPreferencesActionPerformed
 
-    private void txfValueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txfValueActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txfValueActionPerformed
-
     private void btnOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOKActionPerformed
         String strK = this.txfKey.getText();
+        if(!Custom.getParameterDescription(strK).isEmpty()){
+            JOptionPane.showMessageDialog(this, "For editing custom parameters please use 'Add/Modify custom preference' button");
+        } else {
         String strV = this.txfValue.getText();
         Preferences prefsRoot = Preferences.userRoot();
         Preferences gothaPrefs = prefsRoot.node(Gotha.strPreferences);
         gothaPrefs.put(strK, strV);
         int hash = strV.hashCode();
+        }
         this.dlgAddPreference.dispose();
     }//GEN-LAST:event_btnOKActionPerformed
 
@@ -417,7 +516,90 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Please, select a preference !");            
         }
     }//GEN-LAST:event_btnRemovePreferenceActionPerformed
-        
+
+    private void btTrueFalseSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btTrueFalseSaveActionPerformed
+        String key = cmbKeyCustom.getModel().getSelectedItem().toString();
+                if(key.equalsIgnoreCase("choose")){
+                    JOptionPane.showMessageDialog(dlgAddPreferenceCustom, "Choose preference first!");
+                } else {
+                    if(rbKeyTrue.isSelected()){
+                        Gotha.setPreference(key, "true");
+                    } else if(rbKeyFalse.isSelected()){
+                        Gotha.setPreference(key, "false");
+                    } else {
+                        Gotha.setPreference(key, "");
+                    }
+                    JOptionPane.showMessageDialog(dlgAddPreferenceCustom, "New value of preference "+key+" set.");
+                }
+    }//GEN-LAST:event_btTrueFalseSaveActionPerformed
+
+    private void btnAddCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddCloseActionPerformed
+        this.dlgAddPreferenceCustom.dispose();
+    }//GEN-LAST:event_btnAddCloseActionPerformed
+
+    private void cmbKeyCustomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbKeyCustomActionPerformed
+        String key = cmbKeyCustom.getModel().getSelectedItem().toString();
+        if(key.equalsIgnoreCase("choose")){
+            rbKeyNoValue.setSelected(true);
+        } else {
+            String val = Gotha.getPreference(key);
+            if(val.equalsIgnoreCase("true")){
+                rbKeyTrue.setSelected(true);
+            } else if(val.equalsIgnoreCase("false")){
+                rbKeyFalse.setSelected(true);
+            } else{
+                rbKeyNoValue.setSelected(true);
+            }
+            txaDescription.setText(Custom.getParameterDescription(key));
+        }
+    }//GEN-LAST:event_cmbKeyCustomActionPerformed
+
+    private void btAddCustomPreferenceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btAddCustomPreferenceActionPerformed
+        dlgAddPreferenceCustom.setTitle("Add/modify a custom preference");
+        int w = JFrGotha.SMALL_FRAME_WIDTH;
+        int h = JFrGotha.SMALL_FRAME_HEIGHT;
+        this.displayFrame(dlgAddPreferenceCustom, w, h);
+        dlgAddPreferenceCustom.setVisible(true);
+        updateAllViews();
+    }//GEN-LAST:event_btAddCustomPreferenceActionPerformed
+@SuppressWarnings("unchecked")
+    private void dlgAddPreferenceCustomWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_dlgAddPreferenceCustomWindowActivated
+        cmbKeyCustom = Custom.addParametersTrueFalseToComboBox(cmbKeyCustom);
+    }//GEN-LAST:event_dlgAddPreferenceCustomWindowActivated
+
+    private void btExportPreferencesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btExportPreferencesActionPerformed
+        String defName = "Prefs";
+        File f = ExternalDocument.chooseAFileForExport(Gotha.runningDirectory, "txt",defName);
+        if (f == null) {
+            return;
+        }
+        Custom.generatePreferences(f);
+    }//GEN-LAST:event_btExportPreferencesActionPerformed
+
+    private void btImportPreferencesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btImportPreferencesActionPerformed
+            int rep = JOptionPane.showConfirmDialog(this, "Imported preferences will overwrite current ones.\nAre you sure?", "Preferences", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+            if (rep == JOptionPane.NO_OPTION) {
+                return;
+            }
+        File f = chooseAFile(Gotha.runningDirectory, "txt");
+        if (f == null) {
+            return;
+        }
+        Custom.importPreferences(f);
+    }//GEN-LAST:event_btImportPreferencesActionPerformed
+        private File chooseAFile(File path, String extension) {
+        JFileChooser fileChoice = new JFileChooser(path);
+        fileChoice.setFileSelectionMode(JFileChooser.FILES_ONLY);
+        MyFileFilter mff = new MyFileFilter(new String[]{extension}, "*." + extension);
+        fileChoice.addChoosableFileFilter(mff);
+        fileChoice.setFileFilter(mff);
+        int result = fileChoice.showOpenDialog(this);
+        if (result == JFileChooser.CANCEL_OPTION) {
+            return null;
+        } else {
+            return fileChoice.getSelectedFile();
+        }
+    }    
     private void customInitComponents(){
         this.updateAllViews();
     }
@@ -511,6 +693,12 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
 
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.ButtonGroup bgKeyTrueFalse;
+    private javax.swing.JButton btAddCustomPreference;
+    private javax.swing.JButton btExportPreferences;
+    private javax.swing.JButton btImportPreferences;
+    private javax.swing.JButton btTrueFalseSave;
+    private javax.swing.JButton btnAddClose;
     private javax.swing.JButton btnAddPreference;
     private javax.swing.JButton btnCancel;
     private javax.swing.JButton btnClearBasicPreferences;
@@ -521,21 +709,28 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
     private javax.swing.JCheckBox ckbPhotos;
     private javax.swing.JCheckBox ckbRatingLists;
     private javax.swing.JCheckBox ckbTournaments;
+    private javax.swing.JComboBox<String> cmbKeyCustom;
     private javax.swing.JDialog dlgAddPreference;
+    private javax.swing.JDialog dlgAddPreferenceCustom;
     private javax.swing.ButtonGroup grpHelpLanguage;
     private javax.swing.ButtonGroup grpTournaments;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
     private javax.swing.JPanel pnlBasicPreferences;
     private javax.swing.JPanel pnlInternetAccess;
+    private javax.swing.JRadioButton rbKeyFalse;
+    private javax.swing.JRadioButton rbKeyNoValue;
+    private javax.swing.JRadioButton rbKeyTrue;
     private javax.swing.JRadioButton rdbAfterEveryChange;
     private javax.swing.JRadioButton rdbAfterEverySave;
     private javax.swing.JScrollPane scpBasicPreferences;
     private javax.swing.JTable tblBasicPreferences;
+    private javax.swing.JTextArea txaDescription;
     private javax.swing.JTextField txfKey;
     private javax.swing.JTextField txfValue;
     // End of variables declaration//GEN-END:variables
