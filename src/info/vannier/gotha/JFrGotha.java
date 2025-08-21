@@ -1084,7 +1084,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomEN1.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomEN1.setLineWrap(true);
         txaCustomEN1.setRows(5);
-        txaCustomEN1.setText("Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)\nAny suggestions please send to kamyszyn@gmail.com (last updated 2025.08.02)");
+        txaCustomEN1.setText("Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)\nAny suggestions please send to kamyszyn@gmail.com (last updated 2025.08.21)");
         txaCustomEN1.setWrapStyleWord(true);
         jScrollPane5.setViewportView(txaCustomEN1);
 
@@ -1098,20 +1098,20 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL5.setColumns(20);
         txaCustomPL5.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL5.setRows(5);
-        txaCustomPL5.setText("- adding 2 McMahon groups (top bar +3 i +4) and removal of mcmahon floor/bar limitations.\n- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.\n- new system \"Swiss with handicaps\" so you don't waste a breaker slot for CAT in handicap tournaments.\n- possibility to set default values for games and tournament systems.");
+        txaCustomPL5.setText("- possibility to set default values of settings for games and tournament systems.\n- printing/publishing games with BYE player\n- adding 2 McMahon groups (top bar +3 i +4) and removal of mcmahon floor/bar limitations.\n- new system \"Swiss with handicaps\" so you don't waste a breaker slot for CAT in handicap tournaments.");
         jScrollPane6.setViewportView(txaCustomPL5);
 
         pnlCustomAboutEn.add(jScrollPane6);
         jScrollPane6.setBounds(10, 90, 950, 100);
 
-        jLabel25.setText("Parameters (Options->Preferences) - to make it work you need to add a parameter yourself.");
+        jLabel25.setText("Custom Preferences (Options->Preferences)");
         pnlCustomAboutEn.add(jLabel25);
         jLabel25.setBounds(10, 200, 900, 16);
 
         txaCustomPL6.setColumns(20);
         txaCustomPL6.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL6.setRows(5);
-        txaCustomPL6.setText("- \"h9pin\" - with \"True\" EGD pin is added at the end of all rows in h9 file (EGD export)\n- \"playersManagerSearch\" - with \"True\" you can search players in \"Players Manager\" window.\n- \"tourName\",\"tourShortName\",\"tourLocation\",\"tourDirector\" - you can set with them default values for new tournaments.\n- \"topFin\" - with \"True\" in \"McMahon groups\" window you see in TopBar and TopBar-1 tables only players with FIN status.\n- \"printGrade\" - with \"True\" you print/export grade instead of rank\n- \"defaultCountry\" - set default country abbreviation for h9 export location if you want it different than PL\n- \"resultSheetsAlternative\" - with \"True\" sheets are printed in sorted order (after mass cut, 8+ tables)\n- \"handicapAlternative\" - with \"True\" in MMS tournaments rank of stronger player is not lowered to handicap threshold.\n- \"h9win\" - with \"true\" number of wins will always be in h9 file (for better readability in EGD)");
+        txaCustomPL6.setText("- \"handicapAlternative\" - with \"True\" in MMS tournaments rank of stronger player is not lowered to handicap threshold.\n- \"h9pin\" - with \"True\" EGD pin is added at the end of all rows in h9 file (EGD export)\n- \"h9win\" - with \"True\" number of wins will always be in h9 file (for better readability in EGD)\n- \"playersManagerSearch\" - with \"True\" you can search players in \"Players Manager\" window.\n- \"printGrade\" - with \"True\" you print/export grade instead of rank\n- \"resultSheetsAlternative\" - with \"True\" sheets are printed in sorted order (after mass cut, 8+ tables)\n- \"topFin\" - with \"True\" in \"McMahon groups\" window you see in TopBar and TopBar-1 tables only players with FIN status.");
         jScrollPane7.setViewportView(txaCustomPL6);
 
         pnlCustomAboutEn.add(jScrollPane7);
@@ -1124,7 +1124,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL7.setColumns(20);
         txaCustomPL7.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL7.setRows(5);
-        txaCustomPL7.setText("- handling a coma with export of Location to h9 file (submitting to EGD, for example \"CZ,Praha\")\n- handicaps switched off by default in McMahon system\n- listing not imported players\n- pro players in all exports and prints have their real ranks instead of 7d-8d-9d.");
+        txaCustomPL7.setText("- handling a coma with export of Location to h9 file (submitting to EGD, for example \"CZ,Praha\")\n- handicaps switched off by default in McMahon system\n- listing not imported players\n- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.\n- pro players in all exports and prints have their real ranks instead of 7d-8d-9d.");
         jScrollPane8.setViewportView(txaCustomPL7);
 
         pnlCustomAboutEn.add(jScrollPane8);
@@ -1140,7 +1140,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL1.setColumns(20);
         txaCustomPL1.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL1.setRows(5);
-        txaCustomPL1.setText("Wersja ta służy do implementowania drobnych poprawek,usprawnień i parametrów do programu. (który już przestał być rozwijany)\nPropozycje zmian można przesyłać na kamyszyn@gmail.com (ostatnia aktualizacja 2025.08.02)");
+        txaCustomPL1.setText("Wersja ta służy do implementowania drobnych poprawek,usprawnień i parametrów do programu. (który już przestał być rozwijany)\nPropozycje zmian można przesyłać na kamyszyn@gmail.com (ostatnia aktualizacja 2025.08.21)");
         jScrollPane1.setViewportView(txaCustomPL1);
 
         pnlCustomAboutPL.add(jScrollPane1);
@@ -1149,7 +1149,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL2.setColumns(20);
         txaCustomPL2.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL2.setRows(5);
-        txaCustomPL2.setText("- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.\n- gracze pro we wszystkich eksportach i wydrukach mają w końcu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d\n- nowy system \"Swiss with handicaps\" pozwalający nie marnować breakera w turnieju handicapowym na kategorię (możliwe handi >9)\n- możliwość ustawiania wartości domyślnych do gier i poszczególnych systemów turniejowych");
+        txaCustomPL2.setText("- możliwość ustawiania wartości domyślnych do gier i poszczególnych systemów turniejowych\n- drukowanie/publikowanie gier z przeciwnikiem BYE\n- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar\n- nowy system \"Swiss with handicaps\" pozwalający nie marnować breakera w turnieju handicapowym na kategorię (możliwe handi >9)\n");
         jScrollPane2.setViewportView(txaCustomPL2);
 
         pnlCustomAboutPL.add(jScrollPane2);
@@ -1159,14 +1159,14 @@ public class JFrGotha extends javax.swing.JFrame {
         pnlCustomAboutPL.add(jLabel21);
         jLabel21.setBounds(10, 70, 180, 16);
 
-        jLabel22.setText("Parametryzacja (Options->Preferences) - żeby zadziałała trzeba dodać parametr samemu");
+        jLabel22.setText("Nowe parametry dodane w wersji custom (Options->Preferences)");
         pnlCustomAboutPL.add(jLabel22);
         jLabel22.setBounds(10, 210, 900, 16);
 
         txaCustomPL3.setColumns(20);
         txaCustomPL3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL3.setRows(5);
-        txaCustomPL3.setText("- \"h9pin\" - wartość \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)\n- \"playersManagerSearch\" - wartość \"True\" pozwala na wyszukiwanie zarejestrowanych graczy w oknie \"Players Manager\"\n- \"zeroFloor\" - wartość \"True\" pozwala ustawić poziom McMahon 0 na wartości McMahon Floor (eksperymentalne - tylko Stand-Alone)\n- \"tourName\",\"tourShortName\",\"tourLocation\",\"tourDirector\" - utworzenie ich ustawia domyślne wartości przy tworzeniu turnieju\n- \"topFin\" - warość \"True\" pozwala na wyświetlanie w oknie \"McMahon groups\" w tabeli TopBar jedynie graczy ze statusem FIN\n- \"printGrade\" - wartość \"True pozwala na drukowanie/eksportowanie grade zamiast rank\n- \"rankPL\" - wartość \"True\" pozwala na opcję przeliczania stopni awans modelowy +50 i spadek -101(bliższe systemowi PSG)\n- \"resultSheetsAlternative\" - wartość \"True\" pozwala na inaczej posortowane arkusze wyników gier (działa dla 8+ desek)\n- \"handicapAlternative\" - wartość \"True\" w turniejach MMS powoduje, że siła silniejszego gracza nie jest obniżana do granicznej.\n- \"h9win\" - wartość \"True\" pozwala na każdorazowe eksportowanie liczby wygranych do plików h9 (dla lepszej czytelności w EGD)");
+        txaCustomPL3.setText("- \"handicapAlternative\" - wartość \"True\" w turniejach MMS powoduje, że siła silniejszego gracza nie jest obniżana do granicznej.\n- \"h9pin\" - wartość \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)\n- \"h9win\" - wartość \"True\" pozwala na każdorazowe eksportowanie liczby wygranych do plików h9 (dla lepszej czytelności w EGD)\n- \"playersManagerSearch\" - wartość \"True\" pozwala na wyszukiwanie zarejestrowanych graczy w oknie \"Players Manager\"\n- \"printGrade\" - wartość \"True pozwala na drukowanie/eksportowanie grade zamiast rank\n- \"resultSheetsAlternative\" - wartość \"True\" pozwala na inaczej posortowane arkusze wyników gier (działa dla 8+ desek)\n- \"topFin\" - warość \"True\" pozwala na wyświetlanie w oknie \"McMahon groups\" w tabeli TopBar jedynie graczy ze statusem FIN\n- \"rankPL\" - wartość \"True\" pozwala na opcję przeliczania stopni: awans modelowy +50 i spadek -101(bliższe systemowi PSG)\n- \"zeroFloor\" - wartość \"True\" pozwala ustawić poziom McMahon 0 na wartości McMahon Floor (eksperymentalne - tylko Stand-Alone)\n");
         jScrollPane3.setViewportView(txaCustomPL3);
 
         pnlCustomAboutPL.add(jScrollPane3);
@@ -1179,7 +1179,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL4.setColumns(20);
         txaCustomPL4.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL4.setRows(5);
-        txaCustomPL4.setText("- obsługa przecinka przy eksporcie Location do pliku h9 (przydatne przy wysyłaniu do EGD)\n- domyślne usunięcie handicapów dla turniejów McMahon (czyli przesunięcie granicy handi z 1d na 30k) niech handi będą świadome\n- wyświetlenie listy graczy, których nie udało się zaimportować");
+        txaCustomPL4.setText("- obsługa przecinka przy eksporcie Location do pliku h9 (przydatne przy wysyłaniu do EGD)\n- domyślne usunięcie handicapów dla turniejów McMahon (czyli przesunięcie granicy handi z 1d na 30k) niech handi będą świadome\n- wyświetlenie listy graczy, których nie udało się zaimportować\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.\n- gracze pro we wszystkich eksportach i wydrukach mają w końcu swoje prawdziwe stopnie zamiast 7d-8d-9d");
         jScrollPane4.setViewportView(txaCustomPL4);
 
         pnlCustomAboutPL.add(jScrollPane4);

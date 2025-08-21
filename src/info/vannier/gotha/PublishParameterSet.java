@@ -39,6 +39,10 @@ public class PublishParameterSet implements java.io.Serializable{
     public void commonInit(){
         this.print = true;
         this.exportToLocalFile = true;
+        if(!Gotha.getPreference("publish").isEmpty()){
+        print = Gotha.getPreferenceElement("publish", 0)==1;
+        htmlAutoScroll = Gotha.getPreferenceElement("publish", 1)==1;
+        }
     }
 
     /**

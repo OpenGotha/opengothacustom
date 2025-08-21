@@ -2555,6 +2555,7 @@ public class ExternalDocument {
             }
   
         }
+        generateByePlayerToHTML(output,tournament,roundNumber,alG.size());
         try {
             output.write("\n</table>");
             if(bScroll) output.write(strMarqueeTagEnd);
@@ -2568,6 +2569,33 @@ public class ExternalDocument {
     
     }
     
+     public static void generateByePlayerToHTML(Writer output,TournamentInterface tournament, int roundNumber,  int line){
+
+            try {
+            if(tournament.getByePlayer(roundNumber)==null)return;
+            Player p = tournament.getByePlayer(roundNumber);
+            DPParameterSet dpps = tournament.getTournamentParameterSet().getDPParameterSet();
+                output.write("\n<tr>");
+                String strPar = "pair";
+                if (line % 2 == 0) {
+                    strPar = "impair";
+                }
+                String strTN = "";
+                output.write("<td class=" + strPar + ">" + strTN + "</td>");
+                String strWP = p.augmentedPlayerName(dpps);
+                output.write("<td class=" + strPar + " align=\"left\">" + strWP + "&nbsp;</td>");
+                String strBP = "BYE";
+                output.write("<td class=" + strPar + " align=\"left\">" + strBP + "&nbsp;</td>");
+                String strHd = "";
+                output.write("<td class=" + strPar + " align=\"center\">" + strHd + "&nbsp;</td>");
+                String strRes = "1-0";
+                output.write("<td class=" + strPar + " align=\"center\">" + strRes + "&nbsp;</td>");
+
+                output.write("</tr>");
+            } catch (IOException ex) {
+                Logger.getLogger(ExternalDocument.class.getName()).log(Level.SEVERE, null, ex);
+            }         
+     }    
      public static void generateStandingsHTMLFileContents(TournamentInterface tournament, int roundNumber, File f) {
         TournamentParameterSet tps;
         try {

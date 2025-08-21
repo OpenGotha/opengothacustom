@@ -93,6 +93,18 @@ public class DPParameterSet implements java.io.Serializable{
         this.displayNumCol = true;
         this.displayPlCol = true;
         this.displayIndGamesInMatches = true;
+        if(!Gotha.getPreference("publishGames").isEmpty()){
+        showPlayerRank = Gotha.getPreferenceElement("publishGames", 0)==1;
+        showPlayerCountry = Gotha.getPreferenceElement("publishGames", 1)==1;
+        showPlayerClub = Gotha.getPreferenceElement("publishGames", 2)==1;
+        }
+        if(!Gotha.getPreference("publishStandings").isEmpty()){
+        displayNPPlayers = Gotha.getPreferenceElement("publishGames", 0)==1;
+        displayNumCol = Gotha.getPreferenceElement("publishGames", 1)==1;
+        displayPlCol = Gotha.getPreferenceElement("publishGames", 2)==1;
+        displayCoCol = Gotha.getPreferenceElement("publishGames", 3)==1;
+        displayClCol = Gotha.getPreferenceElement("publishGames", 4)==1;        
+        }        
     }
 
     /**

@@ -940,6 +940,42 @@ public class TournamentPrinting implements Printable {
         return PAGE_EXISTS;
     }
 
+    private void printAByePlayer(Graphics g, int ln) throws RemoteException{
+            if(tournament.getByePlayer(roundNumber)==null)return;
+            Player p = tournament.getByePlayer(roundNumber);
+            DPParameterSet dpps = tps.getDPParameterSet();
+            Font font = new Font("Default", Font.BOLD, fontSize);
+            int y = usableY + (4 + ln) * lineHeight;
+            if ((ln % 2) == 0) {
+                g.setColor(Color.LIGHT_GRAY);
+                g.fillRect(usableX, y - lineHeight + 4, usableWidth, lineHeight);  // + 4 to keep leading part unfilled
+                g.setColor(Color.BLACK);
+            }
+
+            String strTN = "";
+            int x = usableX + usableWidth * (GL_TN_BEG + GL_TN_LEN) / GL_NBCAR;
+            drawRightAlignedString(g, strTN, x, y);
+
+            String strWP = p.augmentedPlayerName(dpps);
+            x = usableX + usableWidth * GL_WNF_BEG / GL_NBCAR;
+            g.drawString(strWP, x, y);
+
+            String strBP = "BYE";
+            x = usableX + usableWidth * GL_BNF_BEG / GL_NBCAR;
+            g.setFont(new Font("Default", Font.PLAIN, fontSize));            
+            g.drawString(strBP, x, y);
+            g.setFont(font);
+
+            String strHd = "";
+            x = usableX + usableWidth * (GL_HD_BEG + GL_HD_LEN) / GL_NBCAR;
+            drawRightAlignedString(g, strHd, x, y);
+
+            String strResult = "1-0";
+            x = usableX + usableWidth * (GL_RES_BEG + GL_RES_LEN) / GL_NBCAR;
+            drawRightAlignedString(g, strResult, x, y);
+        
+    }
+    
     private int printAPageOfGamesList(Graphics g, PageFormat pf, int pi) throws RemoteException {
         Font font = new Font("Default", Font.BOLD, fontSize);
         g.setFont(font);
@@ -976,6 +1012,7 @@ public class TournamentPrinting implements Printable {
             int abstractLineNumber = ln + pi * numberOfBodyLinesInAPage;
             int gameNumber = abstractLineNumber;
             if (gameNumber >= alGamesToPrint.size()) {
+                if(gameNumber==alGamesToPrint.size())printAByePlayer(g,ln);
                 break;
             }
             Game game = alGamesToPrint.get(gameNumber);

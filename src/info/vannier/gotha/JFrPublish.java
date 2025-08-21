@@ -83,6 +83,7 @@ public class JFrPublish extends javax.swing.JFrame {
         ckbShowPlayerRank = new javax.swing.JCheckBox();
         ckbShowPlayerCountry = new javax.swing.JCheckBox();
         ckbShowPlayerClub = new javax.swing.JCheckBox();
+        btPublishGamesDefault = new javax.swing.JButton();
         pnlNPP = new javax.swing.JPanel();
         ckbShowByePlayer = new javax.swing.JCheckBox();
         ckbShowNotPairedPlayers = new javax.swing.JCheckBox();
@@ -97,6 +98,7 @@ public class JFrPublish extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         rdbGameFormatFull = new javax.swing.JRadioButton();
         rdbGameFormatShort = new javax.swing.JRadioButton();
+        btPublishStandingsDefault = new javax.swing.JButton();
         pnlML = new javax.swing.JPanel();
         ckbDisplayIndGames = new javax.swing.JCheckBox();
         pnlPar = new javax.swing.JPanel();
@@ -105,6 +107,7 @@ public class JFrPublish extends javax.swing.JFrame {
         ckbExportToLocalFile = new javax.swing.JCheckBox();
         jPanel1 = new javax.swing.JPanel();
         ckbHTMLAutoscroll = new javax.swing.JCheckBox();
+        btPublishDefault = new javax.swing.JButton();
         pnlPub = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         spnRoundNumber = new javax.swing.JSpinner();
@@ -165,7 +168,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlPL.add(rdbSortByName);
-        rdbSortByName.setBounds(130, 10, 110, 23);
+        rdbSortByName.setBounds(130, 10, 110, 25);
 
         grpSortType.add(rdbSortByRank);
         rdbSortByRank.setText("Rank");
@@ -175,7 +178,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlPL.add(rdbSortByRank);
-        rdbSortByRank.setBounds(130, 40, 110, 23);
+        rdbSortByRank.setBounds(130, 40, 110, 25);
 
         grpSortType.add(rdbSortByBZG);
         rdbSortByBZG.setText("BZH group");
@@ -185,7 +188,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlPL.add(rdbSortByBZG);
-        rdbSortByBZG.setBounds(130, 70, 110, 23);
+        rdbSortByBZG.setBounds(130, 70, 110, 25);
 
         pnlContents.add(pnlPL);
         pnlPL.setBounds(10, 20, 300, 110);
@@ -195,7 +198,7 @@ public class JFrPublish extends javax.swing.JFrame {
 
         jLabel3.setText("For each player, show");
         pnlGL.add(jLabel3);
-        jLabel3.setBounds(10, 20, 150, 14);
+        jLabel3.setBounds(10, 20, 150, 16);
 
         ckbShowPlayerRank.setSelected(true);
         ckbShowPlayerRank.setText("Rank");
@@ -205,7 +208,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlGL.add(ckbShowPlayerRank);
-        ckbShowPlayerRank.setBounds(40, 40, 180, 20);
+        ckbShowPlayerRank.setBounds(40, 40, 80, 20);
 
         ckbShowPlayerCountry.setText("Country");
         ckbShowPlayerCountry.addActionListener(new java.awt.event.ActionListener() {
@@ -214,7 +217,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlGL.add(ckbShowPlayerCountry);
-        ckbShowPlayerCountry.setBounds(40, 60, 180, 20);
+        ckbShowPlayerCountry.setBounds(40, 60, 80, 20);
 
         ckbShowPlayerClub.setSelected(true);
         ckbShowPlayerClub.setText("Club");
@@ -224,7 +227,16 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlGL.add(ckbShowPlayerClub);
-        ckbShowPlayerClub.setBounds(40, 80, 180, 20);
+        ckbShowPlayerClub.setBounds(40, 80, 80, 20);
+
+        btPublishGamesDefault.setText("Set as Default");
+        btPublishGamesDefault.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btPublishGamesDefaultActionPerformed(evt);
+            }
+        });
+        pnlGL.add(btPublishGamesDefault);
+        btPublishGamesDefault.setBounds(150, 50, 130, 25);
 
         pnlContents.add(pnlGL);
         pnlGL.setBounds(380, 20, 300, 120);
@@ -286,7 +298,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlSt.add(ckbDisplayNPPlayers);
-        ckbDisplayNPPlayers.setBounds(10, 60, 180, 23);
+        ckbDisplayNPPlayers.setBounds(10, 60, 180, 25);
 
         ckbDisplayNumCol.setSelected(true);
         ckbDisplayNumCol.setText("display Num column");
@@ -296,7 +308,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlSt.add(ckbDisplayNumCol);
-        ckbDisplayNumCol.setBounds(210, 30, 180, 23);
+        ckbDisplayNumCol.setBounds(210, 30, 180, 25);
 
         ckbDisplayPlCol.setSelected(true);
         ckbDisplayPlCol.setText("display Pl column");
@@ -306,7 +318,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlSt.add(ckbDisplayPlCol);
-        ckbDisplayPlCol.setBounds(210, 50, 180, 23);
+        ckbDisplayPlCol.setBounds(210, 50, 180, 25);
 
         ckbDisplayCoCol.setText("display Country column");
         ckbDisplayCoCol.addActionListener(new java.awt.event.ActionListener() {
@@ -315,7 +327,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlSt.add(ckbDisplayCoCol);
-        ckbDisplayCoCol.setBounds(210, 70, 180, 20);
+        ckbDisplayCoCol.setBounds(210, 80, 180, 20);
 
         ckbDisplayClCol.setText("display Club column");
         ckbDisplayClCol.addActionListener(new java.awt.event.ActionListener() {
@@ -324,7 +336,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlSt.add(ckbDisplayClCol);
-        ckbDisplayClCol.setBounds(210, 90, 180, 23);
+        ckbDisplayClCol.setBounds(210, 100, 180, 25);
 
         jLabel5.setText("Game format");
         pnlSt.add(jLabel5);
@@ -338,7 +350,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlSt.add(rdbGameFormatFull);
-        rdbGameFormatFull.setBounds(510, 40, 150, 23);
+        rdbGameFormatFull.setBounds(510, 40, 150, 25);
 
         grpGameFormat.add(rdbGameFormatShort);
         rdbGameFormatShort.setText("Short (123+)");
@@ -349,6 +361,15 @@ public class JFrPublish extends javax.swing.JFrame {
         });
         pnlSt.add(rdbGameFormatShort);
         rdbGameFormatShort.setBounds(510, 70, 150, 20);
+
+        btPublishStandingsDefault.setText("<html><center>Set as Default<br>\n(without game format)</center></html>");
+        btPublishStandingsDefault.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btPublishStandingsDefaultActionPerformed(evt);
+            }
+        });
+        pnlSt.add(btPublishStandingsDefault);
+        btPublishStandingsDefault.setBounds(20, 100, 170, 40);
 
         pnlContents.add(pnlSt);
         pnlSt.setBounds(10, 260, 670, 150);
@@ -364,7 +385,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlML.add(ckbDisplayIndGames);
-        ckbDisplayIndGames.setBounds(40, 20, 240, 23);
+        ckbDisplayIndGames.setBounds(40, 20, 240, 25);
 
         pnlContents.add(pnlML);
         pnlML.setBounds(380, 150, 300, 70);
@@ -384,7 +405,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlActions.add(ckbPrint);
-        ckbPrint.setBounds(10, 30, 81, 23);
+        ckbPrint.setBounds(10, 30, 81, 25);
 
         ckbExportToLocalFile.setSelected(true);
         ckbExportToLocalFile.setText("Export to a local file");
@@ -395,7 +416,7 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         pnlActions.add(ckbExportToLocalFile);
-        ckbExportToLocalFile.setBounds(10, 70, 240, 23);
+        ckbExportToLocalFile.setBounds(10, 70, 240, 25);
 
         pnlPar.add(pnlActions);
         pnlActions.setBounds(20, 20, 400, 430);
@@ -411,10 +432,19 @@ public class JFrPublish extends javax.swing.JFrame {
             }
         });
         jPanel1.add(ckbHTMLAutoscroll);
-        ckbHTMLAutoscroll.setBounds(10, 40, 320, 23);
+        ckbHTMLAutoscroll.setBounds(10, 40, 320, 25);
 
         pnlPar.add(jPanel1);
         jPanel1.setBounds(440, 20, 340, 90);
+
+        btPublishDefault.setText("Set as Default");
+        btPublishDefault.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btPublishDefaultActionPerformed(evt);
+            }
+        });
+        pnlPar.add(btPublishDefault);
+        btPublishDefault.setBounds(440, 120, 140, 25);
 
         tpnPublish.addTab("Parameters", pnlPar);
 
@@ -422,7 +452,7 @@ public class JFrPublish extends javax.swing.JFrame {
 
         jLabel2.setText("Round");
         pnlPub.add(jLabel2);
-        jLabel2.setBounds(310, 30, 60, 14);
+        jLabel2.setBounds(310, 30, 60, 16);
 
         spnRoundNumber.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -985,6 +1015,86 @@ public class JFrPublish extends javax.swing.JFrame {
         cleanClose();
     }//GEN-LAST:event_formWindowClosing
 
+    private void btPublishDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btPublishDefaultActionPerformed
+        setDefaultPublish();
+    }//GEN-LAST:event_btPublishDefaultActionPerformed
+
+    private void btPublishGamesDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btPublishGamesDefaultActionPerformed
+        setDefaultPublishGames();
+    }//GEN-LAST:event_btPublishGamesDefaultActionPerformed
+
+    private void btPublishStandingsDefaultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btPublishStandingsDefaultActionPerformed
+        setDefaultPublishStandings();
+    }//GEN-LAST:event_btPublishStandingsDefaultActionPerformed
+
+    private void setDefaultPublish(){
+
+    String parValue = "";
+        if(ckbPrint.isSelected()){
+            parValue+= "true,";
+        } else {
+            parValue+= "false,";
+        }    
+        if(ckbHTMLAutoscroll.isSelected()){
+            parValue+= "true";
+        } else {
+            parValue+= "false";
+        } 
+        Gotha.setPreference("publish", parValue);
+    JOptionPane.showMessageDialog(btPublishDefault, "Default publish settings have been saved");    
+    }
+    
+    private void setDefaultPublishGames(){
+    String parValue = "";
+        if(ckbShowPlayerRank.isSelected()){
+            parValue+= "true,";
+        } else {
+            parValue+= "false,";
+        }    
+        if(ckbShowPlayerCountry.isSelected()){
+            parValue+= "true,";
+        } else {
+            parValue+= "false,";
+        }
+        if(ckbShowPlayerClub.isSelected()){
+            parValue+= "true";
+        } else {
+            parValue+= "false";
+        }         
+        Gotha.setPreference("publishGames", parValue);
+    JOptionPane.showMessageDialog(btPublishDefault, "Default games publish settings have been saved");                
+    }
+
+    private void setDefaultPublishStandings(){
+    String parValue = "";
+        if(ckbDisplayNPPlayers.isSelected()){
+            parValue+= "true,";
+        } else {
+            parValue+= "false,";
+        }    
+        if(ckbDisplayNumCol.isSelected()){
+            parValue+= "true,";
+        } else {
+            parValue+= "false,";
+        }    
+        if(ckbDisplayPlCol.isSelected()){
+            parValue+= "true,";
+        } else {
+            parValue+= "false,";
+        }    
+        if(ckbDisplayCoCol.isSelected()){
+            parValue+= "true,";
+        } else {
+            parValue+= "false,";
+        }
+        if(ckbDisplayClCol.isSelected()){
+            parValue+= "true";
+        } else {
+            parValue+= "false";
+        }         
+        Gotha.setPreference("publishStandings", parValue);
+    JOptionPane.showMessageDialog(btPublishDefault, "Default standings publish settings have been saved");                
+    }    
     private void demandedDisplayedRoundNumberHasChanged(int demandedRN) {
         int numberOfRounds = 0;
         try {
@@ -1126,6 +1236,9 @@ public class JFrPublish extends javax.swing.JFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btPublishDefault;
+    private javax.swing.JButton btPublishGamesDefault;
+    private javax.swing.JButton btPublishStandingsDefault;
     private javax.swing.JButton btnClose;
     private javax.swing.JButton btnExportPlayersCSV;
     private javax.swing.JButton btnExportRLAGA;

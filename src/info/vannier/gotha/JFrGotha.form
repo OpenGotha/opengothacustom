@@ -2240,7 +2240,7 @@
                     </Property>
                     <Property name="lineWrap" type="boolean" value="true"/>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)&#xa;Any suggestions please send to kamyszyn@gmail.com (last updated 2025.08.02)"/>
+                    <Property name="text" type="java.lang.String" value="Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)&#xa;Any suggestions please send to kamyszyn@gmail.com (last updated 2025.08.21)"/>
                     <Property name="wrapStyleWord" type="boolean" value="true"/>
                   </Properties>
                 </Component>
@@ -2275,14 +2275,14 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- adding 2 McMahon groups (top bar +3 i +4) and removal of mcmahon floor/bar limitations.&#xa;- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.&#xa;- new system &quot;Swiss with handicaps&quot; so you don&apos;t waste a breaker slot for CAT in handicap tournaments.&#xa;- possibility to set default values for games and tournament systems."/>
+                    <Property name="text" type="java.lang.String" value="- possibility to set default values of settings for games and tournament systems.&#xa;- printing/publishing games with BYE player&#xa;- adding 2 McMahon groups (top bar +3 i +4) and removal of mcmahon floor/bar limitations.&#xa;- new system &quot;Swiss with handicaps&quot; so you don&apos;t waste a breaker slot for CAT in handicap tournaments."/>
                   </Properties>
                 </Component>
               </SubComponents>
             </Container>
             <Component class="javax.swing.JLabel" name="jLabel25">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Parameters (Options-&gt;Preferences) - to make it work you need to add a parameter yourself."/>
+                <Property name="text" type="java.lang.String" value="Custom Preferences (Options-&gt;Preferences)"/>
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -2309,7 +2309,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- &quot;h9pin&quot; - with &quot;True&quot; EGD pin is added at the end of all rows in h9 file (EGD export)&#xa;- &quot;playersManagerSearch&quot; - with &quot;True&quot; you can search players in &quot;Players Manager&quot; window.&#xa;- &quot;tourName&quot;,&quot;tourShortName&quot;,&quot;tourLocation&quot;,&quot;tourDirector&quot; - you can set with them default values for new tournaments.&#xa;- &quot;topFin&quot; - with &quot;True&quot; in &quot;McMahon groups&quot; window you see in TopBar and TopBar-1 tables only players with FIN status.&#xa;- &quot;printGrade&quot; - with &quot;True&quot; you print/export grade instead of rank&#xa;- &quot;defaultCountry&quot; - set default country abbreviation for h9 export location if you want it different than PL&#xa;- &quot;resultSheetsAlternative&quot; - with &quot;True&quot; sheets are printed in sorted order (after mass cut, 8+ tables)&#xa;- &quot;handicapAlternative&quot; - with &quot;True&quot; in MMS tournaments rank of stronger player is not lowered to handicap threshold.&#xa;- &quot;h9win&quot; - with &quot;true&quot; number of wins will always be in h9 file (for better readability in EGD)"/>
+                    <Property name="text" type="java.lang.String" value="- &quot;handicapAlternative&quot; - with &quot;True&quot; in MMS tournaments rank of stronger player is not lowered to handicap threshold.&#xa;- &quot;h9pin&quot; - with &quot;True&quot; EGD pin is added at the end of all rows in h9 file (EGD export)&#xa;- &quot;h9win&quot; - with &quot;True&quot; number of wins will always be in h9 file (for better readability in EGD)&#xa;- &quot;playersManagerSearch&quot; - with &quot;True&quot; you can search players in &quot;Players Manager&quot; window.&#xa;- &quot;printGrade&quot; - with &quot;True&quot; you print/export grade instead of rank&#xa;- &quot;resultSheetsAlternative&quot; - with &quot;True&quot; sheets are printed in sorted order (after mass cut, 8+ tables)&#xa;- &quot;topFin&quot; - with &quot;True&quot; in &quot;McMahon groups&quot; window you see in TopBar and TopBar-1 tables only players with FIN status."/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2343,7 +2343,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- handling a coma with export of Location to h9 file (submitting to EGD, for example &quot;CZ,Praha&quot;)&#xa;- handicaps switched off by default in McMahon system&#xa;- listing not imported players&#xa;- pro players in all exports and prints have their real ranks instead of 7d-8d-9d."/>
+                    <Property name="text" type="java.lang.String" value="- handling a coma with export of Location to h9 file (submitting to EGD, for example &quot;CZ,Praha&quot;)&#xa;- handicaps switched off by default in McMahon system&#xa;- listing not imported players&#xa;- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.&#xa;- pro players in all exports and prints have their real ranks instead of 7d-8d-9d."/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2386,7 +2386,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="Wersja ta s&#x142;u&#x17c;y do implementowania drobnych poprawek,usprawnie&#x144; i parametr&#xf3;w do programu. (kt&#xf3;ry ju&#x17c; przesta&#x142; by&#x107; rozwijany)&#xa;Propozycje zmian mo&#x17c;na przesy&#x142;a&#x107; na kamyszyn@gmail.com (ostatnia aktualizacja 2025.08.02)"/>
+                    <Property name="text" type="java.lang.String" value="Wersja ta s&#x142;u&#x17c;y do implementowania drobnych poprawek,usprawnie&#x144; i parametr&#xf3;w do programu. (kt&#xf3;ry ju&#x17c; przesta&#x142; by&#x107; rozwijany)&#xa;Propozycje zmian mo&#x17c;na przesy&#x142;a&#x107; na kamyszyn@gmail.com (ostatnia aktualizacja 2025.08.21)"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2410,7 +2410,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usuni&#x119;ciem ogranicze&#x144; co do mcmahon floor/bar&#xa;- przy imporcie graczy z xml, GoR ustawiany dla amator&#xf3;w na modelowy, gdy brak jest warto&#x15b;ci w pliku.&#xa;- gracze pro we wszystkich eksportach i wydrukach maj&#x105; w ko&#x144;cu swoje prawdziwe stopnie zamiast udziwnionych 7d-8d-9d&#xa;- nowy system &quot;Swiss with handicaps&quot; pozwalaj&#x105;cy nie marnowa&#x107; breakera w turnieju handicapowym na kategori&#x119; (mo&#x17c;liwe handi &gt;9)&#xa;- mo&#x17c;liwo&#x15b;&#x107; ustawiania warto&#x15b;ci domy&#x15b;lnych do gier i poszczeg&#xf3;lnych system&#xf3;w turniejowych"/>
+                    <Property name="text" type="java.lang.String" value="- mo&#x17c;liwo&#x15b;&#x107; ustawiania warto&#x15b;ci domy&#x15b;lnych do gier i poszczeg&#xf3;lnych system&#xf3;w turniejowych&#xa;- drukowanie/publikowanie gier z przeciwnikiem BYE&#xa;- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usuni&#x119;ciem ogranicze&#x144; co do mcmahon floor/bar&#xa;- nowy system &quot;Swiss with handicaps&quot; pozwalaj&#x105;cy nie marnowa&#x107; breakera w turnieju handicapowym na kategori&#x119; (mo&#x17c;liwe handi &gt;9)&#xa;"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2427,7 +2427,7 @@
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel22">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Parametryzacja (Options-&gt;Preferences) - &#x17c;eby zadzia&#x142;a&#x142;a trzeba doda&#x107; parametr samemu"/>
+                <Property name="text" type="java.lang.String" value="Nowe parametry dodane w wersji custom (Options-&gt;Preferences)"/>
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
@@ -2454,7 +2454,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- &quot;h9pin&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala dodanie pinu egd na ko&#x144;cu ka&#x17c;dego wiersza w pliku h9 (przydatne przy eksporcie do EGD)&#xa;- &quot;playersManagerSearch&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na wyszukiwanie zarejestrowanych graczy w oknie &quot;Players Manager&quot;&#xa;- &quot;zeroFloor&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala ustawi&#x107; poziom McMahon 0 na warto&#x15b;ci McMahon Floor (eksperymentalne - tylko Stand-Alone)&#xa;- &quot;tourName&quot;,&quot;tourShortName&quot;,&quot;tourLocation&quot;,&quot;tourDirector&quot; - utworzenie ich ustawia domy&#x15b;lne warto&#x15b;ci przy tworzeniu turnieju&#xa;- &quot;topFin&quot; - waro&#x15b;&#x107; &quot;True&quot; pozwala na wy&#x15b;wietlanie w oknie &quot;McMahon groups&quot; w tabeli TopBar jedynie graczy ze statusem FIN&#xa;- &quot;printGrade&quot; - warto&#x15b;&#x107; &quot;True pozwala na drukowanie/eksportowanie grade zamiast rank&#xa;- &quot;rankPL&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na opcj&#x119; przeliczania stopni awans modelowy +50 i spadek -101(bli&#x17c;sze systemowi PSG)&#xa;- &quot;resultSheetsAlternative&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na inaczej posortowane arkusze wynik&#xf3;w gier (dzia&#x142;a dla 8+ desek)&#xa;- &quot;handicapAlternative&quot; - warto&#x15b;&#x107; &quot;True&quot; w turniejach MMS powoduje, &#x17c;e si&#x142;a silniejszego gracza nie jest obni&#x17c;ana do granicznej.&#xa;- &quot;h9win&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na ka&#x17c;dorazowe eksportowanie liczby wygranych do plik&#xf3;w h9 (dla lepszej czytelno&#x15b;ci w EGD)"/>
+                    <Property name="text" type="java.lang.String" value="- &quot;handicapAlternative&quot; - warto&#x15b;&#x107; &quot;True&quot; w turniejach MMS powoduje, &#x17c;e si&#x142;a silniejszego gracza nie jest obni&#x17c;ana do granicznej.&#xa;- &quot;h9pin&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala dodanie pinu egd na ko&#x144;cu ka&#x17c;dego wiersza w pliku h9 (przydatne przy eksporcie do EGD)&#xa;- &quot;h9win&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na ka&#x17c;dorazowe eksportowanie liczby wygranych do plik&#xf3;w h9 (dla lepszej czytelno&#x15b;ci w EGD)&#xa;- &quot;playersManagerSearch&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na wyszukiwanie zarejestrowanych graczy w oknie &quot;Players Manager&quot;&#xa;- &quot;printGrade&quot; - warto&#x15b;&#x107; &quot;True pozwala na drukowanie/eksportowanie grade zamiast rank&#xa;- &quot;resultSheetsAlternative&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na inaczej posortowane arkusze wynik&#xf3;w gier (dzia&#x142;a dla 8+ desek)&#xa;- &quot;topFin&quot; - waro&#x15b;&#x107; &quot;True&quot; pozwala na wy&#x15b;wietlanie w oknie &quot;McMahon groups&quot; w tabeli TopBar jedynie graczy ze statusem FIN&#xa;- &quot;rankPL&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala na opcj&#x119; przeliczania stopni: awans modelowy +50 i spadek -101(bli&#x17c;sze systemowi PSG)&#xa;- &quot;zeroFloor&quot; - warto&#x15b;&#x107; &quot;True&quot; pozwala ustawi&#x107; poziom McMahon 0 na warto&#x15b;ci McMahon Floor (eksperymentalne - tylko Stand-Alone)&#xa;"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2488,7 +2488,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- obs&#x142;uga przecinka przy eksporcie Location do pliku h9 (przydatne przy wysy&#x142;aniu do EGD)&#xa;- domy&#x15b;lne usuni&#x119;cie handicap&#xf3;w dla turniej&#xf3;w McMahon (czyli przesuni&#x119;cie granicy handi z 1d na 30k) niech handi b&#x119;d&#x105; &#x15b;wiadome&#xa;- wy&#x15b;wietlenie listy graczy, kt&#xf3;rych nie uda&#x142;o si&#x119; zaimportowa&#x107;"/>
+                    <Property name="text" type="java.lang.String" value="- obs&#x142;uga przecinka przy eksporcie Location do pliku h9 (przydatne przy wysy&#x142;aniu do EGD)&#xa;- domy&#x15b;lne usuni&#x119;cie handicap&#xf3;w dla turniej&#xf3;w McMahon (czyli przesuni&#x119;cie granicy handi z 1d na 30k) niech handi b&#x119;d&#x105; &#x15b;wiadome&#xa;- wy&#x15b;wietlenie listy graczy, kt&#xf3;rych nie uda&#x142;o si&#x119; zaimportowa&#x107;&#xa;- przy imporcie graczy z xml, GoR ustawiany dla amator&#xf3;w na modelowy, gdy brak jest warto&#x15b;ci w pliku.&#xa;- gracze pro we wszystkich eksportach i wydrukach maj&#x105; w ko&#x144;cu swoje prawdziwe stopnie zamiast 7d-8d-9d"/>
                   </Properties>
                 </Component>
               </SubComponents>

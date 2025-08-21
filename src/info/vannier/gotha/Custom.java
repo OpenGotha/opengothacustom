@@ -79,6 +79,7 @@ public static String getParameterDescription(String par){
         case "rankPL":
             txt = "wartość True pozwala na opcję przeliczania stopni:";
             txt+="\nawans modelowy +50 i spadek -101(bliższe systemowi PSG)";
+            txt+="\ngłówna niedogodność to brak uwzględnienia resetów GoR";
             break;
         case "zeroFloor":
             txt = "wartość True pozwala ustawić poziom McMahon 0 na wartości McMahon Floor";
@@ -128,6 +129,15 @@ public static String getParameterDescription(String par){
         case "teamPlacement":
             txt = "default breakers for a team tournament";
             break;
+        case "publish":
+            txt = "default publish settings";
+            break;
+        case "publishGames":
+            txt = "default publish games settings";
+            break;
+        case "publishStandings":
+            txt = "default publish standings settings";
+            break;            
         default:
             return "";
     }

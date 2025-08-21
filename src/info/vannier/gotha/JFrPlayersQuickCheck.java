@@ -126,6 +126,7 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
         btnSetRatingsFromRanks = new javax.swing.JButton();
         btnUpdateRatings = new javax.swing.JButton();
         btnModifyRatings = new javax.swing.JButton();
+        btnSetRanksFromPSG = new javax.swing.JButton();
 
         pupRegisteredPlayers.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
 
@@ -164,6 +165,9 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
             }
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
         });
         getContentPane().setLayout(null);
 
@@ -193,13 +197,13 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
         txfNbPlFin.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txfNbPlFin.setEnabled(false);
         pnlPlayersList.add(txfNbPlFin);
-        txfNbPlFin.setBounds(10, 50, 40, 20);
+        txfNbPlFin.setBounds(10, 50, 40, 22);
 
         txfNbPlPre.setEditable(false);
         txfNbPlPre.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txfNbPlPre.setEnabled(false);
         pnlPlayersList.add(txfNbPlPre);
-        txfNbPlPre.setBounds(10, 30, 40, 20);
+        txfNbPlPre.setBounds(10, 30, 40, 22);
 
         scpRegisteredPlayers.setToolTipText("");
 
@@ -263,11 +267,11 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
 
         jLabel2.setText("Rounds :");
         pnlPlayersList.add(jLabel2);
-        jLabel2.setBounds(340, 50, 60, 14);
+        jLabel2.setBounds(340, 50, 60, 16);
 
         lblLastRound.setText("... 7");
         pnlPlayersList.add(lblLastRound);
-        lblLastRound.setBounds(450, 50, 30, 14);
+        lblLastRound.setBounds(450, 50, 30, 16);
 
         spnDisplayedStartingRoundNumber.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
@@ -279,7 +283,7 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
 
         jLabel4.setText("Participation");
         pnlPlayersList.add(jLabel4);
-        jLabel4.setBounds(340, 20, 110, 14);
+        jLabel4.setBounds(340, 20, 110, 16);
 
         pnlInternal.add(pnlPlayersList);
         pnlPlayersList.setBounds(10, 10, 500, 460);
@@ -362,7 +366,7 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
         pnlInternal.add(btnSetRegToPre);
         btnSetRegToPre.setBounds(550, 230, 230, 20);
 
-        btnHelp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/info/vannier/gotha/gothalogo16.png"))); // NOI18N
+        btnHelp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/info/vannier/gotha/gothalogo16.jpg"))); // NOI18N
         btnHelp.setText("help");
         btnHelp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -388,7 +392,7 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
             }
         });
         pnlInternal.add(btnSetRatingsFromRanks);
-        btnSetRatingsFromRanks.setBounds(550, 390, 230, 20);
+        btnSetRatingsFromRanks.setBounds(550, 400, 230, 20);
 
         btnUpdateRatings.setText("Update ratings");
         btnUpdateRatings.addActionListener(new java.awt.event.ActionListener() {
@@ -406,7 +410,16 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
             }
         });
         pnlInternal.add(btnModifyRatings);
-        btnModifyRatings.setBounds(550, 420, 230, 20);
+        btnModifyRatings.setBounds(550, 430, 230, 20);
+
+        btnSetRanksFromPSG.setText("Set ranks from GoR +50,-101");
+        btnSetRanksFromPSG.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSetRanksFromPSGActionPerformed(evt);
+            }
+        });
+        pnlInternal.add(btnSetRanksFromPSG);
+        btnSetRanksFromPSG.setBounds(550, 370, 230, 20);
 
         getContentPane().add(pnlInternal);
         pnlInternal.setBounds(0, 0, 790, 510);
@@ -613,6 +626,44 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
         } catch (RemoteException ex) {
             Logger.getLogger(JFrPlayersQuickCheck.class.getName()).log(Level.SEVERE, null, ex);
         } catch (TournamentException ex) {
+            Logger.getLogger(JFrPlayersQuickCheck.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        
+        if (bSomethingHasChanged){
+            this.tournamentChanged();
+        }
+    }
+
+    /** 
+     * changes rank of players according to GoR +50,-101 (rankPL)
+     */
+    
+    
+    private void setPlayersRanksFromPSG(ArrayList<Player> alP){
+        int nbChanged = 0;
+        
+        for (Player p : alP){
+            int rating = p.getRating();
+            int newRank = Player.rankFromGradeRating(p.getStrGrade(), rating);
+            if (p.getRank() != newRank)
+                nbChanged++;
+        }
+        int confirm;                
+        String str = "Rank will be changed for " + nbChanged + " players";
+        confirm = JOptionPane.showConfirmDialog(this, str, 
+                "Message", JOptionPane.OK_CANCEL_OPTION);
+        if (confirm != JOptionPane.OK_OPTION) return;
+
+        boolean bSomethingHasChanged = false;
+        try {
+            for (Player p : alP){
+                int rating = p.getRating();
+                int newRank = Player.rankFromGradeRating(p.getStrGrade(), rating);
+                p.setRank(newRank);
+                tournament.modifyPlayer(p, p);
+                bSomethingHasChanged = true;  
+            }
+        } catch (RemoteException | TournamentException ex) {
             Logger.getLogger(JFrPlayersQuickCheck.class.getName()).log(Level.SEVERE, null, ex);
         }
         
@@ -922,6 +973,27 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
         this.demandedDisplayedRoundNumberHasChanged(demandedRN);        // TODO add your handling code here:
     }//GEN-LAST:event_spnDisplayedStartingRoundNumberStateChanged
 
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+            if (Gotha.getPreference("rankPL").equals("true")) {
+            btnSetRanksFromPSG.setVisible(true);
+            } else {
+            btnSetRanksFromPSG.setVisible(false);    
+            }
+    }//GEN-LAST:event_formWindowOpened
+
+    private void btnSetRanksFromPSGActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSetRanksFromPSGActionPerformed
+        ArrayList<Player> alP = this.selectedPlayersList(this.tblRegisteredPlayers);
+        // Keep a track of selected Players
+        alSelectedPlayersToKeepSelected = new ArrayList<Player>(alP);
+        
+        if (alP.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please, select at least one player", "Message",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        this.setPlayersRanksFromPSG(alP);
+    }//GEN-LAST:event_btnSetRanksFromPSGActionPerformed
+
         private void displayFrame(Window win, int w, int h){
         Rectangle newRect = this.getBounds();
         win.setLocation(newRect.x + 10, newRect.y + 60);
@@ -1159,6 +1231,7 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
     private javax.swing.JButton btnModifyRatings;
     private javax.swing.JButton btnPrint;
     private javax.swing.JButton btnRemovePrePlayers;
+    private javax.swing.JButton btnSetRanksFromPSG;
     private javax.swing.JButton btnSetRanksFromRatings;
     private javax.swing.JButton btnSetRatingsFromRanks;
     private javax.swing.JButton btnSetRegToFin;
