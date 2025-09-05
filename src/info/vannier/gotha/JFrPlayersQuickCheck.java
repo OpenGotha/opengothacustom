@@ -366,7 +366,7 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
         pnlInternal.add(btnSetRegToPre);
         btnSetRegToPre.setBounds(550, 230, 230, 20);
 
-        btnHelp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/info/vannier/gotha/gothalogo16.jpg"))); // NOI18N
+        btnHelp.setIcon(new javax.swing.ImageIcon(getClass().getResource("/info/vannier/gotha/gothalogo16.png"))); // NOI18N
         btnHelp.setText("help");
         btnHelp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -974,11 +974,16 @@ public class JFrPlayersQuickCheck extends javax.swing.JFrame{
     }//GEN-LAST:event_spnDisplayedStartingRoundNumberStateChanged
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-            if (Gotha.getPreference("rankPL").equals("true")) {
+        try {
+        if (Gotha.getPreference("rankPL").equals("true")) {
             btnSetRanksFromPSG.setVisible(true);
             } else {
             btnSetRanksFromPSG.setVisible(false);    
             }
+        } catch (Exception ex) {
+            Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
     }//GEN-LAST:event_formWindowOpened
 
     private void btnSetRanksFromPSGActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSetRanksFromPSGActionPerformed

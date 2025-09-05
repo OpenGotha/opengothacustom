@@ -95,6 +95,7 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
         btnForceCaseClub = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
+        btnSetHandicapsInGames = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setResizable(false);
@@ -238,6 +239,15 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
 
         getContentPane().add(pnlForceCase);
         pnlForceCase.setBounds(20, 280, 660, 100);
+
+        btnSetHandicapsInGames.setText("Set handicaps in existing games (based on rank only)");
+        btnSetHandicapsInGames.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSetHandicapsInGamesActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btnSetHandicapsInGames);
+        btnSetHandicapsInGames.setBounds(30, 390, 400, 25);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -467,6 +477,50 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
         cleanClose();
     }//GEN-LAST:event_formWindowClosing
+
+    private void btnSetHandicapsInGamesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSetHandicapsInGamesActionPerformed
+//from Tournament.gameBetween
+        try {
+        if(tournament.getTournamentParameterSet().getHandicapParameterSet().getHdCeiling()==0)return;
+        HandicapParameterSet hdPS = tournament.getTournamentParameterSet().getHandicapParameterSet();
+            ArrayList<Game> games = tournament.gamesList();
+            for(Game g:games){
+            Player sP1 = g.getWhitePlayer();
+            Player sP2 = g.getBlackPlayer();
+            int hd = 0;
+        int pseudoRank1 = sP1.getRank();
+        int pseudoRank2 = sP2.getRank();
+        if(Gotha.getPreference("handicapAlternative").equalsIgnoreCase("true") && (pseudoRank1<=hdPS.getHdNoHdRankThreshold() || pseudoRank2<=hdPS.getHdNoHdRankThreshold())){            
+        } else {
+        pseudoRank1 = Math.min(pseudoRank1, hdPS.getHdNoHdRankThreshold());
+        pseudoRank2 = Math.min(pseudoRank2, hdPS.getHdNoHdRankThreshold());
+        }
+        hd = pseudoRank1 - pseudoRank2;
+        if (hd > 0) {
+            hd = hd - hdPS.getHdCorrection();
+            if (hd < 0) {
+                hd = 0;
+            }
+        }
+        if (hd < 0) {
+            hd = hd + hdPS.getHdCorrection();
+            if (hd > 0) {
+                hd = 0;
+            }
+        }
+        if (hd > hdPS.getHdCeiling()) {
+            hd = hdPS.getHdCeiling();
+        }
+        if (hd < -hdPS.getHdCeiling()) {
+            hd = -hdPS.getHdCeiling();
+        }
+        g.setHandicap(hd);
+            }
+            
+        } catch (RemoteException ex) {
+            Logger.getLogger(JFrExperimentalTools.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }//GEN-LAST:event_btnSetHandicapsInGamesActionPerformed
     
 
         /** This method is called from within the constructor to
@@ -485,6 +539,7 @@ public class JFrExperimentalTools extends javax.swing.JFrame {
     private javax.swing.JButton btnForceConversion;
     private javax.swing.JButton btnForceParticipation;
     private javax.swing.JButton btnImportGrades;
+    private javax.swing.JButton btnSetHandicapsInGames;
     private javax.swing.JButton btnShiftNONEGFRatings;
     private javax.swing.JButton btnShiftRatings;
     private javax.swing.JButton btnTestconversıon;

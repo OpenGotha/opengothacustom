@@ -575,6 +575,9 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
         setIconImage(getIconImage());
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                formWindowActivated(evt);
+            }
             public void windowClosed(java.awt.event.WindowEvent evt) {
                 formWindowClosed(evt);
             }
@@ -1819,6 +1822,16 @@ public class JFrPlayersManagerSearch extends javax.swing.JFrame {
                 }
             }
     }//GEN-LAST:event_formWindowOpened
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+        if (!Gotha.getPreference("rankPL").equals("true")) {
+            this.rdbRankFromGradeGoR.setVisible(false);
+            this.btRankFromGradeGoRInfo.setVisible(false);
+            if (this.rdbRankFromGradeGoR.isSelected()) {
+                this.rdbRankFromGoR.setSelected(true);
+            }
+        }
+    }//GEN-LAST:event_formWindowActivated
     
     private void manageRankGradeAndRatingValues(){
         if (txfRank.getText().equals("") && !txfGrade.getText().equals("")){

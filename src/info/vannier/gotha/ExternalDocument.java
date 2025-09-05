@@ -246,7 +246,169 @@ public class ExternalDocument {
         }
         return list+player;
     }
-    
+
+public static boolean isFormatMacMahon39(Document doc){
+            final String impossibleValue = "666";
+            NodeList nl = doc.getElementsByTagName("Tournament");
+            Node n = nl.item(0);
+            NamedNodeMap nnm = n.getAttributes();
+            String strTypeVersion = ExternalDocument.extractNodeValue(nnm, "typeversion", impossibleValue);
+    return !strTypeVersion.equals(impossibleValue);
+}
+
+public static String importTournamentFromMacMahon39File(File sourceFile, TournamentInterface tournament, 
+            boolean bPlayers, boolean bGames, boolean bTPS) {
+        Document doc = getDocumentFromXMLFile(sourceFile);
+        if (doc == null) {
+            return "Empty document";
+        }
+        if (!isFormatMacMahon39(doc))return "Wrong file format!";
+       
+        MacMahon39 mm39 = new MacMahon39(doc);
+        if(bTPS){
+                try {
+                TournamentParameterSet tps = tournament.getTournamentParameterSet();
+                tps.getGeneralParameterSet().setName(mm39.getName());
+                tps.getGeneralParameterSet().setNumberOfRounds(mm39.getRounds());
+                tps.getGeneralParameterSet().setGenMMBar(Player.convertKDPToInt(mm39.getMMBar()));
+                tps.getGeneralParameterSet().setGenMMFloor(Player.convertKDPToInt(mm39.getMMFloor()));
+                tps.getHandicapParameterSet().setHdNoHdRankThreshold(Player.convertKDPToInt(mm39.getHandicapBelow()));
+                tps.getHandicapParameterSet().setHdCorrection(mm39.getHandicapReduction());
+                tps.getHandicapParameterSet().setHdCeiling(mm39.getHandicapLimit());
+                if(mm39.getHandicapByRank()){
+                tps.getHandicapParameterSet().setHdBase(HandicapParameterSet.HD_BASED_ON_RANK);                    
+                } else {
+                tps.getHandicapParameterSet().setHdBase(HandicapParameterSet.HD_BASED_ON_MMS);     
+                }
+                tps.getPlacementParameterSet().setPlaCriteria(mm39.getPlacementCriteria());
+                  if(mm39.getBreakers().get(0).equals("ScoreX"))tps.getGeneralParameterSet().setGenMMSBZS2ValueAbsent(0);//0 per absent game
+                  if(mm39.getBreakers().get(0).equals("Score"))tps.getGeneralParameterSet().setGenMMSBZS2ValueAbsent(1);//0.5 per absent game                              }
+                tps.getGeneralParameterSet().setGenCountNotPlayedGamesAsHalfPoint(true);//always counts in mm39
+                
+                tournament.setTournamentParameterSet(tps);
+                } catch (RemoteException ex) {
+                    Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+                }        
+
+        }
+        int nbImportedPlayers = 0;
+        int nbNotImportedPlayers = 0;
+        String notImportedPlayersNames = "";
+        if (bPlayers) {
+            ArrayList<Player> alPlayers = mm39.getPlayers();
+            if (alPlayers != null) {
+                for (Player p : alPlayers) {
+                    try {
+                        tournament.addPlayer(p);
+                        nbImportedPlayers++;
+                    } catch (TournamentException | RemoteException ex) {
+                        Logger.getLogger(ExternalDocument.class.getName()).log(Level.SEVERE, null, ex);
+                        notImportedPlayersNames = addNotImportedPlayer(notImportedPlayersNames,p.fullName());
+                    }
+                }
+                nbNotImportedPlayers = alPlayers.size() - nbImportedPlayers;
+            }
+        }
+
+        int nbImportedGames = 0;
+        int nbNotImportedGames = 0;
+        int nbReplacedGames = 0;
+        int nbImportedByePlayers = 0;
+        int nbReplacedByePlayers = 0;
+
+        if (bGames) {
+            // import games
+            int nbGamesBeforeImport = 0;
+            try {
+                nbGamesBeforeImport = tournament.gamesList().size();
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            ArrayList<Game> alGames = mm39.getGames();
+            if (alGames == null) {
+                System.out.println("No game could be imported");
+            }
+
+            if (alGames != null) {
+                for (Game g : alGames) {
+                    try {
+                        tournament.addGame(g);
+                        nbImportedGames++;
+                    } catch (TournamentException | RemoteException ex) {
+                        Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                }
+                nbNotImportedGames = alGames.size() - nbImportedGames;
+            }
+
+            int nbGamesAfterImport = 0;
+            try {
+                nbGamesAfterImport = tournament.gamesList().size();
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            nbReplacedGames = nbImportedGames - (nbGamesAfterImport - nbGamesBeforeImport); 
+        }
+
+        try {
+            tournament.updateNumberOfRoundsIfNecesary();
+        } catch (RemoteException ex) {
+            Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        if (bGames) {
+            // import bye players
+            Player[] importedByePlayers = mm39.getByePlayers();
+            Player[] byePlayers = null;
+            try {
+                byePlayers = tournament.getByePlayers();
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            if(importedByePlayers != null){
+                for (int r = 0; r < byePlayers.length; r++) {
+                    if (importedByePlayers[r] == null) {
+                        continue;
+                    }
+                    nbImportedByePlayers++;
+                    if (byePlayers[r] != null) {
+                        nbReplacedByePlayers++;
+                    }
+                    try {
+                        tournament.assignByePlayer(importedByePlayers[r], r);
+                    } catch (RemoteException ex) {
+                        Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                }
+            }
+        }               
+        
+        // Report about imported objects
+        String strReport = "" + nbImportedPlayers + " players have been imported";
+        if (nbNotImportedPlayers > 0) {
+            if(nbImportedPlayers==0){
+                strReport += "\n" + nbNotImportedPlayers + " players could not be imported (all).";
+            } else if(nbNotImportedPlayers<11){
+                strReport += "\n" + nbNotImportedPlayers + " players could not be imported ("+notImportedPlayersNames+").";
+            } else {
+                strReport += "\n" + nbNotImportedPlayers + " players could not be imported.";                
+            }
+        }
+
+        strReport += "\n\n" + nbImportedGames + " games have been imported.";
+        if (nbNotImportedGames > 0) {
+            strReport = "\n" + nbNotImportedGames + " games could not be imported.";
+        }
+        if (nbReplacedGames > 0) {
+            strReport += "\n" + nbReplacedGames + " games have been replaced.";
+        }
+
+        strReport += "\n\n" + nbImportedByePlayers + " bye players have been imported.";
+        if (nbReplacedByePlayers > 0) {
+            strReport += "\n" + nbReplacedByePlayers + " bye players have been replaced.";
+        }
+
+        return strReport;                
+}    
     public static String importTournamentFromXMLFile(File sourceFile, TournamentInterface tournament, 
             boolean bPlayers, boolean bGames, boolean bTPS, boolean bTeams, boolean bClubsGroups) {
           
@@ -468,7 +630,13 @@ public class ExternalDocument {
         // Report about imported objects
         String strReport = "" + nbImportedPlayers + " players have been imported";
         if (nbNotImportedPlayers > 0) {
-            strReport += "\n" + nbNotImportedPlayers + " players could not be imported ("+notImportedPlayersNames+").";
+            if(nbImportedPlayers==0){
+                strReport += "\n" + nbNotImportedPlayers + " players could not be imported (all).";
+            } else if(nbNotImportedPlayers<11){
+                strReport += "\n" + nbNotImportedPlayers + " players could not be imported ("+notImportedPlayersNames+").";
+            } else {
+                strReport += "\n" + nbNotImportedPlayers + " players could not be imported.";                
+            }
         }
 
         strReport += "\n\n" + nbImportedGames + " games have been imported.";
@@ -1196,6 +1364,34 @@ public class ExternalDocument {
         return value;
     }
 
+    public static String extractValueD(String tag, Element element, String defaultValue) {
+        String value = defaultValue;
+        try {
+            NodeList nodes = element.getElementsByTagName(tag).item(0).getChildNodes();
+            Node node = (Node) nodes.item(0);
+            if (node != null) {
+                value = node.getNodeValue();
+            }
+            return value;
+        } catch (Exception x) {
+            return value;
+        }
+    }
+
+    public static ArrayList<String> extractValues(String tag, Element element){
+        ArrayList<String> values = new ArrayList<>();
+        try {
+            for(int i=0;i<20;i++){
+            NodeList nodes = element.getElementsByTagName(tag).item(i).getChildNodes();
+            Node node = (Node) nodes.item(0);
+            if (node != null) {
+                values.add(node.getNodeValue()) ;                              }
+            }
+        } catch (Exception x) {
+        }        
+        return values;
+    }    
+    
     /**
      * recursively searches a Node tree for nodes with a given name
      * @param nodeBase

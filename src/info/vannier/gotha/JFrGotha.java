@@ -218,6 +218,16 @@ public class JFrGotha extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         grpTeamPS = new javax.swing.ButtonGroup();
         jMenuItem1 = new javax.swing.JMenuItem();
+        dlgImportXML39 = new javax.swing.JDialog();
+        btnDlgImportXMLOK39 = new javax.swing.JButton();
+        btnDlgImportXMLCancel39 = new javax.swing.JButton();
+        pnlObjectsToImport39 = new javax.swing.JPanel();
+        chkPlayers39 = new javax.swing.JCheckBox();
+        chkGames39 = new javax.swing.JCheckBox();
+        chkTournamentParameters39 = new javax.swing.JCheckBox();
+        jLabel29 = new javax.swing.JLabel();
+        jLabel27 = new javax.swing.JLabel();
+        jLabel28 = new javax.swing.JLabel();
         tpnGotha = new javax.swing.JTabbedPane();
         pnlWelcome = new javax.swing.JPanel();
         lblTournamentPicture = new javax.swing.JLabel();
@@ -320,6 +330,7 @@ public class JFrGotha extends javax.swing.JFrame {
         mniImportH9 = new javax.swing.JMenuItem();
         mniImportTou = new javax.swing.JMenuItem();
         mniImportXML = new javax.swing.JMenuItem();
+        mniImportMacMahon39 = new javax.swing.JMenuItem();
         mniExport = new javax.swing.JMenuItem();
         jSeparator2 = new javax.swing.JSeparator();
         mniExit = new javax.swing.JMenuItem();
@@ -596,6 +607,67 @@ public class JFrGotha extends javax.swing.JFrame {
         jLabel2.setBounds(10, 250, 520, 16);
 
         jMenuItem1.setText("jMenuItem1");
+
+        dlgImportXML39.getContentPane().setLayout(null);
+
+        btnDlgImportXMLOK39.setText("OK");
+        btnDlgImportXMLOK39.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDlgImportXMLOK39ActionPerformed(evt);
+            }
+        });
+        dlgImportXML39.getContentPane().add(btnDlgImportXMLOK39);
+        btnDlgImportXMLOK39.setBounds(130, 280, 120, 25);
+
+        btnDlgImportXMLCancel39.setText("Cancel");
+        btnDlgImportXMLCancel39.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDlgImportXMLCancel39ActionPerformed(evt);
+            }
+        });
+        dlgImportXML39.getContentPane().add(btnDlgImportXMLCancel39);
+        btnDlgImportXMLCancel39.setBounds(290, 280, 120, 25);
+
+        pnlObjectsToImport39.setBorder(javax.swing.BorderFactory.createTitledBorder("Objects to Import"));
+        pnlObjectsToImport39.setLayout(null);
+
+        chkPlayers39.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
+        chkPlayers39.setSelected(true);
+        chkPlayers39.setText("Players");
+        chkPlayers39.setEnabled(false);
+        pnlObjectsToImport39.add(chkPlayers39);
+        chkPlayers39.setBounds(20, 20, 190, 25);
+
+        chkGames39.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
+        chkGames39.setSelected(true);
+        chkGames39.setText("Games");
+        pnlObjectsToImport39.add(chkGames39);
+        chkGames39.setBounds(20, 50, 190, 25);
+
+        chkTournamentParameters39.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
+        chkTournamentParameters39.setSelected(true);
+        chkTournamentParameters39.setText("Tournament Parameters");
+        pnlObjectsToImport39.add(chkTournamentParameters39);
+        chkTournamentParameters39.setBounds(20, 80, 190, 25);
+
+        jLabel29.setText("<html>Please remember that not all settings<br>\nfrom MacMahon 3.9 are compatible<br>\nwith Open Gotha</html>");
+        pnlObjectsToImport39.add(jLabel29);
+        jLabel29.setBounds(20, 110, 260, 60);
+
+        dlgImportXML39.getContentPane().add(pnlObjectsToImport39);
+        pnlObjectsToImport39.setBounds(90, 40, 300, 180);
+
+        jLabel27.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel27.setText("Importation will merge information from xml file with information in current tournament.");
+        jLabel27.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        dlgImportXML39.getContentPane().add(jLabel27);
+        jLabel27.setBounds(10, 230, 520, 16);
+
+        jLabel28.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel28.setText("Before proceeding, make sure to have a good backup of your current tournament.");
+        jLabel28.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        dlgImportXML39.getContentPane().add(jLabel28);
+        jLabel28.setBounds(10, 250, 520, 16);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Gotha");
@@ -1084,7 +1156,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomEN1.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomEN1.setLineWrap(true);
         txaCustomEN1.setRows(5);
-        txaCustomEN1.setText("Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)\nAny suggestions please send to kamyszyn@gmail.com (last updated 2025.08.21)");
+        txaCustomEN1.setText("Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)\nPlease send any suggestions to kamyszyn@gmail.com (last updated 2025.09.05)");
         txaCustomEN1.setWrapStyleWord(true);
         jScrollPane5.setViewportView(txaCustomEN1);
 
@@ -1098,7 +1170,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL5.setColumns(20);
         txaCustomPL5.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL5.setRows(5);
-        txaCustomPL5.setText("- possibility to set default values of settings for games and tournament systems.\n- printing/publishing games with BYE player\n- adding 2 McMahon groups (top bar +3 i +4) and removal of mcmahon floor/bar limitations.\n- new system \"Swiss with handicaps\" so you don't waste a breaker slot for CAT in handicap tournaments.");
+        txaCustomPL5.setText("- possibility to set default values of settings for games and tournament systems.\n- adding 2 McMahon groups (top bar +3 i +4) and removal of mcmahon floor/bar limitations.\n- new system \"Swiss with handicaps\" so you don't waste a breaker slot for CAT in handicap tournaments.\n- import tournament from MacMahon 3.9 (players, games, some settings)");
         jScrollPane6.setViewportView(txaCustomPL5);
 
         pnlCustomAboutEn.add(jScrollPane6);
@@ -1111,7 +1183,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL6.setColumns(20);
         txaCustomPL6.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL6.setRows(5);
-        txaCustomPL6.setText("- \"handicapAlternative\" - with \"True\" in MMS tournaments rank of stronger player is not lowered to handicap threshold.\n- \"h9pin\" - with \"True\" EGD pin is added at the end of all rows in h9 file (EGD export)\n- \"h9win\" - with \"True\" number of wins will always be in h9 file (for better readability in EGD)\n- \"playersManagerSearch\" - with \"True\" you can search players in \"Players Manager\" window.\n- \"printGrade\" - with \"True\" you print/export grade instead of rank\n- \"resultSheetsAlternative\" - with \"True\" sheets are printed in sorted order (after mass cut, 8+ tables)\n- \"topFin\" - with \"True\" in \"McMahon groups\" window you see in TopBar and TopBar-1 tables only players with FIN status.");
+        txaCustomPL6.setText("- \"handicapAlternative\" - with \"True\" in MMS tournaments rank of stronger player is not lowered to handicap threshold.\n- \"h9pin\" - with \"True\" EGD pin is added at the end of all rows in h9 file (EGD export)\n- \"h9win\" - with \"True\" number of wins will always be in h9 file (for better readability in EGD)\n- \"pageSizeDefault\" - with \"True\" you use default page size of your system instead of letter\n- \"playersManagerSearch\" - with \"True\" you can search players in \"Players Manager\" window.\n- \"printGrade\" - with \"True\" you print/export grade instead of rank\n- \"resultSheetsAlternative\" - with \"True\" sheets are printed in sorted order (after mass cut, 8+ tables)\n- \"topFin\" - with \"True\" in \"McMahon groups\" window you see in TopBar and TopBar-1 tables only players with FIN status.");
         jScrollPane7.setViewportView(txaCustomPL6);
 
         pnlCustomAboutEn.add(jScrollPane7);
@@ -1124,7 +1196,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL7.setColumns(20);
         txaCustomPL7.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL7.setRows(5);
-        txaCustomPL7.setText("- handling a coma with export of Location to h9 file (submitting to EGD, for example \"CZ,Praha\")\n- handicaps switched off by default in McMahon system\n- listing not imported players\n- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.\n- pro players in all exports and prints have their real ranks instead of 7d-8d-9d.");
+        txaCustomPL7.setText("- handling a comma with export of Location to h9 file (submitting to EGD, for example \"CZ,Praha\")\n- handicaps switched off by default in McMahon system\n- listing not imported players\n- printing/publishing games with BYE player\n- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.\n- pro players in all exports and prints have their real ranks instead of 7d-8d-9d.");
         jScrollPane8.setViewportView(txaCustomPL7);
 
         pnlCustomAboutEn.add(jScrollPane8);
@@ -1140,7 +1212,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL1.setColumns(20);
         txaCustomPL1.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL1.setRows(5);
-        txaCustomPL1.setText("Wersja ta służy do implementowania drobnych poprawek,usprawnień i parametrów do programu. (który już przestał być rozwijany)\nPropozycje zmian można przesyłać na kamyszyn@gmail.com (ostatnia aktualizacja 2025.08.21)");
+        txaCustomPL1.setText("Wersja ta służy do implementowania drobnych poprawek,usprawnień i parametrów do programu. (który już przestał być rozwijany)\nPropozycje zmian można przesyłać na kamyszyn@gmail.com (ostatnia aktualizacja 2025.09.05)");
         jScrollPane1.setViewportView(txaCustomPL1);
 
         pnlCustomAboutPL.add(jScrollPane1);
@@ -1149,7 +1221,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL2.setColumns(20);
         txaCustomPL2.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL2.setRows(5);
-        txaCustomPL2.setText("- możliwość ustawiania wartości domyślnych do gier i poszczególnych systemów turniejowych\n- drukowanie/publikowanie gier z przeciwnikiem BYE\n- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar\n- nowy system \"Swiss with handicaps\" pozwalający nie marnować breakera w turnieju handicapowym na kategorię (możliwe handi >9)\n");
+        txaCustomPL2.setText("- możliwość ustawiania wartości domyślnych do gier i poszczególnych systemów turniejowych\n- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar\n- nowy system \"Swiss with handicaps\" pozwalający nie marnować breakera w turnieju handicapowym na kategorię (możliwe handi >9)\n- import turnieju z programu MacMahon 3.9 (gracze, gry, niektóre ustawienia)\n");
         jScrollPane2.setViewportView(txaCustomPL2);
 
         pnlCustomAboutPL.add(jScrollPane2);
@@ -1166,7 +1238,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL3.setColumns(20);
         txaCustomPL3.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL3.setRows(5);
-        txaCustomPL3.setText("- \"handicapAlternative\" - wartość \"True\" w turniejach MMS powoduje, że siła silniejszego gracza nie jest obniżana do granicznej.\n- \"h9pin\" - wartość \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)\n- \"h9win\" - wartość \"True\" pozwala na każdorazowe eksportowanie liczby wygranych do plików h9 (dla lepszej czytelności w EGD)\n- \"playersManagerSearch\" - wartość \"True\" pozwala na wyszukiwanie zarejestrowanych graczy w oknie \"Players Manager\"\n- \"printGrade\" - wartość \"True pozwala na drukowanie/eksportowanie grade zamiast rank\n- \"resultSheetsAlternative\" - wartość \"True\" pozwala na inaczej posortowane arkusze wyników gier (działa dla 8+ desek)\n- \"topFin\" - warość \"True\" pozwala na wyświetlanie w oknie \"McMahon groups\" w tabeli TopBar jedynie graczy ze statusem FIN\n- \"rankPL\" - wartość \"True\" pozwala na opcję przeliczania stopni: awans modelowy +50 i spadek -101(bliższe systemowi PSG)\n- \"zeroFloor\" - wartość \"True\" pozwala ustawić poziom McMahon 0 na wartości McMahon Floor (eksperymentalne - tylko Stand-Alone)\n");
+        txaCustomPL3.setText("- \"handicapAlternative\" - wartość \"True\" w turniejach MMS powoduje, że siła silniejszego gracza nie jest obniżana do granicznej.\n- \"h9pin\" - wartość \"True\" pozwala dodanie pinu egd na końcu każdego wiersza w pliku h9 (przydatne przy eksporcie do EGD)\n- \"h9win\" - wartość \"True\" pozwala na każdorazowe eksportowanie liczby wygranych do plików h9 (dla lepszej czytelności w EGD)\n- \"pageSizeDefault\" - wartość \"True\" pozwala na wydruk w domyślnej w systemie wielkości kartek zamiast \"Letter\"\n- \"playersManagerSearch\" - wartość \"True\" pozwala na wyszukiwanie zarejestrowanych graczy w oknie \"Players Manager\"\n- \"printGrade\" - wartość \"True pozwala na drukowanie/eksportowanie grade zamiast rank\n- \"resultSheetsAlternative\" - wartość \"True\" pozwala na inaczej posortowane arkusze wyników gier (działa dla 8+ desek)\n- \"topFin\" - warość \"True\" pozwala na wyświetlanie w oknie \"McMahon groups\" w tabeli TopBar jedynie graczy ze statusem FIN\n- \"rankPL\" - wartość \"True\" pozwala na opcję przeliczania stopni: awans modelowy +50 i spadek -101(bliższe systemowi PSG)\n- \"zeroFloor\" - wartość \"True\" pozwala ustawić poziom McMahon 0 na wartości McMahon Floor (eksperymentalne - tylko Stand-Alone)\n");
         jScrollPane3.setViewportView(txaCustomPL3);
 
         pnlCustomAboutPL.add(jScrollPane3);
@@ -1179,7 +1251,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL4.setColumns(20);
         txaCustomPL4.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL4.setRows(5);
-        txaCustomPL4.setText("- obsługa przecinka przy eksporcie Location do pliku h9 (przydatne przy wysyłaniu do EGD)\n- domyślne usunięcie handicapów dla turniejów McMahon (czyli przesunięcie granicy handi z 1d na 30k) niech handi będą świadome\n- wyświetlenie listy graczy, których nie udało się zaimportować\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.\n- gracze pro we wszystkich eksportach i wydrukach mają w końcu swoje prawdziwe stopnie zamiast 7d-8d-9d");
+        txaCustomPL4.setText("- obsługa przecinka przy eksporcie Location do pliku h9 (przydatne przy wysyłaniu do EGD)\n- domyślne usunięcie handicapów dla turniejów McMahon (czyli przesunięcie granicy handi z 1d na 30k) niech handi będą świadome\n- wyświetlenie listy graczy, których nie udało się zaimportować\n- drukowanie/publikowanie gier z przeciwnikiem BYE\n- przy imporcie graczy z xml, GoR ustawiany dla amatorów na modelowy, gdy brak jest wartości w pliku.\n- gracze pro we wszystkich eksportach i wydrukach mają w końcu swoje prawdziwe stopnie zamiast 7d-8d-9d");
         jScrollPane4.setViewportView(txaCustomPL4);
 
         pnlCustomAboutPL.add(jScrollPane4);
@@ -1290,13 +1362,22 @@ public class JFrGotha extends javax.swing.JFrame {
         mnuImport.add(mniImportTou);
 
         mniImportXML.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
-        mniImportXML.setText("Import Tournament from XML File");
+        mniImportXML.setText("Import Tournament from XML File (Open Gotha)");
         mniImportXML.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 mniImportXMLActionPerformed(evt);
             }
         });
         mnuImport.add(mniImportXML);
+
+        mniImportMacMahon39.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        mniImportMacMahon39.setText("Import Tournament from XML File (MacMahon 3.9)");
+        mniImportMacMahon39.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mniImportMacMahon39ActionPerformed(evt);
+            }
+        });
+        mnuImport.add(mniImportMacMahon39);
 
         mnuTournament.add(mnuImport);
 
@@ -3452,6 +3533,49 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         }
     }//GEN-LAST:event_mniBZHGroupsActionPerformed
 
+    private void mniImportMacMahon39ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniImportMacMahon39ActionPerformed
+    if (getTournament() == null) {
+        JOptionPane.showMessageDialog(this, "No currently open tournament", "Message", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    int w = JFrGotha.SMALL_FRAME_WIDTH;
+    int h = JFrGotha.SMALL_FRAME_HEIGHT;
+    Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
+    dlgImportXML39.setBounds((dim.width - w) / 2, (dim.height - h) / 2, w, h);
+    dlgImportXML39.setTitle("Import from XML File (MacMahon 3.9)");
+    dlgImportXML39.setIconImage(Gotha.getIconImage());
+
+    dlgImportXML39.setVisible(true);
+    }//GEN-LAST:event_mniImportMacMahon39ActionPerformed
+
+    private void btnDlgImportXMLOK39ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDlgImportXMLOK39ActionPerformed
+    dlgImportXML39.dispose();
+
+    File f = chooseAFile(Gotha.runningDirectory, "xml");
+    if (f == null) {
+        return;
+    }
+
+    String strReport = ExternalDocument.importTournamentFromMacMahon39File(f, getTournament(),
+            this.chkPlayers39.isSelected(), this.chkGames39.isSelected(), this.chkTournamentParameters39.isSelected());
+
+    if (Gotha.runningMode == Gotha.RUNNING_MODE_SAL && Gotha.getPreference("zeroFloor").equalsIgnoreCase("true")) {
+        try {
+            tournament.getTournamentParameterSet().getGeneralParameterSet().setGenMMZero(tournament.getTournamentParameterSet().getGeneralParameterSet().getGenMMFloor());
+        } catch (RemoteException ex) {
+            Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+        }
+       }    
+    
+    this.tournamentChanged();
+    JOptionPane.showMessageDialog(this, strReport, "Message", JOptionPane.INFORMATION_MESSAGE);    
+    }//GEN-LAST:event_btnDlgImportXMLOK39ActionPerformed
+
+    private void btnDlgImportXMLCancel39ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDlgImportXMLCancel39ActionPerformed
+    this.dlgImportXML39.dispose();
+    }//GEN-LAST:event_btnDlgImportXMLCancel39ActionPerformed
+
     private File chooseAFile(File path, String extension) {
         JFileChooser fileChoice = new JFileChooser(path);
         fileChoice.setFileSelectionMode(JFileChooser.FILES_ONLY);
@@ -3766,7 +3890,9 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDlgImportXMLCancel;
+    private javax.swing.JButton btnDlgImportXMLCancel39;
     private javax.swing.JButton btnDlgImportXMLOK;
+    private javax.swing.JButton btnDlgImportXMLOK39;
     private javax.swing.JButton btnDlgNewCancel;
     private javax.swing.JButton btnDlgNewOK;
     private javax.swing.JButton btnHelp;
@@ -3785,10 +3911,14 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private javax.swing.JComboBox<String> cbxTeamCrit6;
     private javax.swing.JCheckBox chkClubsGroups;
     private javax.swing.JCheckBox chkGames;
+    private javax.swing.JCheckBox chkGames39;
     private javax.swing.JCheckBox chkPlayers;
+    private javax.swing.JCheckBox chkPlayers39;
     private javax.swing.JCheckBox chkTeams;
     private javax.swing.JCheckBox chkTournamentParameters;
+    private javax.swing.JCheckBox chkTournamentParameters39;
     private javax.swing.JDialog dlgImportXML;
+    private javax.swing.JDialog dlgImportXML39;
     private javax.swing.JDialog dlgNew;
     private javax.swing.ButtonGroup grpPS;
     private javax.swing.ButtonGroup grpSystem;
@@ -3812,6 +3942,9 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel27;
+    private javax.swing.JLabel jLabel28;
+    private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -3857,6 +3990,7 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private javax.swing.JMenuItem mniGamesOptions;
     private javax.swing.JMenuItem mniHelpAbout;
     private javax.swing.JMenuItem mniImportH9;
+    private javax.swing.JMenuItem mniImportMacMahon39;
     private javax.swing.JMenuItem mniImportTou;
     private javax.swing.JMenuItem mniImportXML;
     private javax.swing.JMenuItem mniMMGroups;
@@ -3899,6 +4033,7 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private javax.swing.JPanel pnlIntTeamsPanel;
     private javax.swing.JPanel pnlIntTeamsStandings;
     private javax.swing.JPanel pnlObjectsToImport;
+    private javax.swing.JPanel pnlObjectsToImport39;
     private javax.swing.JPanel pnlPS;
     private javax.swing.JPanel pnlStandings;
     private javax.swing.JPanel pnlSystem;

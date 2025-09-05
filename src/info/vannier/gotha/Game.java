@@ -191,6 +191,80 @@ package info.vannier.gotha;
         this.result = val;
     }
 
+    public void setResult(String res, boolean whiteFirst){
+if(whiteFirst){
+        switch(res){
+            case "1-0":
+                result = Game.RESULT_WHITEWINS;
+                break;
+            case "0-1":
+                result = Game.RESULT_BLACKWINS;
+                break;
+            case "½-½":
+                result = Game.RESULT_EQUAL;
+                break;
+            case "0-0":
+                result = Game.RESULT_BOTHLOSE;
+                break;
+            case "1-1":
+                result = Game.RESULT_BOTHWIN;
+                break;
+            case "0-1!":
+                result = Game.RESULT_BLACKWINS_BYDEF;
+                break;
+            case "1-0!":
+                result = Game.RESULT_WHITEWINS_BYDEF;
+                break;
+            case "½-½!":
+                result = Game.RESULT_EQUAL_BYDEF;
+                break;
+            case "0-0!":
+                result = Game.RESULT_BOTHLOSE_BYDEF;
+                break;
+            case "1-1!":
+                result = Game.RESULT_BOTHWIN_BYDEF;
+                break;
+                
+            default: result = Game.RESULT_UNKNOWN;
+        }
+} else {
+        switch(res){
+            case "0-1":
+                result = Game.RESULT_WHITEWINS;
+                break;
+            case "1-0":
+                result = Game.RESULT_BLACKWINS;
+                break;
+            case "½-½":
+                result = Game.RESULT_EQUAL;
+                break;
+            case "0-0":
+                result = Game.RESULT_BOTHLOSE;
+                break;
+            case "1-1":
+                result = Game.RESULT_BOTHWIN;
+                break;
+            case "1-0!":
+                result = Game.RESULT_BLACKWINS_BYDEF;
+                break;
+            case "0-1!":
+                result = Game.RESULT_WHITEWINS_BYDEF;
+                break;
+            case "½-½!":
+                result = Game.RESULT_EQUAL_BYDEF;
+                break;
+            case "0-0!":
+                result = Game.RESULT_BOTHLOSE_BYDEF;
+                break;
+            case "1-1!":
+                result = Game.RESULT_BOTHWIN_BYDEF;
+                break;
+                
+            default: result = Game.RESULT_UNKNOWN;
+        }    
+}
+    }
+    
     public int getRoundNumber() {
         return roundNumber;
     }

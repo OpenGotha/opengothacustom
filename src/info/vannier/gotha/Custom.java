@@ -48,6 +48,9 @@ public static String getParameterDescription(String par){
             txt = "with True you can search already added players in Players Manager window";
             txt+="\nit will work similar to search in Games window";                    
             break;
+        case "pageSizeDefault":
+            txt = "with True you use default page size of your system instead of letter";
+            break;
         case "printGrade":
             txt = "with True you always print and export/publish grade instead of rank";
             break;
@@ -58,8 +61,8 @@ public static String getParameterDescription(String par){
             txt+="\n(with par) Page 1 - 1,6,11,16 ; 2 - 2,7,12,17 ; 3 - 3,8,13,18 ; 4 - 4,9,14 ; 5 - 5,10,15";
             break;
         case "topFin":
-            txt = "with True in McMahon groups window you see in TopBar and TopBar-1 tables";
-            txt+="\nonly players with FIN status";
+            txt = "with True in McMahon groups window you see only players with FIN status";
+            //txt+="\nin TopBar and TopBar-1 tables";
             break;
         case "tourName":
             txt = "default tournament full name";
@@ -150,6 +153,7 @@ alPar.add("choose");
 alPar.add("handicapAlternative");
 alPar.add("h9pin");
 alPar.add("h9win");
+alPar.add("pageSizeDefault");
 alPar.add("playersManagerSearch");
 alPar.add("printGrade");
 if(Gotha.getPreference("defaultCountry").equalsIgnoreCase("PL"))alPar.add("rankPL");
@@ -217,10 +221,13 @@ public static String getFeatureDescription(String feat){
             txt = "default komi changed from 7.5 to 6.5";
             break;
         case "h9koma":
-            txt = "handling a coma with export of Location to h9 file (for example CZ,Praha)";
+            txt = "handling a comma with export of Location to h9 file (for example CZ,Praha)";
             break;
         case "importModelGor":
             txt = "when importing players from xml, GoR for amateur players is set to model one if it is missing in a file";
+            break;
+        case "importMacMahon39":
+            txt = "import tournament from MacMahon 3.9 (players,games,some settings)";
             break;
         case "mmsWithoutHandi":
             txt = "handicaps switched off by default in McMahon system (threshold set to 30k)";

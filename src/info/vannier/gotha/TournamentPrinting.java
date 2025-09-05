@@ -250,7 +250,7 @@ public class TournamentPrinting implements Printable {
 
         Paper paper = new Paper();
         paper.setImageableArea(0, 0, paper.getWidth(), paper.getHeight());  // forces Imageable to maximum
-        if(Gotha.getPreference("PageFormat").equalsIgnoreCase("Default")){
+        if(Gotha.getPreference("PageFormat").equalsIgnoreCase("Default") || Gotha.getPreference("PageSizeDefault").equalsIgnoreCase("true")){
         paper = PrinterJob.getPrinterJob().defaultPage().getPaper();
         paper.setImageableArea(0, 0, paper.getWidth(), paper.getHeight());
         }
