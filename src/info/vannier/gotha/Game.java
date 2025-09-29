@@ -109,6 +109,27 @@ package info.vannier.gotha;
         return bWinner;
     }
     
+    
+    public String getPlayerColor(Player p){
+        if(p.getKeyString().equals(whitePlayer.getKeyString()))return "w";
+        if(p.getKeyString().equals(blackPlayer.getKeyString()))return "b";
+        return "";
+    }
+    
+    public boolean isClearResult(){
+        switch(this.result){
+                case Game.RESULT_WHITEWINS:
+                case Game.RESULT_WHITEWINS_BYDEF:
+                case Game.RESULT_BLACKWINS:
+                case Game.RESULT_BLACKWINS_BYDEF:
+                case Game.RESULT_EQUAL:
+                case Game.RESULT_EQUAL_BYDEF:
+                    return true;
+                default:
+                    return false;
+        }
+    }
+    
     public Player getBlackPlayer()   {
         return blackPlayer;
     }

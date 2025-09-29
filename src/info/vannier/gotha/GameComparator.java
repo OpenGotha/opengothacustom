@@ -7,6 +7,7 @@ public class GameComparator implements Comparator<Game>, Serializable{
     public final static int NO_ORDER = 0;
 //    public final static int GAME_NUMBER_ORDER = 1;
     public final static int TABLE_NUMBER_ORDER = 2;
+    public final static int ROUND_ORDER = 3;
     public final static int BEST_SCO_ORDER = 11; // Best Score
     public final static int BEST_SCR_ORDER = 12; // Best Score then Rating
 
@@ -41,6 +42,10 @@ public class GameComparator implements Comparator<Game>, Serializable{
                 if (g1.getTableNumber() < g2.getTableNumber()) return -1;
                 else if (g1.getTableNumber() > g2.getTableNumber()) return 1;
                 else return 0;
+            case ROUND_ORDER:
+                if(g1.getRoundNumber() < g2.getRoundNumber()) return -1;
+                if(g1.getRoundNumber() > g2.getRoundNumber()) return 1;
+                return 0;
             case BEST_SCO_ORDER :   // Order according to Score
             case BEST_SCR_ORDER :   // Order according to Score and rating
                 ScoredPlayer wSP1 = hmScoredPlayers.get(wP1.getKeyString());

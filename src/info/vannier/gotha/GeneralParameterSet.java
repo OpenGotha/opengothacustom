@@ -39,6 +39,7 @@ public class GeneralParameterSet implements java.io.Serializable{
     static final int GEN_GP_BASICTIME_MAX = 180;
     static final int GEN_GP_BASICTIME_DEF = 60;
     private int basicTime = 60;
+    private int tournamentClass = 0;
     
     // Internet
     private boolean bInternetGame = false;
@@ -756,6 +757,46 @@ public class GeneralParameterSet implements java.io.Serializable{
         this.basicTime = val;
     }
 
+    /**
+     * @return the tournament class in internal format
+     */
+    public int getTournamentClass() {
+        return tournamentClass;
+    }
+
+    /**
+     * @return the tournament class 
+     */
+    public String getTournamentClassString() {
+        switch(tournamentClass){
+            case 0: return "A";
+            case 1: return "B";
+            case 2: return "C";
+            case 3: return "D";
+            default: return "A";
+        }
+    }    
+    
+    /**
+     * @return the tournament class multiplier
+     */
+    public Double getTournamentClassMultiplier() {
+        switch(tournamentClass){
+            case 0: return 1.0;
+            case 1: return 0.75;
+            case 2: return 0.5;
+            case 3: return 0.25;
+            default: return 1.0;
+        }
+    } 
+
+    /**
+     * @param val the tournament class to set
+     */
+    public void setTournamentClass(int val) {
+        this.tournamentClass = val;
+    }    
+    
     /**
      * @return the bInternetGame
      */

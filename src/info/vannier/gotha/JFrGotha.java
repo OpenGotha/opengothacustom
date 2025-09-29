@@ -362,6 +362,7 @@ public class JFrGotha extends javax.swing.JFrame {
         mniMemory = new javax.swing.JMenuItem();
         jSeparator8 = new javax.swing.JPopupMenu.Separator();
         mniExperimentalTools = new javax.swing.JMenuItem();
+        mniRatingSimulator = new javax.swing.JMenuItem();
         mnuRemote = new javax.swing.JMenu();
         mniRemoteTournaments = new javax.swing.JMenuItem();
         mnuHelp = new javax.swing.JMenu();
@@ -1170,7 +1171,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL5.setColumns(20);
         txaCustomPL5.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL5.setRows(5);
-        txaCustomPL5.setText("- possibility to set default values of settings for games and tournament systems.\n- adding 2 McMahon groups (top bar +3 i +4) and removal of mcmahon floor/bar limitations.\n- new system \"Swiss with handicaps\" so you don't waste a breaker slot for CAT in handicap tournaments.\n- import tournament from MacMahon 3.9 (players, games, some settings)");
+        txaCustomPL5.setText("- possibility to set default values of settings for games and tournament systems.\n- adding 2 McMahon groups (top bar +3 i +4) and removal of mcmahon floor/bar limitations.\n- new system \"Swiss with handicaps\" so you don't waste a breaker slot for CAT in handicap tournaments.\n- import tournament from MacMahon 3.9 (players, games, some settings)\n- rating (GoR) simulator");
         jScrollPane6.setViewportView(txaCustomPL5);
 
         pnlCustomAboutEn.add(jScrollPane6);
@@ -1221,7 +1222,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL2.setColumns(20);
         txaCustomPL2.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL2.setRows(5);
-        txaCustomPL2.setText("- możliwość ustawiania wartości domyślnych do gier i poszczególnych systemów turniejowych\n- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar\n- nowy system \"Swiss with handicaps\" pozwalający nie marnować breakera w turnieju handicapowym na kategorię (możliwe handi >9)\n- import turnieju z programu MacMahon 3.9 (gracze, gry, niektóre ustawienia)\n");
+        txaCustomPL2.setText("- możliwość ustawiania wartości domyślnych do gier i poszczególnych systemów turniejowych\n- dodanie 2 grup punktowych (top bar +3 i +4) wraz z usunięciem ograniczeń co do mcmahon floor/bar\n- nowy system \"Swiss with handicaps\" pozwalający nie marnować breakera w turnieju handicapowym na kategorię (możliwe handi >9)\n- import turnieju z programu MacMahon 3.9 (gracze, gry, niektóre ustawienia)\n- symulator zmiany GoR\n");
         jScrollPane2.setViewportView(txaCustomPL2);
 
         pnlCustomAboutPL.add(jScrollPane2);
@@ -1603,6 +1604,16 @@ public class JFrGotha extends javax.swing.JFrame {
             }
         });
         mnuTools.add(mniExperimentalTools);
+
+        mniRatingSimulator.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_G, java.awt.event.InputEvent.CTRL_MASK));
+        mniRatingSimulator.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        mniRatingSimulator.setText("Rating Simulator");
+        mniRatingSimulator.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mniRatingSimulatorActionPerformed(evt);
+            }
+        });
+        mnuTools.add(mniRatingSimulator);
 
         mnuMain.add(mnuTools);
 
@@ -3576,6 +3587,20 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     this.dlgImportXML39.dispose();
     }//GEN-LAST:event_btnDlgImportXMLCancel39ActionPerformed
 
+    private void mniRatingSimulatorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniRatingSimulatorActionPerformed
+        if (getTournament() == null) {
+            JOptionPane.showMessageDialog(this, "No currently open tournament", "Message", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+    JFrame jfr = null;
+    try {
+        jfr = new JFrRatingSimulator(getTournament());
+        this.displayFrame(jfr, MEDIUM_FRAME_WIDTH, MEDIUM_FRAME_HEIGHT);
+    } catch (RemoteException ex) {
+        Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+    }
+    }//GEN-LAST:event_mniRatingSimulatorActionPerformed
+
     private File chooseAFile(File path, String extension) {
         JFileChooser fileChoice = new JFileChooser(path);
         fileChoice.setFileSelectionMode(JFileChooser.FILES_ONLY);
@@ -4005,6 +4030,7 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private javax.swing.JMenuItem mniPublish;
     private javax.swing.JMenuItem mniRMI;
     private javax.swing.JMenuItem mniRR;
+    private javax.swing.JMenuItem mniRatingSimulator;
     private javax.swing.JMenuItem mniRemoteTournaments;
     private javax.swing.JMenuItem mniResults;
     private javax.swing.JMenuItem mniSave;

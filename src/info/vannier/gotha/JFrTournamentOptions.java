@@ -2541,7 +2541,7 @@ public class JFrTournamentOptions extends javax.swing.JFrame{
             return;
         }
         //if (newHdCeiling < 0 || newHdCeiling > 9) {  
-        if (newHdCeiling < 0 || newHdCeiling > 30) {  
+        if (newHdCeiling < 0 || newHdCeiling > 99) {  
             try {
                 this.updatePnlHan();
             } catch (RemoteException ex) {
