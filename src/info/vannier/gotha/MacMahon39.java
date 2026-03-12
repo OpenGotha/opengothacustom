@@ -97,6 +97,9 @@ public class MacMahon39 implements java.io.Serializable {
             int rank = Player.convertKDPToInt(strRank);
             String strGoR = ExternalDocument.extractValueD("Rating", el, "-901");
             int gor = Integer.parseInt(strGoR);
+            if(ExternalDocument.extractValueD("Rating", el, "-901").equals("-901") && !strRank.toLowerCase().endsWith("p")){
+                gor = Player.ratingFromRank(rank);
+            }            
             String strSmms = ExternalDocument.extractValueD("SuperBarMember", elpar, "false");
             int smms = 0;
             if (strSmms.equals("true")) {

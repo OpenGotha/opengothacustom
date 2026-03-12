@@ -174,7 +174,7 @@ public class JFrGamesOptions extends javax.swing.JFrame {
         rdbSuddenDeath.setBounds(10, 100, 200, 20);
 
         grpComplTimeSystem.add(rdbStdByoYomi);
-        rdbStdByoYomi.setText("Standard Byo-yomi system");
+        rdbStdByoYomi.setText("Japanese Byo-yomi system");
         rdbStdByoYomi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 rdbComplTimeSystemActionPerformed(evt);

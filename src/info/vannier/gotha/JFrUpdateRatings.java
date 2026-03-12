@@ -703,19 +703,26 @@ public class JFrUpdateRatings extends javax.swing.JFrame {
         
         switch(rlType){
             case RatingList.TYPE_EGF:
-                strDefaultURL = "http://www.europeangodatabase.eu/EGD/EGD_2_0/downloads/allworld_lp.html";
+                strDefaultURL = "https://www.europeangodatabase.eu/EGD/EGD_2_0/downloads/allworld_lp.html";
+                if(!Gotha.getPreference("ratingListEGF").isEmpty())strDefaultURL = Gotha.getPreference("ratingListEGF");                
                 fDefaultFile = new File(Gotha.runningDirectory, "ratinglists/egf_db.txt");
                 strPrompt = "Download EGF Rating List from :";
+                strPrompt+= "\n(you can change link with preference ratingListEGF)";                
                 break;
             case RatingList.TYPE_FFG:
                 strDefaultURL = "http://ffg.jeudego.org/echelle/echtxt/ech_ffg_V3.txt";
+                if(!Gotha.getPreference("ratingListFFG").isEmpty())strDefaultURL = Gotha.getPreference("ratingListFFG");                
                 fDefaultFile = new File(Gotha.runningDirectory, "ratinglists/ech_ffg_V3.txt");
                 strPrompt = "Download FFG Rating List from :";
+                strPrompt+= "\n(you can change link with preference ratingListFFG)";                 
                 break;
             case RatingList.TYPE_AGA:
-                strDefaultURL = "https://www.usgo.org/mm/tdlista.txt";
+                //strDefaultURL = "https://www.usgo.org/mm/tdlista.txt";
+                strDefaultURL = "https://aga-functions.azurewebsites.net/api/GenerateTDListA";
+                if(!Gotha.getPreference("ratingListAGA").isEmpty())strDefaultURL = Gotha.getPreference("ratingListAGA");                
                 fDefaultFile = new File(Gotha.runningDirectory, "ratinglists/tdlista.txt");
                 strPrompt = "Download AGA Rating List from :";
+                strPrompt+= "\n(you can change link with preference ratingListAGA)";                 
                 break;
             default:
                 System.out.println("btnUpdateRatingListActionPerformed : Internal error");

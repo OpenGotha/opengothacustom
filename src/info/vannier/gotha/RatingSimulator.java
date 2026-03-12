@@ -38,18 +38,18 @@ public class RatingSimulator {
     }
 
     public static double getGorDiff(Game g, Player p) {
-        if (g == null || !g.isClearResult()) {
+        if (g == null || !g.isClearResult() || g.getHandicap()>9) {
             return 0;
-        }
+        }        
         Player wP = g.getWhitePlayer();
         Player bP = g.getBlackPlayer();
         int gorCorr = getGorHandicapCorrection(g.getHandicap());
         int gorOpp;
         double res;
         if (wP.hasSameKeyString(p)) {
-            gorOpp = bP.getRating() - gorCorr;
+            gorOpp = bP.getRating() + gorCorr;
         } else if (bP.hasSameKeyString(p)) {
-            gorOpp = wP.getRating() + gorCorr;
+            gorOpp = wP.getRating() - gorCorr;
         } else {
             return 0;
         }

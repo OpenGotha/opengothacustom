@@ -1889,7 +1889,7 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
                     strCM = "Sudden death";
                     break;
                 case GeneralParameterSet.GEN_GP_CTS_STDBYOYOMI:
-                    strCM = "Standard byo-yomi";
+                    strCM = "Japanese byo-yomi";
                     break;
                 case GeneralParameterSet.GEN_GP_CTS_CANBYOYOMI:
                     strCM = "Canadian byo-yomi";

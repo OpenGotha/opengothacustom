@@ -183,7 +183,7 @@
                 <Property name="buttonGroup" type="javax.swing.ButtonGroup" editor="org.netbeans.modules.form.RADComponent$ButtonGroupPropertyEditor">
                   <ComponentRef name="grpComplTimeSystem"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Standard Byo-yomi system"/>
+                <Property name="text" type="java.lang.String" value="Japanese Byo-yomi system"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="rdbComplTimeSystemActionPerformed"/>
