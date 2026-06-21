@@ -39,8 +39,8 @@ public class Gotha {
     
     static Locale locale = Locale.getDefault();
     static final long GOTHA_VERSION = 401L;
-    static final long GOTHA_MINOR_VERSION = 2L;
-    static final java.util.Date GOTHA_RELEASE_DATE = (new GregorianCalendar(2021, Calendar.AUGUST, 4)).getTime();
+    static final long GOTHA_MINOR_VERSION = 5L;
+    static final java.util.Date GOTHA_RELEASE_DATE = (new GregorianCalendar(2025, Calendar.SEPTEMBER, 29)).getTime();
     
     // Should definitely stay below or equal to 32, due to internal limits in costValue() method
     static final int MAX_NUMBER_OF_ROUNDS = 20;
@@ -404,7 +404,7 @@ public class Gotha {
         
         URL url = new URL(strURL);
         URLConnection urlc = url.openConnection();
-
+        urlc.setRequestProperty("User-Agent", System.getProperty("os.name"));
         bis = new BufferedInputStream(urlc.getInputStream());
         fos = new FileOutputStream(fDestination);
 

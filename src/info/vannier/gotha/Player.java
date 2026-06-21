@@ -176,22 +176,27 @@ public class Player implements java.io.Serializable{
     public String shortenedFullName(){
         String strName = getName();
         String strFirstName = getFirstName();
-        if (strName.length() > 18) strName = strName.substring(0, 18);
+        int limit = 30;//previously 22
+        if (strName.length() > limit - 4) strName = strName.substring(0, limit - 4);
 
         String strNF = strName + " " + strFirstName;
-        if (strNF.length() > 22)  strNF = strNF.substring(0, 22);
+        if (strNF.length() > limit)  strNF = strNF.substring(0, limit);
         return strNF;
     }
     
-    public String augmentedPlayerName(DPParameterSet dpps){
-        String strNF = shortenedFullName();
-            
+    public String augmentedPlayerName(DPParameterSet dpps, boolean isHtml){
+        String strNF;
+        if(isHtml==TournamentPublishing.HTML){
+        strNF = fullName();    
+        } else {
+        strNF = shortenedFullName();
+        }
         String strRk = Player.convertIntToKD(this.getRank());
         if(this.getRank()>=6){
-            strRk = this.getStrGrade();
+            strRk = this.getStrGrade().replace(" ", "");
         }
         if(Gotha.getPreference("printGrade").equals("true")){
-            strRk = this.getStrGrade();
+            strRk = this.getStrGrade().replace(" ", "");
         }
         String strCo = Gotha.leftString(this.getCountry(), 2);
         String strCl = Gotha.leftString(this.getClub(), 4);
@@ -201,7 +206,7 @@ public class Player implements java.io.Serializable{
         boolean bCl = dpps.isShowPlayerClub();
         
         if (!bGr && !bCo && !bCl) return strNF;
-        String strPl = strNF + "(";
+        String strPl = strNF + " (";
         boolean bFirst = true;
         if (bGr){
             strPl += strRk;

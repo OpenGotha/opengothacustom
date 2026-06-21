@@ -956,7 +956,7 @@ public class TournamentPrinting implements Printable {
             int x = usableX + usableWidth * (GL_TN_BEG + GL_TN_LEN) / GL_NBCAR;
             drawRightAlignedString(g, strTN, x, y);
 
-            String strWP = p.augmentedPlayerName(dpps);
+            String strWP = p.augmentedPlayerName(dpps,TournamentPublishing.PRINT);
             x = usableX + usableWidth * GL_WNF_BEG / GL_NBCAR;
             g.drawString(strWP, x, y);
 
@@ -1028,7 +1028,7 @@ public class TournamentPrinting implements Printable {
             drawRightAlignedString(g, strTN, x, y);
 
             Player wP = game.getWhitePlayer();
-            String strWP = wP.augmentedPlayerName(dpps);
+            String strWP = wP.augmentedPlayerName(dpps,TournamentPublishing.PRINT);
             x = usableX + usableWidth * GL_WNF_BEG / GL_NBCAR;
             int result = game.getResult();
             if (result >= Game.RESULT_BYDEF) {
@@ -1041,7 +1041,7 @@ public class TournamentPrinting implements Printable {
             g.setFont(font);
 
             Player bP = game.getBlackPlayer();
-            String strBP = bP.augmentedPlayerName(dpps);
+            String strBP = bP.augmentedPlayerName(dpps,TournamentPublishing.PRINT);
             x = usableX + usableWidth * GL_BNF_BEG / GL_NBCAR;
             if (result == Game.RESULT_BOTHLOSE || result == Game.RESULT_EQUAL || result == Game.RESULT_WHITEWINS) {
                 g.setFont(new Font("Default", Font.PLAIN, fontSize));
@@ -1182,7 +1182,7 @@ public class TournamentPrinting implements Printable {
             yT = y1 + TournamentPrinting.RS_LINE_HEIGHT * actRatioY1000 / 1000 * 2 / 3; 
       
             Player wP = game.getWhitePlayer();;
-            String strWP = wP.augmentedPlayerName(dpps);
+            String strWP = wP.augmentedPlayerName(dpps,TournamentPublishing.PRINT);
             
             // Adjust font
             FontMetrics fm = g.getFontMetrics(font);
@@ -1199,7 +1199,7 @@ public class TournamentPrinting implements Printable {
             g.setFont(font);
             
             Player bP = game.getBlackPlayer();
-            String strBP = bP.augmentedPlayerName(dpps);
+            String strBP = bP.augmentedPlayerName(dpps,TournamentPublishing.PRINT);
             // Adjust font
             wdt = fm.stringWidth(strBP);
             if (wdt > x4 - x3) {
@@ -1599,13 +1599,13 @@ public class TournamentPrinting implements Printable {
                         }
                     }
                     
-                    String strNF = p1.augmentedPlayerName(dpps);                                
+                    String strNF = p1.augmentedPlayerName(dpps,TournamentPublishing.PRINT);                                
                     if (!game.isWinner(p1)) g.setFont(new Font("Default", Font.PLAIN, gameFontSize));
                     x = usableX + usableWidth * TournamentPrinting.ML_WTN_BEG / TournamentPrinting.ML_NBCAR;
                     g.drawString(strNF + strP1Color, x, yG);
                     g.setFont(gameFont);
 
-                    strNF = p2.augmentedPlayerName(dpps);                  
+                    strNF = p2.augmentedPlayerName(dpps,TournamentPublishing.PRINT);                  
                     if (!game.isWinner(p2)) g.setFont(new Font("Default", Font.PLAIN, gameFontSize));
                     x = usableX + usableWidth * TournamentPrinting.ML_BTN_BEG / TournamentPrinting.ML_NBCAR;
                     g.drawString(strNF + strP2Color, x, yG);

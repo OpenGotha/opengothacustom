@@ -1,0 +1,17 @@
+OpenGothaCustom_Preferences
+handicapAlternative;false
+h9pin;true
+h9win;true
+playersManagerSearch;true
+printGrade;false
+rankPL;true
+resultSheetsAlternative;true
+topFin;true
+zeroFloor;false
+defaultCountry;PL
+tourDirector;Krzysztof Bozek
+tourLocation;Katowice
+tourRounds;5
+tourName;Full Name
+swisshandiHandicap;8,0,0,9
+swisshandiPlacement;100,110,130,0

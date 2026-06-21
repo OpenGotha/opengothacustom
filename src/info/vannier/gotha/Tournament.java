@@ -1095,7 +1095,7 @@ public class Tournament extends UnicastRemoteObject implements TournamentInterfa
                 Player p2 = alGroupedPlayers.get(j);
                 ScoredPlayer sP1 = hmScoredPlayers.get(p1.getKeyString());
                 ScoredPlayer sP2 = hmScoredPlayers.get(p2.getKeyString());
-                costs[i][j] = costs[j][i] = costValue(sP1, sP2, roundNumber, alPreviousGames);
+                costs[i][j] = costs[j][i] = costValue(sP1, sP2, roundNumber, alPreviousGames);                
 //                String sCost = Gotha.formatLongNumberBy3digits(costs[i][j]);
 //                System.out.println("i = " + i + " j = " + j + " sCost = " +  sCost + " p1 = " + p1.getName() + " p2 = " + p2.getName());
             }
@@ -1434,7 +1434,7 @@ public class Tournament extends UnicastRemoteObject implements TournamentInterfa
          long geoCost = paiPS.getPaiMaMinimizeScoreDifference() - (long) dbGeoCost;
          if (geoCost > geoMaxCost) geoCost = geoMaxCost;
 
-        cost += geoCost;
+         if(secCase<2) cost += geoCost;
 
         return cost;
     }

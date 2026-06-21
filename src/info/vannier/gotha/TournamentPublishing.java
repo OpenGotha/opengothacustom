@@ -24,6 +24,8 @@ public class TournamentPublishing {
     
     public static final int SUBTYPE_DEFAULT = 0;
     public static final int SUBTYPE_ST_CAT = 1; // Standings by cat
+    public static final boolean HTML = false;
+    public static final boolean PRINT = true;
 
     public static void publish(TournamentInterface tournament, int roundNumber, int type, int subtype){
         TournamentParameterSet tps = null;

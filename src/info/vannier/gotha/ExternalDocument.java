@@ -40,6 +40,23 @@ public class ExternalDocument {
     public final static int DT_TOU = 2;
     public final static int DT_XML = 3;
 
+    
+    public static int getPosNaFi(String line){
+    String tmpLine = line;
+    tmpLine = tmpLine.trim().replaceAll("\\s+", " ");
+    String[] arrOfStr = tmpLine.split(" ");
+    return line.indexOf(arrOfStr[1]+" "+arrOfStr[2]);
+    }
+    
+    public static int getNbcNaFi(String line){
+    String tmpLine = line;
+    tmpLine = tmpLine.trim().replaceAll("\\s+", " ");
+    String[] arrOfStr = tmpLine.split(" ");
+    int correction = 0;
+    if(arrOfStr[3].length()==2)correction = 1;
+    return line.indexOf(arrOfStr[3])-line.indexOf(arrOfStr[1]+" "+arrOfStr[2])-correction;
+    }
+    
     public static void importPlayersAndGamesFromPlainFile(File f, String importType, ArrayList<Player> alPlayers, ArrayList<Game> alGames) {
 
         // Def values are ok for for FFG99 aka TOU files
@@ -64,6 +81,7 @@ public class ExternalDocument {
 
         // Parse player lines
         ArrayList<PotentialHalfGame> alPotentialHalfGames = new ArrayList<>();
+        String tmpLine;
         for (String strLine : alLines) {
             if (strLine.length() < 10) {
                 continue;
@@ -74,11 +92,20 @@ public class ExternalDocument {
 
             String strNaFi;
             String strRemaining;
+            String pinEgd = "";
+            if (strLine.contains("|")) pinEgd = strLine.split("\\|")[1];
             if (importType.equals("wallist")) {
                 String[] tabStrSplit = strLine.split("\t", 3);
                 strNaFi = tabStrSplit[1];
                 strRemaining = tabStrSplit[2];
             } else {
+                tmpLine = strLine;
+                tmpLine = tmpLine.trim().replaceAll("\\s+", " ");
+                if(tmpLine.split(" ")[0].matches("1"))
+                 {
+                  posNaFi = getPosNaFi(strLine);
+                  nbcNaFi = getNbcNaFi(strLine);
+                 }
                 strNaFi = Gotha.sousChaine(strLine, posNaFi, posNaFi + nbcNaFi);
                 strRemaining = strLine.substring(posNaFi + nbcNaFi);
             }
@@ -168,7 +195,7 @@ public class ExternalDocument {
                         strFi,
                         strCountry,
                         strClub,
-                        "", // EGF Pin
+                        pinEgd, // EGF Pin
                         "", // FFG Licence
                         "", // FFG Licence Status
                         "", // AGA Id
@@ -2735,10 +2762,10 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
                 String strTN = "" + (g.getTableNumber() + 1);
                 output.write("<td class=" + strPar + ">" + strTN + "</td>");
                 Player wP = g.getWhitePlayer();
-                String strWP = wP.augmentedPlayerName(dpps);
+                String strWP = wP.augmentedPlayerName(dpps,TournamentPublishing.HTML);
                 output.write("<td class=" + strPar + " align=\"left\">" + strWP + "&nbsp;</td>");
                 Player bP = g.getBlackPlayer();
-                String strBP = bP.augmentedPlayerName(dpps);
+                String strBP = bP.augmentedPlayerName(dpps,TournamentPublishing.HTML);
                 output.write("<td class=" + strPar + " align=\"left\">" + strBP + "&nbsp;</td>");
                 String strHd = "" + g.getHandicap();
                 output.write("<td class=" + strPar + " align=\"center\">" + strHd + "&nbsp;</td>");
@@ -2778,7 +2805,7 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
                 }
                 String strTN = "";
                 output.write("<td class=" + strPar + ">" + strTN + "</td>");
-                String strWP = p.augmentedPlayerName(dpps);
+                String strWP = p.augmentedPlayerName(dpps,TournamentPublishing.HTML);
                 output.write("<td class=" + strPar + " align=\"left\">" + strWP + "&nbsp;</td>");
                 String strBP = "BYE";
                 output.write("<td class=" + strPar + " align=\"left\">" + strBP + "&nbsp;</td>");
@@ -3091,9 +3118,9 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
                             }
                         }
 
-                        String strNF = p1.augmentedPlayerName(dpps); 
+                        String strNF = p1.augmentedPlayerName(dpps,TournamentPublishing.HTML); 
                         output.write("<td class=" + strPar + " align=\"left\">" + strP1Color + " " + strNF + "&nbsp;</td>");
-                        strNF = p2.augmentedPlayerName(dpps); 
+                        strNF = p2.augmentedPlayerName(dpps,TournamentPublishing.HTML); 
                         output.write("<td class=" + strPar + " align=\"left\">" + strP2Color + " " + strNF + "&nbsp;</td>");
 
                         String strHd = "" + game.getHandicap();
