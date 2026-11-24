@@ -440,6 +440,7 @@ public class ScoredPlayer extends Player implements java.io.Serializable{
             case PlacementParameterSet.PLA_CRIT_CAT    : return  - category(generalParameterSet);// Category
             case PlacementParameterSet.PLA_CRIT_RANK   : return  getRank();      // Rank
             case PlacementParameterSet.PLA_CRIT_RATING : return  getRating();    // Rating
+            case PlacementParameterSet.PLA_CRIT_TEAMPB : return  getTeamPB();    // Team Place & Board number
             case PlacementParameterSet.PLA_CRIT_NBW    : return  (rn >= 0) ? nbwX2[rn] : 0;                     // Number of Wins
             case PlacementParameterSet.PLA_CRIT_CPS    : return  (rn >= 0) ? cpsX2[rn] : 0;                     // Cup score
             case PlacementParameterSet.PLA_CRIT_MMS    : return  (rn >= 0) ? mmsX2[rn] : 2 * smms(generalParameterSet);  // McMahon score

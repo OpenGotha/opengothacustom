@@ -2266,7 +2266,8 @@ public class Tournament extends UnicastRemoteObject implements TournamentInterfa
 
         // Order hmScoredPlayers into alOrderedScoredPlayers according to Main criteria (before DC and SDC)
         ArrayList<ScoredPlayer> alOrderedScoredPlayers = new ArrayList<ScoredPlayer>(hmScoredPlayers.values());
-
+        TeamCustom.initTeamPB(this, alOrderedScoredPlayers, roundNumber);
+        
         int[] crit = pps.getPlaCriteria();
         int[] primaryCrit = new int[crit.length];
         int iCritDir = crit.length; // set to first CD or SDC criterion if found

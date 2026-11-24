@@ -164,6 +164,20 @@ package info.vannier.gotha;
         //if (handicap > 9) handicap = 9;  
     }
 
+    public int getHandicap9() {
+        if (handicap<=9)return handicap;
+        return 9;
+    } 
+    
+    public String getKomi(){
+        return Custom.handicapToKomi(handicap);
+    }
+    
+    public String getKomiTxt(){
+        if(handicap<=9)return "";
+        return " ("+getKomi()+")";
+    }
+    
     public int getResult()   {
         return result;
     }

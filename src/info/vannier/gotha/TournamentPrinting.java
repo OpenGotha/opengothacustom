@@ -80,7 +80,7 @@ public class TournamentPrinting implements Printable {
     static final int GL_BNF_BEG = GL_WNF_BEG + GL_WNF_LEN + 1;
     static final int GL_BNF_LEN = 33;
     static final int GL_HD_BEG = GL_BNF_BEG + GL_BNF_LEN + 1;
-    static final int GL_HD_LEN = 1;
+    static int GL_HD_LEN = 1;    
     static final int GL_RES_BEG = GL_HD_BEG + GL_HD_LEN + 1;
     static final int GL_RES_LEN = 3;
     static final int GL_PADDING = 2;
@@ -1048,8 +1048,16 @@ public class TournamentPrinting implements Printable {
             }
             g.drawString(strBP, x, y);
             g.setFont(font);
-
-            String strHd = "" + game.getHandicap();
+            
+            String strHd;
+            if(game.getHandicap()<=9){
+            GL_HD_LEN = 1;    
+            strHd = "" + game.getHandicap();
+            }
+            else {
+            GL_HD_LEN = 0;
+            strHd = "" + game.getHandicap9() + game.getKomiTxt();                
+            }
             x = usableX + usableWidth * (GL_HD_BEG + GL_HD_LEN) / GL_NBCAR;
             drawRightAlignedString(g, strHd, x, y);
 

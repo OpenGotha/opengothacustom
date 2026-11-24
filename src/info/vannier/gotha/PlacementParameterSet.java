@@ -9,6 +9,7 @@ public class PlacementParameterSet implements java.io.Serializable{
     
     final static int PLA_CRIT_RANK   = 11;      // Rank
     final static int PLA_CRIT_RATING = 12;      // Rating
+    final static int PLA_CRIT_TEAMPB = 13;      // Team Place + Board number
 
     final static int PLA_CRIT_NBW    = 100;	// Number of Wins
     final static int PLA_CRIT_MMS    = 200;	// McMahon score
@@ -55,6 +56,7 @@ public class PlacementParameterSet implements java.io.Serializable{
         new PlacementCriterion(PLA_CRIT_STS, "STS", "STS", "Strasbourg Score", 2),
         new PlacementCriterion(PLA_CRIT_RANK, "Rank", "Rank", "Rank from 30K to 9D", 1),
         new PlacementCriterion(PLA_CRIT_RATING, "Rating", "Rating", "Rating from -900 to +2949", 1),
+        new PlacementCriterion(PLA_CRIT_TEAMPB, "Team", "TeamPB", "Team Place & Board number", 1),
         
         new PlacementCriterion(PLA_CRIT_CUSSW, "CUSS", "CUSSW", "Cumulative Sum of Scores (NBW)", 2),
         new PlacementCriterion(PLA_CRIT_CUSSM, "CUSS", "CUSSM", "Cumulative Sum of Scores (MMS)", 2),
@@ -201,6 +203,15 @@ public class PlacementParameterSet implements java.io.Serializable{
         }         
     }
 
+    public void initForTeamOrder(){
+        plaCriteria = new int[PLA_MAX_NUMBER_OF_CRITERIA];
+        plaCriteria[0] = PLA_CRIT_TEAMPB;
+        plaCriteria[1] = PLA_CRIT_NBW;
+        plaCriteria[2] = PLA_CRIT_NUL;
+        plaCriteria[3] = PLA_CRIT_NUL;
+        plaCriteria[4] = PLA_CRIT_NUL;
+        plaCriteria[5] = PLA_CRIT_NUL;        
+    }
     public String checkCriteriaCoherence(javax.swing.JFrame jfr){
         // DIR Coherence
         boolean bOK = true;

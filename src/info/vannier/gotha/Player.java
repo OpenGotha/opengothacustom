@@ -64,6 +64,11 @@ public class Player implements java.io.Serializable{
      * "FIN" for Final Registering
      */
     private String registeringStatus;
+    /**
+     * Field to order players in team tournaments by team place and board order
+     */
+    
+    private int teamPB = 0;
         
     /** Creates a new instance of Player */
     public Player() {
@@ -115,6 +120,7 @@ public class Player implements java.io.Serializable{
 
         this.smmbzsCorrection = smmsCorrection;
         this.registeringStatus = registeringStatus;
+        this.teamPB = 0;
         
 
       
@@ -147,6 +153,7 @@ public class Player implements java.io.Serializable{
         System.arraycopy(p.getParticipating(), 0, bPart, 0, p.getParticipating().length);
         this.participating = bPart;
         this.registeringStatus = p.getRegisteringStatus();
+        this.teamPB = p.getTeamPB();
     }
 
     public String getName() {
@@ -343,6 +350,12 @@ public class Player implements java.io.Serializable{
         this.country = val;
     }
 
+    public void setTeamPB(int pb){
+        this.teamPB = pb;
+    }
+    public int getTeamPB(){
+        return teamPB;
+    }
    public int category(GeneralParameterSet gps){
        if (gps.getNumberOfCategories() <= 1) return 0;
        int[] cat = gps.getLowerCategoryLimits();

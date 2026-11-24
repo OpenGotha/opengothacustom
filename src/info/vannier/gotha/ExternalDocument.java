@@ -57,7 +57,7 @@ public class ExternalDocument {
     return line.indexOf(arrOfStr[3])-line.indexOf(arrOfStr[1]+" "+arrOfStr[2])-correction;
     }
     
-    public static void importPlayersAndGamesFromPlainFile(File f, String importType, ArrayList<Player> alPlayers, ArrayList<Game> alGames) {
+    public static void importPlayersAndGamesFromPlainFile(File f, String importType, ArrayList<Player> alPlayers, ArrayList<Game> alGames, ArrayList<Player> byePlayers) {
 
         // Def values are ok for for FFG99 aka TOU files
         int posNaFi = 4;    // name, firstname
@@ -226,11 +226,16 @@ public class ExternalDocument {
 
             int opponentNumber = phg.opponentNumber;
             if (opponentNumber < 0) {
-                int playerNumber = phg.playerNumber;
-                int roundNumber = phg.roundNumber;
-                Player p = alPlayers.get(playerNumber);
-                p.setParticipating(roundNumber, false);
-                alPotentialHalfGames.remove(i);
+                    int playerNumber = phg.playerNumber;
+                    int roundNumber = phg.roundNumber;
+                    Player p = alPlayers.get(playerNumber);
+
+                    if(phg.result==1 && byePlayers.get(phg.roundNumber) == null){
+                    byePlayers.set(phg.roundNumber, p);
+                    } else {
+                        p.setParticipating(roundNumber, false);                    
+                    }
+                        alPotentialHalfGames.remove(i);
             }
         }
 
@@ -1860,7 +1865,7 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
         return criteria;
     }
     
-    public static void generateH9File(TournamentInterface tournament, File f, boolean bKeepByDefResults) {
+    public static void generateH9File(TournamentInterface tournament, File f, boolean bKeepByDefResults, boolean isTeamOrder) {
         TournamentParameterSet tps;
         try {
             tps = tournament.getTournamentParameterSet();
@@ -1869,7 +1874,13 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
             return;
         }
         GeneralParameterSet gps = tps.getGeneralParameterSet();
-        PlacementParameterSet pps = tps.getPlacementParameterSet();
+        PlacementParameterSet pps;
+        if(isTeamOrder){
+        pps = new PlacementParameterSet();
+        pps.initForTeamOrder();
+        } else {
+        pps = tps.getPlacementParameterSet();
+        }
         HandicapParameterSet hps = tps.getHandicapParameterSet();
 
         // Prepare tabCrit from pps
@@ -2008,6 +2019,16 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
             strClub = strClub.substring(strClub.length() - 4);
             strLine += " " + strClub;
 
+            if(isTeamOrder){
+             strLine += TeamCustom.getTeamBPExport(sP.getTeamPB());
+             String sWins = sP.formatScore(tabCrit[1], roundNumber);
+                    while (sWins.length() < 3) {
+                    sWins = " " + sWins;
+                    }
+            strLine += sWins;
+            strLine += "  0";
+            } else {
+            
             for (int c = 0; c < tabCrit.length; c++) {
                 String strCritValue = sP.formatScore(tabCrit[c], roundNumber);
                 // Make strings with exactly 4 characters
@@ -2025,7 +2046,7 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
             for (int c = tabCrit.length; c < 4; c++) {
                 strLine += " 0";
             }
-
+            }
             for (int r = 0; r <= roundNumber; r++) {
                 String strHG = hG[r][iSP];
                 strHG = "        " + strHG;
@@ -2767,7 +2788,7 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
                 Player bP = g.getBlackPlayer();
                 String strBP = bP.augmentedPlayerName(dpps,TournamentPublishing.HTML);
                 output.write("<td class=" + strPar + " align=\"left\">" + strBP + "&nbsp;</td>");
-                String strHd = "" + g.getHandicap();
+                String strHd = "" + g.getHandicap9()+ g.getKomiTxt();
                 output.write("<td class=" + strPar + " align=\"center\">" + strHd + "&nbsp;</td>");
                 String strRes = g.resultAsString(true);
                 output.write("<td class=" + strPar + " align=\"center\">" + strRes + "&nbsp;</td>");

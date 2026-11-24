@@ -1157,7 +1157,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomEN1.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomEN1.setLineWrap(true);
         txaCustomEN1.setRows(5);
-        txaCustomEN1.setText("Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)\nPlease send any suggestions to kamyszyn@gmail.com (last updated 2025.09.05)");
+        txaCustomEN1.setText("Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)\nPlease send any suggestions to kamyszyn@gmail.com (last updated 2026.11.16)");
         txaCustomEN1.setWrapStyleWord(true);
         jScrollPane5.setViewportView(txaCustomEN1);
 
@@ -1197,7 +1197,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL7.setColumns(20);
         txaCustomPL7.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL7.setRows(5);
-        txaCustomPL7.setText("- handling a comma with export of Location to h9 file (submitting to EGD, for example \"CZ,Praha\")\n- handicaps switched off by default in McMahon system\n- listing not imported players\n- printing/publishing games with BYE player\n- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.\n- pro players in all exports and prints have their real ranks instead of 7d-8d-9d.");
+        txaCustomPL7.setText("- handling a comma with export of Location to h9 file (submitting to EGD, for example \"CZ,Praha\")\n- handicaps switched off by default in McMahon system\n- listing not imported players\n- printing/publishing games with BYE player\n- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.\n- pro players in all exports and prints have their real ranks instead of 7d-8d-9d.\n- option to export to EGD players in team tournament sorted by team place");
         jScrollPane8.setViewportView(txaCustomPL7);
 
         pnlCustomAboutEn.add(jScrollPane8);
@@ -1213,7 +1213,7 @@ public class JFrGotha extends javax.swing.JFrame {
         txaCustomPL1.setColumns(20);
         txaCustomPL1.setFont(new java.awt.Font("Monospaced", 0, 12)); // NOI18N
         txaCustomPL1.setRows(5);
-        txaCustomPL1.setText("Wersja ta służy do implementowania drobnych poprawek,usprawnień i parametrów do programu. (który już przestał być rozwijany)\nPropozycje zmian można przesyłać na kamyszyn@gmail.com (ostatnia aktualizacja 2025.09.05)");
+        txaCustomPL1.setText("Wersja ta służy do implementowania drobnych poprawek,usprawnień i parametrów do programu. (który już przestał być rozwijany)\nPropozycje zmian można przesyłać na kamyszyn@gmail.com (ostatnia aktualizacja 2026.11.16)");
         jScrollPane1.setViewportView(txaCustomPL1);
 
         pnlCustomAboutPL.add(jScrollPane1);
@@ -3226,8 +3226,11 @@ private void mniImportH9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         }
         ArrayList<Player> alPlayers = new ArrayList<Player>();
         ArrayList<Game> alGames = new ArrayList<Game>();
+        ArrayList<Player> alByePlayers = new ArrayList<>();
+        for(int ii=0;ii<21;ii++)alByePlayers.add(null);
+        
         try {
-            ExternalDocument.importPlayersAndGamesFromPlainFile(f, importType, alPlayers, alGames);
+            ExternalDocument.importPlayersAndGamesFromPlainFile(f, importType, alPlayers, alGames, alByePlayers);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Errors occured in reading " + f.getName()
                     + "\nImport process has been aborted", "Message", JOptionPane.ERROR_MESSAGE);
@@ -3264,6 +3267,12 @@ private void mniImportH9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         }
         try {
             getTournament().updateNumberOfRoundsIfNecesary();
+            for(int i=0;i<getTournament().getByePlayers().length;i++){
+           if(alByePlayers.get(i)==null || tournament.getByePlayer(i) != null)continue;
+                ArrayList<Player> alP = new ArrayList<>();
+                alP.add(alByePlayers.get(i));
+                tournament.chooseAByePlayer(alP, i);           
+        }
         } catch (RemoteException ex) {
             Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
         }

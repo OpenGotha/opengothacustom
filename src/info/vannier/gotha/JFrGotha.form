@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.2" maxVersion="1.2" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+<Form version="1.5" maxVersion="1.5" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <NonVisualComponents>
     <Component class="javax.swing.ButtonGroup" name="grpSystem">
     </Component>
@@ -2568,7 +2568,7 @@
                     </Property>
                     <Property name="lineWrap" type="boolean" value="true"/>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)&#xa;Please send any suggestions to kamyszyn@gmail.com (last updated 2025.09.05)"/>
+                    <Property name="text" type="java.lang.String" value="Custom version purpose is to implement small improvements and parameters to the program. (official version is no longer developed)&#xa;Please send any suggestions to kamyszyn@gmail.com (last updated 2026.11.16)"/>
                     <Property name="wrapStyleWord" type="boolean" value="true"/>
                   </Properties>
                 </Component>
@@ -2671,7 +2671,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="- handling a comma with export of Location to h9 file (submitting to EGD, for example &quot;CZ,Praha&quot;)&#xa;- handicaps switched off by default in McMahon system&#xa;- listing not imported players&#xa;- printing/publishing games with BYE player&#xa;- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.&#xa;- pro players in all exports and prints have their real ranks instead of 7d-8d-9d."/>
+                    <Property name="text" type="java.lang.String" value="- handling a comma with export of Location to h9 file (submitting to EGD, for example &quot;CZ,Praha&quot;)&#xa;- handicaps switched off by default in McMahon system&#xa;- listing not imported players&#xa;- printing/publishing games with BYE player&#xa;- when importing players from xml, GoR for amateur players is set to model one if it is missing in a file.&#xa;- pro players in all exports and prints have their real ranks instead of 7d-8d-9d.&#xa;- option to export to EGD players in team tournament sorted by team place"/>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -2714,7 +2714,7 @@
                       <Font name="Monospaced" size="12" style="0"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
-                    <Property name="text" type="java.lang.String" value="Wersja ta s&#x142;u&#x17c;y do implementowania drobnych poprawek,usprawnie&#x144; i parametr&#xf3;w do programu. (kt&#xf3;ry ju&#x17c; przesta&#x142; by&#x107; rozwijany)&#xa;Propozycje zmian mo&#x17c;na przesy&#x142;a&#x107; na kamyszyn@gmail.com (ostatnia aktualizacja 2025.09.05)"/>
+                    <Property name="text" type="java.lang.String" value="Wersja ta s&#x142;u&#x17c;y do implementowania drobnych poprawek,usprawnie&#x144; i parametr&#xf3;w do programu. (kt&#xf3;ry ju&#x17c; przesta&#x142; by&#x107; rozwijany)&#xa;Propozycje zmian mo&#x17c;na przesy&#x142;a&#x107; na kamyszyn@gmail.com (ostatnia aktualizacja 2026.11.16)"/>
                   </Properties>
                 </Component>
               </SubComponents>

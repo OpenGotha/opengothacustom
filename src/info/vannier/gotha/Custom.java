@@ -304,6 +304,34 @@ public static void importPreferences(File f){
         JOptionPane.showMessageDialog(null, "Custom Preferences have been imported");
 }
 
+   public static String handicapToKomi(int handicap){
+       switch(handicap){
+           case 0: return "6.5";
+           case 10: return "-4.5";
+           case 11: return "-9.5";
+           case 12: return "-14.5";
+           case 13: return "-19.5";
+           case 14: return "-24.5";
+           case 15: return "-29.5";
+           case 16: return "-34.5";
+           case 17: return "-39.5";
+           case 18: return "-44.5";
+           case 19: return "-49.5";
+           case 20: return "-54.5";
+           case 21: return "-59.5";
+           case 22: return "-64.5";
+           case 23: return "-69.5";
+           case 24: return "-74.5";
+           case 25: return "-79.5";
+           case 26: return "-84.5";
+           case 27: return "-89.5";
+           case 28: return "-94.5";
+           case 29: return "-99.5";
+           case 30: return "-104.5";
+           default: return "0.5";
+       }
+   }
+
 @SuppressWarnings("unchecked")
     public static JComboBox ArrayListToComboBox(JComboBox cmb, ArrayList<String> al){
                 String[] items = new String[al.size()];

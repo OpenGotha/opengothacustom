@@ -125,6 +125,7 @@ public class JFrPublish extends javax.swing.JFrame {
         btnPublishML = new javax.swing.JButton();
         btnPublishTS = new javax.swing.JButton();
         btnPrintRS = new javax.swing.JButton();
+        btnExportRLEGFTeam = new javax.swing.JButton();
         btnHelp = new javax.swing.JButton();
 
         jLabel4.setText("jLabel4");
@@ -136,6 +137,9 @@ public class JFrPublish extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowActivated(java.awt.event.WindowEvent evt) {
+                formWindowActivated(evt);
+            }
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
             }
@@ -595,6 +599,16 @@ public class JFrPublish extends javax.swing.JFrame {
         pnlPub.add(btnPrintRS);
         btnPrintRS.setBounds(260, 130, 260, 25);
 
+        btnExportRLEGFTeam.setForeground(new java.awt.Color(255, 0, 0));
+        btnExportRLEGFTeam.setText("<html><center>Export results for EGF rating list<br>\n(order by team place)</center></html>");
+        btnExportRLEGFTeam.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExportRLEGFTeamActionPerformed(evt);
+            }
+        });
+        pnlPub.add(btnExportRLEGFTeam);
+        btnExportRLEGFTeam.setBounds(540, 20, 230, 50);
+
         tpnPublish.addTab("Publish", pnlPub);
 
         getContentPane().add(tpnPublish);
@@ -708,28 +722,7 @@ public class JFrPublish extends javax.swing.JFrame {
     }//GEN-LAST:event_btnExportRLAGAActionPerformed
 
     private void btnExportRLEGFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportRLEGFActionPerformed
-        if (tournament == null) {
-            JOptionPane.showMessageDialog(this, "No currently open tournament", "Message", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        File f = ExternalDocument.chooseAFileForExport(tournament, Gotha.exportDirectory, "h9");
-        if (f == null) {
-            return;
-        }
-        // Keep tournamentDirectory
-        Gotha.exportDirectory = f.getParentFile();
-
-        int response = JOptionPane.showConfirmDialog(this, "Do you want to keep by default results in the exportFile ?"
-            + "\nClick Yes to keep them or No to drop them", "Message", JOptionPane.YES_NO_CANCEL_OPTION);
-
-        if (response == JOptionPane.YES_OPTION) {
-            ExternalDocument.generateH9File(tournament, f, true);
-        } else if (response == JOptionPane.NO_OPTION) {
-            ExternalDocument.generateH9File(tournament, f, false);
-        } else {
-            return;
-        }
+      this.exportEGF(false);
     }//GEN-LAST:event_btnExportRLEGFActionPerformed
 
     private void spnRoundNumberStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnRoundNumberStateChanged
@@ -1027,6 +1020,19 @@ public class JFrPublish extends javax.swing.JFrame {
         setDefaultPublishStandings();
     }//GEN-LAST:event_btPublishStandingsDefaultActionPerformed
 
+    private void btnExportRLEGFTeamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportRLEGFTeamActionPerformed
+      this.exportEGF(true);
+    }//GEN-LAST:event_btnExportRLEGFTeamActionPerformed
+
+    private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
+        try {
+            this.btnExportRLEGFTeam.setVisible(tournament.numberOfTeams()>0);
+        } catch (RemoteException ex) {
+            Logger.getLogger(JFrPublish.class.getName()).log(Level.SEVERE, null, ex);
+            this.btnExportRLEGFTeam.setVisible(false);
+        }
+    }//GEN-LAST:event_formWindowActivated
+
     private void setDefaultPublish(){
 
     String parValue = "";
@@ -1233,7 +1239,30 @@ public class JFrPublish extends javax.swing.JFrame {
         this.ckbHTMLAutoscroll.setSelected(pubPS.isHtmlAutoScroll());
         
     }
+    private void exportEGF(boolean isTeamOrder){
+        if (tournament == null) {
+            JOptionPane.showMessageDialog(this, "No currently open tournament", "Message", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
 
+        File f = ExternalDocument.chooseAFileForExport(tournament, Gotha.exportDirectory, "h9");
+        if (f == null) {
+            return;
+        }
+        // Keep tournamentDirectory
+        Gotha.exportDirectory = f.getParentFile();
+
+        int response = JOptionPane.showConfirmDialog(this, "Do you want to keep by default results in the exportFile ?"
+            + "\nClick Yes to keep them or No to drop them", "Message", JOptionPane.YES_NO_CANCEL_OPTION);
+
+        if (response == JOptionPane.YES_OPTION) {
+            ExternalDocument.generateH9File(tournament, f, true, isTeamOrder);
+        } else if (response == JOptionPane.NO_OPTION) {
+            ExternalDocument.generateH9File(tournament, f, false, isTeamOrder);
+        } else {
+            return;
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btPublishDefault;
@@ -1243,6 +1272,7 @@ public class JFrPublish extends javax.swing.JFrame {
     private javax.swing.JButton btnExportPlayersCSV;
     private javax.swing.JButton btnExportRLAGA;
     private javax.swing.JButton btnExportRLEGF;
+    private javax.swing.JButton btnExportRLEGFTeam;
     private javax.swing.JButton btnExportRLFFG;
     private javax.swing.JButton btnHelp;
     private javax.swing.JButton btnPrintNPP;
