@@ -1660,7 +1660,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
                 break;
             case RatingList.TYPE_AGA:
                 //strDefaultURL = "https://www.usgo.org/mm/tdlista.txt";
-                strDefaultURL = "https://aga-functions.azurewebsites.net/api/GenerateTDListA";
+                strDefaultURL = AgaTdList.STABLE_URL_A; // usgo.org page, resolved to the current address at download
                 if(!Gotha.getPreference("ratingListAGA").isEmpty())strDefaultURL = Gotha.getPreference("ratingListAGA");
                 fDefaultFile = new File(Gotha.runningDirectory, "ratinglists/tdlista.txt");
                 strPrompt = "Download AGA Rating List from :";
@@ -1682,7 +1682,7 @@ public class JFrPlayersManager extends javax.swing.JFrame {
         } catch (MalformedURLException ex) {
             JOptionPane.showMessageDialog(this, "Malformed URL\nRating list could not be loaded", "Message", JOptionPane.ERROR_MESSAGE);
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Unreachable file\nRating list could not be loaded", "Message", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Unreachable file\nRating list could not be loaded\n\n" + ex.getMessage(), "Message", JOptionPane.ERROR_MESSAGE);
         }
         this.useRatingList(rlType);
 
