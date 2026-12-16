@@ -4,10 +4,10 @@
  * Test for https://github.com/lucvannier/opengotha/issues/15
  * ("EGD PINs not exported anymore" in the h9 file for the EGD).
  *
- * With the preference h9pin = true, every player row of the h9 export ends
- * with " |" followed by the player's 8-digit EGD PIN (the same format
- * Pairgoth uses). Players without an 8-digit PIN get nothing added.
- * With h9pin not set (the default) or false, no PINs are written.
+ * By default (preference h9pin not set) and with h9pin = true, every player
+ * row of the h9 export ends with " |" followed by the player's 8-digit EGD
+ * PIN (the same format Pairgoth uses). Players without an 8-digit PIN get
+ * nothing added. With h9pin = false, no PINs are written.
  *
  * Uses the real sample tournament
  *   distribution/tournamentfiles/48th Paris International Tournament 2021.xml
@@ -82,8 +82,8 @@ public class H9PinTest {
             check(expectedPins.size() > 100, "(setup) sample tournament loaded, "
                     + expectedPins.size() + " players with PINs who played");
 
-            // Default: preference not set -> no PINs
-            prefs.remove("h9pin");
+            // h9pin = false -> no PINs (this export is the reference for the others)
+            prefs.put("h9pin", "false");
             List<String> off = export(t, f);
             check(off.size() == expectedPins.size() + playedWithoutPin,
                     "h9 has one row per player who played (" + off.size() + ")");
@@ -93,38 +93,37 @@ public class H9PinTest {
                     withBar++;
                 }
             }
-            check(withBar == 0, "h9pin not set: no PINs written");
+            check(withBar == 0, "h9pin false: no PINs written");
 
-            // h9pin = true
-            prefs.put("h9pin", "true");
-            List<String> on = export(t, f);
-            check(on.size() == off.size(), "h9pin true: same number of rows");
-            Set<String> written = new HashSet<>();
-            boolean restUnchanged = true;
-            int rowsWithPin = 0;
-            for (int i = 0; i < on.size() && i < off.size(); i++) {
-                String r = on.get(i);
-                int bar = r.indexOf(" |");
-                if (bar >= 0) {
-                    rowsWithPin++;
-                    written.add(r.substring(bar + 2));
-                    restUnchanged &= r.substring(0, bar).equals(off.get(i));
+            // Not set (the default) and "true" -> PINs
+            for (String value : new String[]{null, "true"}) {
+                String label = value == null ? "h9pin not set (default)" : "h9pin true";
+                if (value == null) {
+                    prefs.remove("h9pin");
                 } else {
-                    restUnchanged &= r.equals(off.get(i));
+                    prefs.put("h9pin", value);
                 }
+                List<String> on = export(t, f);
+                check(on.size() == off.size(), label + ": same number of rows");
+                Set<String> written = new HashSet<>();
+                boolean restUnchanged = true;
+                int rowsWithPin = 0;
+                for (int i = 0; i < on.size() && i < off.size(); i++) {
+                    String r = on.get(i);
+                    int bar = r.indexOf(" |");
+                    if (bar >= 0) {
+                        rowsWithPin++;
+                        written.add(r.substring(bar + 2));
+                        restUnchanged &= r.substring(0, bar).equals(off.get(i));
+                    } else {
+                        restUnchanged &= r.equals(off.get(i));
+                    }
+                }
+                check(rowsWithPin == expectedPins.size(), label + ": " + rowsWithPin + " rows end with a PIN (expected "
+                        + expectedPins.size() + ")");
+                check(written.equals(expectedPins), label + ": exactly the players' own 8-digit PINs are written");
+                check(restUnchanged, label + ": only \" |PIN\" is added, rest of every row unchanged");
             }
-            check(rowsWithPin == expectedPins.size(), "h9pin true: " + rowsWithPin + " rows end with a PIN (expected "
-                    + expectedPins.size() + ")");
-            check(written.equals(expectedPins), "h9pin true: exactly the players' own 8-digit PINs are written");
-            check(restUnchanged, "h9pin true: only \" |PIN\" is added, rest of every row unchanged");
-
-            // Any value other than "true" counts as off
-            prefs.put("h9pin", "false");
-            boolean none = true;
-            for (String r : export(t, f)) {
-                none &= !r.contains("|");
-            }
-            check(none, "h9pin false: no PINs written");
         } catch (Throwable e) {
             e.printStackTrace();
             check(false, "test crashed: " + e);

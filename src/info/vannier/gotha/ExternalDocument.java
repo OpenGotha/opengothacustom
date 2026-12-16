@@ -2058,7 +2058,7 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
                 strLine += " " + strHG;
 
             }
-            if(Gotha.getPreference("h9pin").equalsIgnoreCase("true") && sP.getEgfPin().length()==8){
+            if((Gotha.getPreference("h9pin").equalsIgnoreCase("true")|| Gotha.getPreference("h9pin").isEmpty()) && sP.getEgfPin().length()==8){
                 strLine += " |"+sP.getEgfPin();
             }
             try {
