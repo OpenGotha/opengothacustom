@@ -24,16 +24,30 @@ public class JFrGothaStart extends javax.swing.JFrame {
         File rootDir;
         rootDir = new File(System.getProperty("user.dir"));
         File dir;
-        dir = findADirectoryContaining(rootDir, "tournamentfiles");
+        // First look next to opengotha.jar: works however OpenGotha was started
+        File jarDir = InstallDirectory.jarDirectory(JFrGothaStart.class);
+        if (InstallDirectory.looksLikeInstall(jarDir)) {
+            dir = jarDir;
+        } else {
+            exitIfUnreadable(jarDir); // e.g. macOS blocking Java from Downloads
+            dir = findADirectoryContaining(rootDir, "tournamentfiles");
+        }
 
         if (dir == null) {
             String str = JOptionPane.showInputDialog(this, "Please enter the OpenGotha directory path" +
                     "\nThis is where opengotha.jar, tournamentfiles, etc. have been installed",
                     rootDir.toString());
+            if (str == null) System.exit(0); // user cancelled
+            exitIfUnreadable(new File(str));
             if (!new File(str, "tournamentfiles").exists())
                 JOptionPane.showMessageDialog(this, "This path does not look correct. Some path issues may occur!", "Message",
                         JOptionPane.WARNING_MESSAGE);
             dir = new File(str);
+        }
+
+        String warning = InstallDirectory.unwritableMessage(dir);
+        if (warning != null) {
+            JOptionPane.showMessageDialog(this, warning, "OpenGotha", JOptionPane.WARNING_MESSAGE);
         }
 
         Gotha.runningDirectory = dir;
@@ -212,6 +226,18 @@ public class JFrGothaStart extends javax.swing.JFrame {
     private void btnHelpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHelpActionPerformed
         Gotha.displayGothaHelp("Starting OpenGotha");
     }//GEN-LAST:event_btnHelpActionPerformed
+
+    /**
+     * If OpenGotha's folder cannot be read at all, explains why and stops,
+     * instead of failing later without any message.
+     */
+    private static void exitIfUnreadable(File dir) {
+        String msg = InstallDirectory.unreadableMessage(dir);
+        if (msg != null) {
+            JOptionPane.showMessageDialog(null, msg, "OpenGotha cannot start", JOptionPane.ERROR_MESSAGE);
+            System.exit(1);
+        }
+    }
 
     /**
      * Recursively searches for a directory containing a directory whose name is strFile
