@@ -2860,7 +2860,9 @@ public class JFrGotha extends javax.swing.JFrame {
                     return false;
                 }
                 updateShortNameFromFile(f);
-                this.saveTournament(f);
+                if (this.saveTournament(f) == null) {
+                    return false; // not saved: don't close or replace the tournament
+                }
 
                 getTournament().setChangeSinceLastSaveAsFalse();
                 getTournament().setHasBeenSavedOnce(true);
@@ -2889,8 +2891,8 @@ public class JFrGotha extends javax.swing.JFrame {
             Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
         }
         boolean success = (new File(Gotha.runningDirectory + "/tournamentfiles/work/")).mkdirs();
-        File snFile = new File(Gotha.runningDirectory + "/tournamentfiles/work/", shortName + ".xml"); 
-        saveTournament(snFile);
+        File snFile = new File(Gotha.runningDirectory + "/tournamentfiles/work/", shortName + ".xml");
+        saveTournament(getTournament(), snFile, false);
     }
         
     private File saveTournament(File f) {
@@ -2899,6 +2901,16 @@ public class JFrGotha extends javax.swing.JFrame {
     }
 
     private File saveTournament(TournamentInterface t, File f) {
+        return saveTournament(t, f, true);
+    }
+
+    /**
+     * Saves the tournament to f (".xml" is added if missing).
+     * @param reportErrors true: show an error dialog if saving fails.
+     *        false: only log it (used for the automatic work file, saved after every change).
+     * @return the file actually written, or null if the tournament could NOT be saved
+     */
+    private File saveTournament(TournamentInterface t, File f, boolean reportErrors) {
         if (getTournament() == null) {
             JOptionPane.showMessageDialog(this, "No currently open tournament", "Message", JOptionPane.ERROR_MESSAGE);
             return null;
@@ -2919,9 +2931,36 @@ public class JFrGotha extends javax.swing.JFrame {
         }
 
 
-        ExternalDocument.generateXMLFile(t, f);
-        
+        try {
+            ExternalDocument.generateXMLFile(t, f);
+        } catch (IOException ex) {
+            Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, "Could not save " + f, ex);
+            if (reportErrors) {
+                JOptionPane.showMessageDialog(this, saveErrorMessage(f, ex),
+                        "Tournament NOT saved", JOptionPane.ERROR_MESSAGE);
+            }
+            return null;
+        }
+
         return f;
+    }
+
+    /** Text shown to the user when a tournament file could not be written. */
+    static String saveErrorMessage(File f, IOException ex) {
+        Throwable cause = ex;
+        while (cause.getCause() != null) {
+            cause = cause.getCause();
+        }
+        String reason = (cause.getMessage() != null) ? cause.getMessage() : cause.toString();
+        String msg = "The tournament could NOT be saved.\n\n"
+                + "File: " + f + "\n"
+                + "Reason: " + reason + "\n\n"
+                + "Your changes are not saved yet. Try Save As and choose another folder.";
+        if (FileDialogs.useNativeDialogs()) {
+            msg += "\n\nmacOS may be blocking Java from this folder: check\n"
+                    + "System Settings > Privacy & Security > Files and Folders.";
+        }
+        return msg;
     }
 
     private void mniHelpAboutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniHelpAboutActionPerformed
@@ -2967,7 +3006,7 @@ public class JFrGotha extends javax.swing.JFrame {
         updateDefaultDirectoryFromFile(f);
         
         // Make actual save
-        this.saveTournament(f);
+        if (this.saveTournament(f) == null) return;
         try {
             getTournament().setChangeSinceLastSaveAsFalse();
             getTournament().setHasBeenSavedOnce(true);
@@ -3451,7 +3490,7 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         File f = this.chooseASaveFile(strTC);
         if (f == null) return;
 //        this.updateShortNameFromFile(f);
-        saveTournament(f);
+        if (saveTournament(f) == null) return;
         gothaPrefs.put("tournamentCopy", "" + f);
      
     }//GEN-LAST:event_mniSaveACopyActionPerformed
@@ -3496,8 +3535,8 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         updateShortNameFromFile(f);
         
         // Make actual save
-        this.saveTournament(f);
-                
+        if (this.saveTournament(f) == null) return;
+
        try {
             getTournament().setChangeSinceLastSaveAsFalse();
             getTournament().setHasBeenSavedOnce(true);

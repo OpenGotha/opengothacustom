@@ -3298,7 +3298,12 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
         }
     }
     
-    public static void generateXMLFile(TournamentInterface tournament, File xmlFile) {
+    /**
+     * Writes the tournament to an XML file.
+     * @throws IOException if the file could not be written (permission denied, disk full...).
+     *         The caller must tell the user: the tournament has NOT been saved.
+     */
+    public static void generateXMLFile(TournamentInterface tournament, File xmlFile) throws IOException {
         DocumentBuilderFactory documentBuilderFactory =
                 DocumentBuilderFactory.newInstance();
         DocumentBuilder documentBuilder = null;
@@ -3435,34 +3440,17 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
             transformer.setOutputProperty(OutputKeys.INDENT, "yes");
             transformer.setOutputProperty(OutputKeys.ENCODING, ExternalDocument.DEFAULT_CHARSET);
         } catch (TransformerConfigurationException ex) {
-            Logger.getLogger(ExternalDocument.class.getName()).log(Level.SEVERE, null, ex);
-            return;
+            throw new IOException("Could not prepare the XML writer", ex);
         }
         DOMSource source = new DOMSource(document);
        
-        // generate file
-        Writer output;
-        try {
-            output = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(xmlFile), DEFAULT_CHARSET));
-        } catch (IOException ex) {
-            Logger.getLogger(ExternalDocument.class.getName()).log(Level.SEVERE, null, ex);
-            String strMessage = "Unreachable file";
-            JOptionPane.showMessageDialog(null, strMessage, "Message", JOptionPane.INFORMATION_MESSAGE);
-
-            return;
-        }
-
-        StreamResult result = new StreamResult(output);
-        try {
-            transformer.transform(source, result);
+        // generate file. Any failure (opening, writing or closing) goes to the caller,
+        // so that a failed save is never mistaken for a successful one.
+        try (Writer output = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(xmlFile), DEFAULT_CHARSET))) {
+            transformer.transform(source, new StreamResult(output));
         } catch (TransformerException ex) {
-            Logger.getLogger(ExternalDocument.class.getName()).log(Level.SEVERE, null, ex);
+            throw new IOException("Could not write the tournament data", ex);
         }
-        try {
-            output.close();
-        } catch (IOException ex) {
-            Logger.getLogger(ExternalDocument.class.getName()).log(Level.SEVERE, null, ex);
-        }    
     }
 
     /**
