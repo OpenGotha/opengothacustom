@@ -2862,13 +2862,14 @@ public class JFrGotha extends javax.swing.JFrame {
                     return false;
                 }
                 updateShortNameFromFile(f);
-                if (this.saveTournament(f) == null) {
+                File saved = this.saveTournament(f); // ".xml" added if missing
+                if (saved == null) {
                     return false; // not saved: don't close or replace the tournament
                 }
 
                 getTournament().setChangeSinceLastSaveAsFalse();
                 getTournament().setHasBeenSavedOnce(true);
-                this.addRecentTournament("" + f);
+                this.addRecentTournament("" + saved);
                 this.tournamentChanged();
 
                 if(Gotha.getTournamentUploadStatus() == Gotha.TU_EVERYSAVE){
@@ -3008,14 +3009,15 @@ public class JFrGotha extends javax.swing.JFrame {
         updateDefaultDirectoryFromFile(f);
         
         // Make actual save
-        if (this.saveTournament(f) == null) return;
+        File saved = this.saveTournament(f); // ".xml" added if missing
+        if (saved == null) return;
         try {
             getTournament().setChangeSinceLastSaveAsFalse();
             getTournament().setHasBeenSavedOnce(true);
         } catch (RemoteException ex) {
             Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
         }               
-        this.addRecentTournament("" + f);
+        this.addRecentTournament("" + saved);
         
         if(Gotha.getTournamentUploadStatus() == Gotha.TU_EVERYSAVE)
         {
