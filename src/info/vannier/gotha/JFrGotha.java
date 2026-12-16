@@ -2987,6 +2987,9 @@ public class JFrGotha extends javax.swing.JFrame {
     // Manages the JFileChooser Dialog and makes actual save
     File chooseASaveFile(String fileName){
         File defFile = new File(fileName);
+        if (FileDialogs.useNativeDialogs()) {
+            return FileDialogs.chooseSaveFile(this, defFile);
+        }
         
         File dir = defFile.getParentFile();
         String fn = defFile.getName();
@@ -3611,6 +3614,9 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     }//GEN-LAST:event_mniRatingSimulatorActionPerformed
 
     private File chooseAFile(File path, String extension) {
+        if (FileDialogs.useNativeDialogs()) {
+            return FileDialogs.chooseOpenFile(this, path, extension);
+        }
         JFileChooser fileChoice = new JFileChooser(path);
         fileChoice.setFileSelectionMode(JFileChooser.FILES_ONLY);
         MyFileFilter mff = new MyFileFilter(new String[]{extension}, "*." + extension);

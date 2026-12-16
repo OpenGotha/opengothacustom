@@ -3997,6 +3997,15 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
     }
 
         public static File chooseAFileForExport(TournamentInterface tournament, File path, String extension) {
+        if (FileDialogs.useNativeDialogs()) {
+            String sn = "TournamentShortName";
+            try {
+                sn = tournament.getShortName();
+            } catch (RemoteException ex) {
+                Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
+            }
+            return FileDialogs.chooseSaveFile(null, new File(path, sn + "." + extension));
+        }
         JFileChooser fileChoice = new JFileChooser(path);
 
         fileChoice.setFileSelectionMode(JFileChooser.FILES_ONLY);
@@ -4020,6 +4029,9 @@ public static String importTournamentFromMacMahon39File(File sourceFile, Tournam
     }
 
         public static File chooseAFileForExport(File path, String extension, String defaultName) {
+        if (FileDialogs.useNativeDialogs()) {
+            return FileDialogs.chooseSaveFile(null, new File(path, defaultName + "." + extension));
+        }
         JFileChooser fileChoice = new JFileChooser(path);
 
         fileChoice.setFileSelectionMode(JFileChooser.FILES_ONLY);
