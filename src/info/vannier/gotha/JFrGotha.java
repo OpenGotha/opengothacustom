@@ -104,6 +104,8 @@ public class JFrGotha extends javax.swing.JFrame {
     public JFrGotha(TournamentInterface tournament) throws RemoteException {
         this.tournament = tournament;
         initComponents();
+        // macOS: Cmd-Q must ask to save, like the close button (see MacSupport)
+        MacSupport.installQuitHandler(this::exitOpenGotha);
         mnuRemote.setVisible(false);
         if (Gotha.gothaVariant == Gotha.GOTHA_PREMIUM) mnuRemote.setVisible(true);
 
