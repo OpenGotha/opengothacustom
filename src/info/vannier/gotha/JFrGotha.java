@@ -3486,6 +3486,9 @@ private void mniMemoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 Logger.getLogger(JFrGotha.class.getName()).log(Level.SEVERE, null, ex);
             }
             File tcFile = new File(Gotha.runningDirectory + "/tournamentfiles/copies", shortName + "_Copy.xml");
+            // The copies folder is not part of the download; without it the
+            // save dialog silently falls back to the user's home folder
+            tcFile.getParentFile().mkdirs();
             strTC = "" + tcFile;
         }
             
