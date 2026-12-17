@@ -402,6 +402,7 @@ public class Gotha {
         BufferedInputStream bis;
         FileOutputStream fos;
         
+        strURL = AgaTdList.resolve(strURL); // AGA's stable page -> current list address
         URL url = new URL(strURL);
         URLConnection urlc = url.openConnection();
         urlc.setRequestProperty("User-Agent", System.getProperty("os.name"));

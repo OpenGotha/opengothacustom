@@ -588,6 +588,9 @@ public class JFrPreferencesOptions extends javax.swing.JFrame {
         Custom.importPreferences(f);
     }//GEN-LAST:event_btImportPreferencesActionPerformed
         private File chooseAFile(File path, String extension) {
+        if (FileDialogs.useNativeDialogs()) {
+            return FileDialogs.chooseOpenFile(this, path, extension);
+        }
         JFileChooser fileChoice = new JFileChooser(path);
         fileChoice.setFileSelectionMode(JFileChooser.FILES_ONLY);
         MyFileFilter mff = new MyFileFilter(new String[]{extension}, "*." + extension);

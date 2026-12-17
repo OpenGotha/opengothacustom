@@ -10,6 +10,16 @@ improvement pin egd is now imported from h9 file
 20/06/2026 (4.01.05)
 Bug Fix     Secondary pairing criteria were appled when they shouldn't
 improvement Small changes to publishing games
+16/12/2026 (4.01.07) - changes by Mikael Merenparras (tasseli), Mac tested
+Bug Fix     macOS: native file dialogs for save, open, import and export (work in folders protected by macOS privacy settings)
+Bug Fix     A failed save now shows "Tournament NOT saved" instead of failing silently
+improvement macOS: Cmd-Q asks to save the tournament before quitting
+improvement At startup the program folder is found next to opengotha.jar; a message explains when it cannot be read
+Bug Fix     Save a Copy creates the missing tournamentfiles/copies folder
+Bug Fix     Recent tournaments show the saved file name with .xml
+Update      AGA rating list: default is usgo.org/TDListA, the current download address is found automatically
+improvement EGD pin is added to h9 file by default (h9pin; "false" turns it off)
+improvement Tests for saving, startup folder, AGA list, handicap base (#14) and h9 pins (#15)
 
 OpenGothaV4.00(Custom)
 **************
