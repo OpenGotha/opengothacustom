@@ -39,8 +39,8 @@ public class Gotha {
     
     static Locale locale = Locale.getDefault();
     static final long GOTHA_VERSION = 401L;
-    static final long GOTHA_MINOR_VERSION = 6L;
-    static final java.util.Date GOTHA_RELEASE_DATE = (new GregorianCalendar(2026, Calendar.NOVEMBER, 16)).getTime();
+    static final long GOTHA_MINOR_VERSION = 7L;
+    static final java.util.Date GOTHA_RELEASE_DATE = (new GregorianCalendar(2026, Calendar.DECEMBER, 16)).getTime();
     
     // Should definitely stay below or equal to 32, due to internal limits in costValue() method
     static final int MAX_NUMBER_OF_ROUNDS = 20;
