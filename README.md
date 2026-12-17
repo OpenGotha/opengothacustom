@@ -4,14 +4,14 @@ Open Gotha Custom is free software for running Go tournaments: registering playe
 
 It continues **OpenGotha**, the program created by Luc Vannier.
 
-Current version: **4.01.07** (December 2026). Runs on Windows, macOS and Linux with Java 8 or newer.
+Runs on Windows, macOS and Linux with Java 8 or newer. The latest version and its changes are on the [Open Gotha Custom page](https://ranking.go.art.pl/opengothacustom/index.html); the full change history is in [documents/development_custom.txt](documents/development_custom.txt).
 
 *In memory of Luc Vannier, who created OpenGotha.*
 
 ## Download and start
 
 1. Install Java 8 or newer, if you don't have it (for example [Temurin](https://adoptium.net)).
-2. Download the latest full version (`opengothacustomV4.01.07.zip`) from the [Open Gotha Custom page](https://ranking.go.art.pl/opengothacustom/index.html) and unzip it. If you already have OpenGotha installed, you can instead replace its `opengotha.jar` with the new one from the same page.
+2. Download the latest full version (the `.zip` file) from the [Open Gotha Custom page](https://ranking.go.art.pl/opengothacustom/index.html) and unzip it. If you already have OpenGotha installed, you can instead replace its `opengotha.jar` with the new one from the same page.
 3. Start OpenGotha by double-clicking `opengotha.jar`, or from a terminal in the unzipped folder:
 
    ```
