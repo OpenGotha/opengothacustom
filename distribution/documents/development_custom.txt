@@ -1,0 +1,47 @@
+OpenGothaV4.01(Custom)
+**************
+29/09/2025
+New         Rating(GoR) simulator
+15/05/2026 (4.01.03)
+Update      Rating list download fix (because of cloudfare)
+16/06/2026 (4.01.04)
+Bug Fix     In some cases import from h9 was not working properly
+improvement pin egd is now imported from h9 file
+20/06/2026 (4.01.05)
+Bug Fix     Secondary pairing criteria were appled when they shouldn't
+improvement Small changes to publishing games
+16/12/2026 (4.01.07) - changes by Mikael Merenparras (tasseli), Mac tested
+Bug Fix     macOS: native file dialogs for save, open, import and export (work in folders protected by macOS privacy settings)
+Bug Fix     A failed save now shows "Tournament NOT saved" instead of failing silently
+improvement macOS: Cmd-Q asks to save the tournament before quitting
+improvement At startup the program folder is found next to opengotha.jar; a message explains when it cannot be read
+Bug Fix     Save a Copy creates the missing tournamentfiles/copies folder
+Bug Fix     Recent tournaments show the saved file name with .xml
+Update      AGA rating list: default is usgo.org/TDListA, the current download address is found automatically
+improvement EGD pin is added to h9 file by default (h9pin; "false" turns it off)
+improvement Tests for saving, startup folder, AGA list, handicap base (#14) and h9 pins (#15)
+
+OpenGothaV4.00(Custom)
+**************
+05/09/2025
+New         special handling of all new preferences (Options->Preferences)
+New         Import tournament from MacMahon 3.9 (players, games, some settings)
+New         Possibility to set default values in multiple places (Tournament, Games, Publish)
+New         Preference: handicapAlternative - another way of setting handicaps in MMS tournaments
+New         Preference: h9pin - pin is added at the end of all rows in h9 file
+New         Preference: h9win - number of wins will always be in h9 file
+New         Preference: playersManagerSearch - search for already added players in Players Manager window
+New         Preference: printGrade - you always print and export/publish grade instead of rank
+New         Preference: resultSheetsAlternative - another way of printing result sheets
+New         Preference: topFin - in McMahon groups window you see only players with FIN status
+New         Preference: pageSizeDefault - system default size of paper instead of Letter
+Update      Change the default URL of AGA rating list
+New         A new System: The Swiss with Handicaps
+improvement 2 additional McMahon groups
+improvement comma support when exporting Location to h9 file
+improvement when importing players from xml, GoR for amateur players is set to model one if it is missing in a file
+improvement listing not imported players (from xml)
+improvement for pro players you always print and export/publish grade instead of rank
+improvement removal of mcmahon floor/bar limitations
+
+
